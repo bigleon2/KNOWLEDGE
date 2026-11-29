@@ -1,6 +1,6 @@
 ---
 name: clone-chat
-version: 2.3.1
+version: 2.3.2
 category: ecosystem
 language: fr
 tags:
@@ -34,6 +34,11 @@ description: >
   n'appartenant au périmètre d'aucun thème est attribué à l'index (carte
   globale de la discussion) — l'union des clones + l'index couvre
   l'intégralité des faits clés du clone complet (§1.12.1).
+  Garde mono-source v2.3.2 : phrase de garde au §0 du theme-template — toute
+  demande hors périmètre → orienter vers le clone complet (cf. §0bis), zéro
+  improvisation hors ancrage ; dérivée du §0 existant, jamais une seconde
+  spécification (recommandation n°2 de l'analyse prompt négatif, trace
+  1a2263f8002afc81 — intégration optionnelle).
   Archive la session pour reprise par une session héritière.
 dependencies:
   - skill: gen-plan
@@ -272,6 +277,13 @@ complet (cible : couverture intégrale, zéro fait perdu) ; un fait transverse
 n'est JAMAIS injecté dans un clone thématique (contamination check 9(a)) ni
 inventé hors ancrage (R4, preuve ≥2). Un thème « transverse » explicite reste
 une variante documentée mais l'index est la voie par défaut.
+
+**Garde mono-source (v2.3.2, recommandation n°2 — optionnelle)** : le §0 du
+gabarit `références/theme-template.md` porte une phrase de garde pour la
+session héritière : toute demande hors périmètre → orienter vers le clone
+complet (cf. §0bis) ; zéro improvisation hors ancrage. Elle dérive du §0
+existant (auto-suffisance périmétrique) et ne constitue jamais une seconde
+spécification (R4 mono-source).
 
 #### §1.12.2 Clone thématique (`(<theme>)`)
 
@@ -578,3 +590,8 @@ Vérifier que (SHARED §3.2) :
   d'ancrage — jamais injectés dans un clone thématique (check 9(a)) ; l'union
   {clones thématiques} ∪ {index} couvre l'intégralité des faits clés du clone complet
   (§1.12.1) ; le clone complet demeure le seul instantané canonique (garde §1.12.2)
+- Garde mono-source (v2.3.2) : le §0 du gabarit thématique porte une phrase de garde pour
+  la session héritière — toute demande hors périmètre → orienter vers le clone complet
+  (cf. §0bis), zéro improvisation hors ancrage ; dérivée du §0 existant, jamais une
+  seconde spécification (R4) — recommandation n°2 de l'analyse prompt négatif
+  (trace 1a2263f8002afc81), intégration optionnelle exécutée Task 31

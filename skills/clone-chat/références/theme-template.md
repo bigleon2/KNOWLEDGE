@@ -22,6 +22,10 @@ pour reprendre ce sous-projet. La reprise GLOBALE de la discussion exige le clon
 ou `clone-chat (ALL)` — ce clone thématique ne remplace jamais l'instantané de clôture
 canonique.
 
+**Garde mono-source (v2.3.2)** : toute demande hors périmètre → orienter vers le clone
+complet, cf. §0bis ; zéro improvisation hors ancrage — la présente garde dérive du §0
+ci-dessus (auto-suffisance périmétrique), elle n'est jamais une seconde spécification.
+
 ### §0bis — Exclusions (hors périmètre du thème)
 
 | # | Exclu (thème / sections) | Où le retrouver |

@@ -15,6 +15,9 @@ Directive (trace 1a2262f6cc5e0b51) — 5 objectifs de test :
   T5  autres tests judicieux : garde thème inconnu, garde mono-thème, combinabilité
       `--yaml` (R-1..R-6, check 10), nommage déterministe, idempotence ×2 (ALL),
       parité hôte/dépôt du skill.
+      Task 31 (v2.3.2, recommandation n°2 — trace 1a226547e6492c71) : +1 check
+      garde mono-source au §0 du gabarit theme-template ×2 (version attendue
+      2.3.2).
 
 Sections S1-S5 (une par objectif), checks binaires PASS/FAIL, stdlib + PyYAML.
 Rapport : scripts/task27-tests-report.json + download/rapport-task27-tests-clone-chat.md
@@ -408,11 +411,16 @@ def s5() -> None:
     # Parité skill hôte/dépôt + version
     sk_h = HOST / "skills" / "clone-chat" / "SKILL.md"
     sk_r = REPO / "skills" / "clone-chat" / "SKILL.md"
-    check("S5", "parité skill hôte/dépôt (SHA identiques) + version 2.3.1",
-          sha(sk_h) == sha(sk_r) and "version: 2.3.1" in lire(sk_h))
+    check("S5", "parité skill hôte/dépôt (SHA identiques) + version 2.3.2",
+          sha(sk_h) == sha(sk_r) and "version: 2.3.2" in lire(sk_h))
     gab_h = HOST / "skills" / "clone-chat" / "références" / "theme-template.md"
     gab_r = REPO / "skills" / "clone-chat" / "références" / "theme-template.md"
     check("S5", "parité gabarit theme-template.md ×2", sha(gab_h) == sha(gab_r))
+    # Task 31 (v2.3.2, recommandation n°2 — garde mono-source au §0 du gabarit)
+    check("S5", "garde mono-source v2.3.2 présente au §0 du gabarit ×2",
+          "Garde mono-source (v2.3.2)" in lire(gab_h)
+          and "zéro improvisation hors ancrage" in lire(gab_h)
+          and sha(gab_h) == sha(gab_r))
 
 
 # ══ Rapport ══

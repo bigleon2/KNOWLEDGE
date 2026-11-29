@@ -1,7 +1,7 @@
 # RAPPORT — TESTS FONCTIONNELS CLONE-CHAT v2.3.0 — TASK 27
 
 > **Date** : 2026-11-29 · **Trace** : 1a2262f6cc5e0b51 · **Batterie** : `scripts/task27-tests-clone-chat.py` (stdlib + PyYAML 6.0.3)
-> **Verdict global** : **PASS — 76/76 PASS**
+> **Verdict global** : **PASS — 77/77 PASS**
 > **Verdict T4 (concaténation)** : COUVERTURE INTÉGRALE (70/70) — zéro écart, faits transverses portés par l'index (v2.3.1 §1.12.1), 9 détail(s) historique(s) de périmètre supplémentaire(s) valide(s), zéro fabrication ; la concaténation + index NE REMPLACE PAS le clone complet canonique (garde §1.12.2 auto-suffisance périmétrique)
 
 ## Synthèse par objectif de la directive
@@ -12,7 +12,7 @@
 | S2 | T2 — `(ALL)` utilise `--theme` | 12/12 |
 | S3 | T3 — clones valides, cohérents, fonctionnels | 36/36 |
 | S4 | T4 — idempotence de concaténation vs clone complet | 5/5 |
-| S5 | T5 — autres tests judicieux | 15/15 |
+| S5 | T5 — autres tests judicieux | 16/16 |
 
 ## Détail des classes de faits (T4)
 
@@ -113,5 +113,6 @@ Aucun — couverture bidirectionnelle intégrale.
 - [PASS] check 10 (d) + R-4 : idempotence bytes (parse → dump → identique)
 - [PASS] R-2 provenance : meta.source_md + meta.sha256_source (SHA-256 du canonique)
 - [PASS] R-1 non-canonique : le jumeau est une VUE DÉRIVÉE — son contenu est un sous-ensemble de la source Markdown (aucune information ajoutée)
-- [PASS] parité skill hôte/dépôt (SHA identiques) + version 2.3.1
+- [PASS] parité skill hôte/dépôt (SHA identiques) + version 2.3.2
 - [PASS] parité gabarit theme-template.md ×2
+- [PASS] garde mono-source v2.3.2 présente au §0 du gabarit ×2
