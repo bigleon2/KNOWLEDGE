@@ -1,6 +1,6 @@
 ---
 name: clone-chat
-version: 2.3.0
+version: 2.3.1
 category: ecosystem
 language: fr
 tags:
@@ -30,6 +30,10 @@ description: >
   « YALM », trace 1a221e5599452e2d, interprétée YAML) produit en tandem un
   jumeau `.yaml` structuré dérivé du clone (vue machine non canonique,
   idempotente) ; le Markdown demeure l'instantané canonique.
+  Faits transverses v2.3.1 : en mode `(ALL)`, tout fait clé de la discussion
+  n'appartenant au périmètre d'aucun thème est attribué à l'index (carte
+  globale de la discussion) — l'union des clones + l'index couvre
+  l'intégralité des faits clés du clone complet (§1.12.1).
   Archive la session pour reprise par une session héritière.
 dependencies:
   - skill: gen-plan
@@ -257,6 +261,18 @@ Statut : `ACTIF` (sous-projet en cours) / `CLÔTURÉ` (archivé).
 distinguable, la table contient 1 ligne et la mention explicite « aucun sous-projet
 distinguable ». Aucun thème inventé.
 
+**Attribution des faits transverses (v2.3.1)** : à l'exécution de `(ALL)`, tout
+fait clé de la discussion (commit, suite worklog, trace_id, artefact, version,
+cron…) n'appartenant au périmètre d'AUCUN thème — constaté par écart entre le
+clone complet et l'union des clones thématiques — est attribué à l'**index**
+`(ALL)`, carte globale de la discussion (§1.12.3), dans une section dédiée
+« Faits transverses » avec sa preuve d'ancrage. Garde : l'union {clones
+thématiques} ∪ {index} doit couvrir l'intégralité des faits clés du clone
+complet (cible : couverture intégrale, zéro fait perdu) ; un fait transverse
+n'est JAMAIS injecté dans un clone thématique (contamination check 9(a)) ni
+inventé hors ancrage (R4, preuve ≥2). Un thème « transverse » explicite reste
+une variante documentée mais l'index est la voie par défaut.
+
 #### §1.12.2 Clone thématique (`(<theme>)`)
 
 Le clone thématique suit la structure §0-§5 du gabarit `références/theme-template.md`
@@ -283,7 +299,9 @@ avec filtrage par thème :
 
 `<theme> = "ALL"` : exécuter `--theme` puis générer un clone thématique PAR thème de la
 table, plus un index `<sujet>-clone-themes-index-<AAAA-MM-JJ>.md` récapitulant : table
-des thèmes, fichiers produits, tailles, verdicts de validation (9/9). Idempotence :
+des thèmes, fichiers produits, tailles, verdicts de validation (9/9) et faits
+transverses (v2.3.1 — §1.12.1 : faits clés sans thème, avec preuve d'ancrage, pour
+garantir union {clones} ∪ {index} ≡ faits clés du clone complet). Idempotence :
 ré-exécution régénère les mêmes noms de fichiers (même périmètre → écrasement à
 l'identique) ; périmètre modifié → nouveaux fichiers, l'ancien index reste lisible.
 
@@ -555,3 +573,8 @@ Vérifier que (SHARED §3.2) :
   DÉRIVÉ (vue machine non canonique — R4), idempotent, validé par le check 10 (§1.14) ;
   le Markdown demeure l'unique instantané canonique ; « YALM » (formulation propriétaire)
   est la lecture propriétaire de YAML, alias accepté au déclencheur
+- Faits transverses (v2.3.1) : en mode `(ALL)`, les faits clés sans thème sont portés par
+  l'index (carte globale) dans une section dédiée « Faits transverses » avec preuve
+  d'ancrage — jamais injectés dans un clone thématique (check 9(a)) ; l'union
+  {clones thématiques} ∪ {index} couvre l'intégralité des faits clés du clone complet
+  (§1.12.1) ; le clone complet demeure le seul instantané canonique (garde §1.12.2)

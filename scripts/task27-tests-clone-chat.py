@@ -9,6 +9,9 @@ Directive (trace 1a2262f6cc5e0b51) — 5 objectifs de test :
       réutilisables dans une autre discussion).
   T4  concaténation des clones (ALL) idempotente au clone complet `clone-chat`
       sur la même discussion (comparaison bidirectionnelle des faits clés).
+      Task 29 (v2.3.1 §1.12.1) : l'union mesurée = 7 clones + INDEX (production
+      complète de (ALL), §1.12.3) — les faits transverses sont portés par
+      l'index ; cible couverture intégrale 70/70.
   T5  autres tests judicieux : garde thème inconnu, garde mono-thème, combinabilité
       `--yaml` (R-1..R-6, check 10), nommage déterministe, idempotence ×2 (ALL),
       parité hôte/dépôt du skill.
@@ -214,7 +217,11 @@ def s3() -> None:
 
 
 # ══ S4 — T4 : idempotence de concaténation (ALL) ↔ clone complet ══
-# Écarts T4 classés a priori (constat d'analyse — chacun documenté, aucun masqué) :
+# Écarts T4 clos par la Task 29 (v2.3.1 §1.12.1 « Attribution des faits
+# transverses » — recommandation n°1 du rapport d'analyse prompt négatif,
+# trace 1a2263f8002afc81) : les 4 faits transverses sont désormais portés par
+# l'index (ALL). La classification demeure en garde de repli : tout écart
+# résiduel inexpliqué = FAIL (aucun masquage).
 #  - artefacts du thème caches-semantiques (CLÔTURÉ, §1-§3 byte-stables 20261128 :
 #    enrichissement interdit par la règle de cache §1.13)
 #  - 99318bba : ancrage narratif T0 fenêtre 15 (récit du clone complet, périmètre
@@ -222,16 +229,22 @@ def s3() -> None:
 #  - "suites 179" : écart de formulation — « suites 179-181 » (§1bis canonique) vs
 #    « suite 179 » (clone thématique, singulier) — information couverte
 ECARTS_T4_CLASSES = {
-    "99318bba": "ancrage narratif T0 fenêtre 15 (caches-semantiques)",
-    "cw-task19-projet-report.json": "artefact thème caches-semantiques (§1-§3 byte-stable, clôturé)",
-    "verify-correct-work.py": "artefact thème caches-semantiques (§1-§3 byte-stable, clôturé)",
-    "suites 179": "écart de formulation (suites 179-181 vs suite 179) — information couverte",
+    "99318bba": "ancrage narratif T0 fenêtre 15 (caches-semantiques) — clos v2.3.1 (index)",
+    "cw-task19-projet-report.json": "artefact thème caches-semantiques (§1-§3 byte-stable) — clos v2.3.1 (index)",
+    "verify-correct-work.py": "artefact thème caches-semantiques (§1-§3 byte-stable) — clos v2.3.1 (index)",
+    "suites 179": "écart de formulation (suites 179-181 vs suite 179) — clos v2.3.1 (index)",
 }
+
+FAITS_TRANSVERSES_ATTENDUS = ["99318bba", "suites 179-181", "cw-task19-projet-report.json",
+                             "verify-correct-work.py"]
 
 
 def s4() -> None:
-    print("S4 — T4 : concaténation des clones (ALL) vs clone complet")
+    print("S4 — T4 : concaténation des clones (ALL) + index vs clone complet")
+    # Union = production COMPLÈTE de (ALL) : 7 clones thématiques + index
+    # (v2.3.1 §1.12.1 — les faits transverses sont portés par l'index)
     union = "\n\n".join(lire(DL / f"{SUJET}-clone-theme-{s}-{DATE}.md") for s in SLUGS)
+    union += "\n\n" + lire(INDEX)
     complet = lire(COMPLET)
     # Périmètre de comparaison : §1-§3 du clone complet (faits, pas les §4/§5 d'usage)
     i1, i4 = complet.find("## §1 —"), complet.find("## §4 —")
@@ -262,6 +275,16 @@ def s4() -> None:
                 f"faits clés — tout écart résiduel est classé et documenté (aucun écart inexpliqué)",
           not non_classes, json.dumps(non_classes, ensure_ascii=False)[:350])
     resultats["t4_couverture"] = f"{total_faits - total_miss}/{total_faits}"
+    # v2.3.1 §1.12.1 : l'index porte la section « Faits transverses » — les 4
+    # écarts constatés Task 27 doivent y figurer, avec preuve d'ancrage
+    idx_txt = lire(INDEX)
+    check("S4", "index porte la section « Faits transverses (v2.3.1 §1.12.1) »",
+          "## Faits transverses (v2.3.1 §1.12.1)" in idx_txt)
+    check("S4", "les 4 faits transverses (99318bba, suites 179-181, "
+                "cw-task19-projet-report.json, verify-correct-work.py) figurent dans "
+                "l'index avec preuves ≥2 (R4)",
+          all(f in idx_txt for f in FAITS_TRANSVERSES_ATTENDUS)
+          and idx_txt.count("Preuves (≥2, R4)") >= 4)
     # Réciproque : l'union n'invente rien — tout fait supplémentaire (détail historique
     # de périmètre que le clone complet compresse) doit être traçable dans le corpus de
     # cache validé 20261128 (génération Task 20, 9/9 ×7) ou dans le worklog.
@@ -285,10 +308,16 @@ def s4() -> None:
     strictement_idempotente = total_miss == 0 and not extras
     resultats["t4_verdict"] = (
         "IDEMPOTENTE (bidirectionnelle, 100 %)" if strictement_idempotente
-        else f"QUASI-IDEMPOTENTE ({resultats['t4_couverture']}) — {total_miss} écart(s) "
-             f"classé(s) et documenté(s), {len(extras)} détail(s) historique(s) de périmètre "
-             f"supplémentaire(s) valide(s), zéro fabrication ; la concaténation NE REMPLACE "
-             f"PAS le clone complet canonique (garde §1.12.2 auto-suffisance périmétrique)")
+        else (f"COUVERTURE INTÉGRALE ({resultats['t4_couverture']}) — zéro écart, faits "
+              f"transverses portés par l'index (v2.3.1 §1.12.1), {len(extras)} détail(s) "
+              f"historique(s) de périmètre supplémentaire(s) valide(s), zéro fabrication ; "
+              f"la concaténation + index NE REMPLACE PAS le clone complet canonique "
+              f"(garde §1.12.2 auto-suffisance périmétrique)"
+              if total_miss == 0
+              else f"QUASI-IDEMPOTENTE ({resultats['t4_couverture']}) — {total_miss} écart(s) "
+                   f"classé(s) et documenté(s), {len(extras)} détail(s) historique(s) de périmètre "
+                   f"supplémentaire(s) valide(s), zéro fabrication ; la concaténation NE REMPLACE "
+                   f"PAS le clone complet canonique (garde §1.12.2 auto-suffisance périmétrique)"))
     # Idempotence ×2 des productions (re-jeu réel des générateurs, SHA avant/après)
     shas_avant = {p.name: sha(p) for p in
                   [DL / f"{SUJET}-clone-theme-{s}-{DATE}.md" for s in SLUGS] + [INDEX, COMPLET]}
@@ -379,8 +408,8 @@ def s5() -> None:
     # Parité skill hôte/dépôt + version
     sk_h = HOST / "skills" / "clone-chat" / "SKILL.md"
     sk_r = REPO / "skills" / "clone-chat" / "SKILL.md"
-    check("S5", "parité skill hôte/dépôt (SHA identiques) + version 2.3.0",
-          sha(sk_h) == sha(sk_r) and "version: 2.3.0" in lire(sk_h))
+    check("S5", "parité skill hôte/dépôt (SHA identiques) + version 2.3.1",
+          sha(sk_h) == sha(sk_r) and "version: 2.3.1" in lire(sk_h))
     gab_h = HOST / "skills" / "clone-chat" / "références" / "theme-template.md"
     gab_r = REPO / "skills" / "clone-chat" / "références" / "theme-template.md"
     check("S5", "parité gabarit theme-template.md ×2", sha(gab_h) == sha(gab_r))

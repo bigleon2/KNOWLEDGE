@@ -16,6 +16,13 @@ Check 9 intégré AVANT écriture (FAIL-CLOSE) : (c) slug dans le nom, (b) §0bi
 exclusions, (d) preuves ≥2 en en-tête, (a) aucun slug voisin hors-thème en
 §1-§3 (tolérance pointeurs de fichiers — enseignement Task 20).
 Idempotence §1.12.3 : ré-exécution → mêmes noms, écrasement à l'identique.
+
+Task 29 (trace 1a2264508bc0ffdd) — v2.3.1 §1.12.1 « Attribution des faits
+transverses » : l'index porte une section dédiée « Faits transverses » — faits
+clés du clone complet n'appartenant au périmètre d'AUCUN thème (constat T4 du
+rapport Task 27 : 66/70, 4 écarts), chacun avec sa preuve d'ancrage. Garde :
+union {clones} ∪ {index} ≡ faits clés du clone complet (cible 70/70). Jamais
+injectés dans un clone thématique (check 9(a) contamination).
 """
 import hashlib
 import json
@@ -309,6 +316,36 @@ def check9(texte: str, slug: str, autres_slugs: list, nom: str) -> list:
     return fails
 
 
+# ── Faits transverses (v2.3.1 §1.12.1) — faits clés du clone complet sans thème.
+# Constat T4 Task 27 : 4 écarts (66/70). Chacun ancré ≥2 preuves (R4) : clone
+# complet 12ᵉ génération + worklog. AUCUN ajout dans les clones thématiques
+# (check 9(a)) — attribution à l'index, carte globale de la discussion.
+FAITS_TRANSVERSES = [
+    ("commit `99318bba`",
+     "HEAD intermédiaire de la lignée (suite 174, fenêtre 15) — ancrage narratif T0 "
+     "du clone complet ; périmètre d'énonciation caches-semantiques mais fait de la "
+     "chaîne git globale (précède 2ec35b6c → bb043381 → 0666987e → a2b6a49c → "
+     "673382bc → 6453546d → 15db371c)",
+     "clone complet §1bis + worklog suites 173-174"),
+    ("suites 179-181",
+     "suites worklog transverses (continuations cron 553419 et clôtures) — la "
+     "formulation canonique plurielle « suites 179-181 » n'apparaît qu'au §1bis du "
+     "clone complet (ligne thème git-pendances) ; les clones thématiques portent la "
+     "forme singulière « suite 179 »",
+     "clone complet §1bis + worklog suites 179-181"),
+    ("`scripts/cw-task19-projet-report.json`",
+     "rapport JSON correct-work Task 19 (CW --bloc PASS 25/25 ×2) — artefact du thème "
+     "caches-semantiques CLÔTURÉ dont les §1-§3 sont byte-stables (cache §1.13 : "
+     "enrichissement interdit) → attribution à l'index",
+     "clone complet §2 + disque scripts/cw-task19-projet-report.json"),
+    ("`verify-correct-work.py`",
+     "arbitre correct-work recalibré v2.12.2 (PM_PATH + EXPECTED_VERSION, commit "
+     "8a0eae0c) — même cause : artefact du thème clôturé byte-stable → attribution "
+     "à l'index (l'arbitre sert à TOUTES les tâches, y compris transverses)",
+     "clone complet §2/§3 + disque skills/correct-work/scripts/verify-correct-work.py"),
+]
+
+
 def main() -> int:
     slugs = [t["slug"] for t in THEMES]
     produits = []
@@ -338,7 +375,7 @@ def main() -> int:
         for p in produits)
     index = (
         f"# INDEX DES CLONES THÉMATIQUES — `clone-chat (ALL)` — SESSION WEB-220878ED\n\n"
-        f"> **Date** : 2026-11-29 · **Mode** : `clone-chat (ALL)` (§1.12.3, v2.3.0) · **Trace** : 1a2262f6cc5e0b51 (Task 27 — tests fonctionnels)\n"
+        f"> **Date** : 2026-11-29 · **Mode** : `clone-chat (ALL)` (§1.12.3, v2.3.1) · **Trace** : 1a2264508bc0ffdd (Task 29 — clôture T4, faits transverses §1.12.1) · exécution initiale Task 27 (1a2262f6cc5e0b51)\n"
         f"> **Test préalable** : directive T2 — la table ci-dessous est la table produite par l'exécution `clone-chat --theme` du 2026-11-29 (G2) : `(ALL)` utilise `--theme`\n"
         f"> **Source de la table** : exécution `clone-chat --theme` 2026-11-29 (worklog suites 165-181, 11 clones complets, artefacts disque — preuves ≥2 R4 par thème)\n"
         f"> **Cache §1.13** : §1-§3 des sessions couvertes réutilisés byte-stables des clones thématiques 20261128 ; delta = suites 176-181 + Task 27\n"
@@ -350,6 +387,16 @@ def main() -> int:
         f"| Fichier | Taille | Verdict check 9 |\n"
         f"|---------|--------|-----------------|\n{lignes_fich}\n"
         f"| `{SUJET}-clone-themes-index-{DATE}.md` | ce fichier | index (sans check 9) |\n\n"
+        f"## Faits transverses (v2.3.1 §1.12.1)\n\n"
+        f"Faits clés du clone complet `{CANONIQUE}` n'appartenant au périmètre d'aucun "
+        f"thème de la table — attribués à cet index, carte globale de la discussion "
+        f"(§1.12.1 v2.3.1) ; jamais injectés dans un clone thématique (check 9(a)). "
+        f"Garde : l'union des 7 clones + cet index couvre l'intégralité des faits clés "
+        f"du clone complet.\n\n"
+        + "\n".join(
+            f"- **{nom}** — {desc}. Preuves (≥2, R4) : {preuves}."
+            for nom, desc, preuves in FAITS_TRANSVERSES)
+        + "\n\n"
         f"## Convention de reprise\n\n"
         f"1. Reprendre UN sous-projet : ouvrir le clone thématique correspondant (auto-suffisant sur son périmètre).\n"
         f"2. Reprendre la discussion GLOBALE : ouvrir le clone complet canonique `{CANONIQUE}` — les clones thématiques ne le remplacent jamais.\n"

@@ -288,9 +288,19 @@
     ],
     "S4": [
       {
-        "check": "couverture clone complet → union (ALL) : 66/70 faits clés — tout écart résiduel est classé et documenté (aucun écart inexpliqué)",
+        "check": "couverture clone complet → union (ALL) : 70/70 faits clés — tout écart résiduel est classé et documenté (aucun écart inexpliqué)",
         "verdict": "PASS",
         "detail": "{}"
+      },
+      {
+        "check": "index porte la section « Faits transverses (v2.3.1 §1.12.1) »",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "les 4 faits transverses (99318bba, suites 179-181, cw-task19-projet-report.json, verify-correct-work.py) figurent dans l'index avec preuves ≥2 (R4)",
+        "verdict": "PASS",
+        "detail": ""
       },
       {
         "check": "réciproque : zéro fabrication — tout fait supplémentaire traçable au corpus de cache validé 20261128 ou au worklog",
@@ -370,7 +380,7 @@
         "detail": ""
       },
       {
-        "check": "parité skill hôte/dépôt (SHA identiques) + version 2.3.0",
+        "check": "parité skill hôte/dépôt (SHA identiques) + version 2.3.1",
         "verdict": "PASS",
         "detail": ""
       },
@@ -381,8 +391,8 @@
       }
     ]
   },
-  "ok": 74,
-  "total": 74,
+  "ok": 76,
+  "total": 76,
   "t4_classes": {
     "traces": 8,
     "commits": 17,
@@ -391,20 +401,9 @@
     "versions": 8,
     "crons": 1
   },
-  "t4_manquants": {
-    "commits": [
-      "99318bba"
-    ],
-    "suites": [
-      "suites 179"
-    ],
-    "artefacts": [
-      "cw-task19-projet-report.json",
-      "verify-correct-work.py"
-    ]
-  },
+  "t4_manquants": {},
   "t4_non_classes": {},
-  "t4_couverture": "66/70",
+  "t4_couverture": "70/70",
   "t4_extras": {
     "détails_historiques_valides": [
       "1a22180f31f0d481",
@@ -419,5 +418,5 @@
     ],
     "fabriqués": []
   },
-  "t4_verdict": "QUASI-IDEMPOTENTE (66/70) — 4 écart(s) classé(s) et documenté(s), 9 détail(s) historique(s) de périmètre supplémentaire(s) valide(s), zéro fabrication ; la concaténation NE REMPLACE PAS le clone complet canonique (garde §1.12.2 auto-suffisance périmétrique)"
+  "t4_verdict": "COUVERTURE INTÉGRALE (70/70) — zéro écart, faits transverses portés par l'index (v2.3.1 §1.12.1), 9 détail(s) historique(s) de périmètre supplémentaire(s) valide(s), zéro fabrication ; la concaténation + index NE REMPLACE PAS le clone complet canonique (garde §1.12.2 auto-suffisance périmétrique)"
 }
