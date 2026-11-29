@@ -46,7 +46,7 @@ read_when:
 - Hook gen-plan **É5-DISCIPLINES** (v3.49.0) : à E5/E7, gen-plan exécute `routage-disciplines.py` et dérive la section « Orchestration des disciplines » du plan
 - Toute exécution d'un plan d'actions multi-groupes où la coordination des disciplines ou de tâches parallèles liées est en jeu
 
-## §0 — Contexte Système (SHARED v1.7.47)
+## §0 — Contexte Système (SHARED v1.7.48)
 
 > Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL
 > Conventions : kebab-case (dossiers/fichiers) | semver (versions) | #token (tags) | {{VARIABLE}} (variables) | @mon-ecosysteme/ (PMs) | @historique/ (archive documentaire des versions — R4 git mv byte-identité, R2 jamais éditer, jamais source d'installation KO-L003)
