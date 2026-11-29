@@ -1,0 +1,423 @@
+{
+  "sections": {
+    "S1": [
+      {
+        "check": "table des thèmes au format §1.12.1 (7 colonnes)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "7 thèmes détectés, slugs uniques kebab-case",
+        "verdict": "PASS",
+        "detail": "['kps-conversion', 'ecosysteme-gif-photo', 'installation-ecosysteme', 'gen-plan-optimisation', 'git-pendances', 'clone-chat-archivage', 'caches-semantiques']"
+      },
+      {
+        "check": "statut ACTIF/CLÔTURÉ sur chaque ligne (7)",
+        "verdict": "PASS",
+        "detail": "['CLÔTURÉ', 'CLÔTURÉ', 'ACTIF (garde permanente)', 'ACTIF (évolutions continues)', 'ACTIF (n°1 révocation PATs CRITIQUE ouverte)', 'ACTIF (tests fonctionnels Task 27 en cours)', 'CLÔTURÉ (livré fenêtre 15, re-jeux en place, aucune activité depuis)']"
+      },
+      {
+        "check": "preuves ≥2 citées par thème (colonne non vide)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "drift de statut tracé : caches-semantiques ACTIF → CLÔTURÉ (§3.5)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "--theme : AUCUN clone produit (7+index du jour = production (ALL) seule)",
+        "verdict": "PASS",
+        "detail": "7 clones + 1 index"
+      },
+      {
+        "check": "spéc §1.12.1 : « AUCUN clone produit » (hôte)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "spéc §1.12.1 : « AUCUN clone produit » (dépôt)",
+        "verdict": "PASS",
+        "detail": ""
+      }
+    ],
+    "S2": [
+      {
+        "check": "index déclare « Source de la table : exécution clone-chat --theme 2026-11-29 »",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "table index (ALL) ≡ table --theme (mêmes 7 slugs, même ordre)",
+        "verdict": "PASS",
+        "detail": "idx=['kps-conversion', 'ecosysteme-gif-photo', 'installation-ecosysteme', 'gen-plan-optimisation', 'git-pendances', 'clone-chat-archivage', 'caches-semantiques'] vs §1bis=['kps-conversion', 'ecosysteme-gif-photo', 'installation-ecosysteme', 'gen-plan-optimisation', 'git-pendances', 'clone-chat-archivage', 'caches-semantiques']"
+      },
+      {
+        "check": "statuts index ≡ statuts --theme",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "(ALL) = 1 clone PAR thème de la table + index (8 fichiers, §1.12.3)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[kps-conversion] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[ecosysteme-gif-photo] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[installation-ecosysteme] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[gen-plan-optimisation] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[git-pendances] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[clone-chat-archivage] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[caches-semantiques] en-tête cite la table source --theme (trace 1a2262f6cc5e0b51)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "rapport produits : 7 clones + index consignés",
+        "verdict": "PASS",
+        "detail": "8"
+      }
+    ],
+    "S3": [
+      {
+        "check": "[kps-conversion] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[kps-conversion] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[kps-conversion] faits spécifiques du thème préservés (3 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[kps-conversion] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[ecosysteme-gif-photo] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[ecosysteme-gif-photo] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[ecosysteme-gif-photo] faits spécifiques du thème préservés (3 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[ecosysteme-gif-photo] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[installation-ecosysteme] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[installation-ecosysteme] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[installation-ecosysteme] faits spécifiques du thème préservés (6 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[installation-ecosysteme] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[gen-plan-optimisation] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[gen-plan-optimisation] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[gen-plan-optimisation] faits spécifiques du thème préservés (4 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[gen-plan-optimisation] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[git-pendances] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[git-pendances] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[git-pendances] faits spécifiques du thème préservés (5 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[git-pendances] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[clone-chat-archivage] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[clone-chat-archivage] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[clone-chat-archivage] faits spécifiques du thème préservés (6 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[clone-chat-archivage] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[caches-semantiques] check 9 : (a) sans hors-thème (b) §0bis (c) slug (d) preuves ≥2",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[caches-semantiques] checks 1-8 : §0 règle zéro, §1 sessions, §2/§3, §4 état+prochaine étape, §5 auto-clonage 9/9",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[caches-semantiques] faits spécifiques du thème préservés (4 attendus)",
+        "verdict": "PASS",
+        "detail": "manquants=[]"
+      },
+      {
+        "check": "[caches-semantiques] auto-suffisance périmétrique : renvoi canonique + reprise globale",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "cache §1.13 : §1-§3 sessions couvertes byte-stables (git-pendances)",
+        "verdict": "PASS",
+        "detail": "segment 3414 car. absent du clone 20261129"
+      },
+      {
+        "check": "[installation-ecosysteme] delta 2026-11-29 présent (§1.4 + §4bis)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[gen-plan-optimisation] delta 2026-11-29 présent (§1.4 + §4bis)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[git-pendances] delta 2026-11-29 présent (§1.4 + §4bis)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[clone-chat-archivage] delta 2026-11-29 présent (§1.4 + §4bis)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[caches-semantiques] delta 2026-11-29 présent (§1.4 + §4bis)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[kps-conversion] périmètre inchangé tracé (cache byte-stable, aucun thème inventé)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "[ecosysteme-gif-photo] périmètre inchangé tracé (cache byte-stable, aucun thème inventé)",
+        "verdict": "PASS",
+        "detail": ""
+      }
+    ],
+    "S4": [
+      {
+        "check": "couverture clone complet → union (ALL) : 66/70 faits clés — tout écart résiduel est classé et documenté (aucun écart inexpliqué)",
+        "verdict": "PASS",
+        "detail": "{}"
+      },
+      {
+        "check": "réciproque : zéro fabrication — tout fait supplémentaire traçable au corpus de cache validé 20261128 ou au worklog",
+        "verdict": "PASS",
+        "detail": "fabriques=[]"
+      },
+      {
+        "check": "idempotence ×2 : re-jeu des générateurs → SHA identiques ×8 (§1.12.3 + §1.13)",
+        "verdict": "PASS",
+        "detail": ""
+      }
+    ],
+    "S5": [
+      {
+        "check": "garde thème inconnu : AUCUN clone pour slug hors table (erreur contrôlée)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "spéc garde §1.12.2 : « thème non reconnu — choisir dans la table » (hôte)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "spéc garde mono-thème §1.12.1 (hôte)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "spéc garde §1.12.2 : « thème non reconnu — choisir dans la table » (dépôt)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "spéc garde mono-thème §1.12.1 (dépôt)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "index porte la garde (tout autre slug → erreur contrôlée)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "nommage déterministe : <sujet>-clone-theme-<slug>-<date>.md + index, 8 uniques",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "check 10 (a) : le jumeau .yaml parse sans erreur (PyYAML 6.0.3)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "check 10 (b) : 9 clés racines présentes (§1.14)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "check 10 (c) : couverture — chaque section §0-§5 du clone a son équivalent",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "check 10 (d) + R-4 : idempotence bytes (parse → dump → identique)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "R-2 provenance : meta.source_md + meta.sha256_source (SHA-256 du canonique)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "R-1 non-canonique : le jumeau est une VUE DÉRIVÉE — son contenu est un sous-ensemble de la source Markdown (aucune information ajoutée)",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "parité skill hôte/dépôt (SHA identiques) + version 2.3.0",
+        "verdict": "PASS",
+        "detail": ""
+      },
+      {
+        "check": "parité gabarit theme-template.md ×2",
+        "verdict": "PASS",
+        "detail": ""
+      }
+    ]
+  },
+  "ok": 74,
+  "total": 74,
+  "t4_classes": {
+    "traces": 8,
+    "commits": 17,
+    "suites": 17,
+    "artefacts": 19,
+    "versions": 8,
+    "crons": 1
+  },
+  "t4_manquants": {
+    "commits": [
+      "99318bba"
+    ],
+    "suites": [
+      "suites 179"
+    ],
+    "artefacts": [
+      "cw-task19-projet-report.json",
+      "verify-correct-work.py"
+    ]
+  },
+  "t4_non_classes": {},
+  "t4_couverture": "66/70",
+  "t4_extras": {
+    "détails_historiques_valides": [
+      "1a22180f31f0d481",
+      "5ed9a36b",
+      "v0.12.1",
+      "v1.10.8",
+      "v1.7.1",
+      "v1.7.47",
+      "v2.0.2",
+      "v3.44.0",
+      "v3.48.0"
+    ],
+    "fabriqués": []
+  },
+  "t4_verdict": "QUASI-IDEMPOTENTE (66/70) — 4 écart(s) classé(s) et documenté(s), 9 détail(s) historique(s) de périmètre supplémentaire(s) valide(s), zéro fabrication ; la concaténation NE REMPLACE PAS le clone complet canonique (garde §1.12.2 auto-suffisance périmétrique)"
+}

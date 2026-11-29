@@ -1,0 +1,61 @@
+{
+  "date": "20261129",
+  "trace": "1a2262f6cc5e0b51",
+  "canonique": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
+  "produits": [
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-kps-conversion-20261129.md",
+      "slug": "kps-conversion",
+      "statut_theme": "CLÔTURÉ",
+      "taille": 9015,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-ecosysteme-gif-photo-20261129.md",
+      "slug": "ecosysteme-gif-photo",
+      "statut_theme": "CLÔTURÉ",
+      "taille": 9234,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-installation-ecosysteme-20261129.md",
+      "slug": "installation-ecosysteme",
+      "statut_theme": "ACTIF (garde permanente)",
+      "taille": 13388,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-gen-plan-optimisation-20261129.md",
+      "slug": "gen-plan-optimisation",
+      "statut_theme": "ACTIF (évolutions continues)",
+      "taille": 11477,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
+      "slug": "git-pendances",
+      "statut_theme": "ACTIF (n°1 révocation PATs CRITIQUE ouverte)",
+      "taille": 10726,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-clone-chat-archivage-20261129.md",
+      "slug": "clone-chat-archivage",
+      "statut_theme": "ACTIF (tests fonctionnels Task 27 en cours)",
+      "taille": 13463,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-theme-caches-semantiques-20261129.md",
+      "slug": "caches-semantiques",
+      "statut_theme": "CLÔTURÉ (livré fenêtre 15, re-jeux en place, aucune activité depuis)",
+      "taille": 11353,
+      "check9": "9/9 PASS"
+    },
+    {
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261129.md",
+      "slug": "(index)",
+      "check9": "index (sans check 9)"
+    }
+  ]
+}
