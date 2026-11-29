@@ -10,9 +10,9 @@
     "README.md": "4d125af62803e05e9e4d5ba69df858809866bda2786703210d3ac2b9b690920c",
     "SYNC-CONTEXT.md": "4eacd593907b31e29cd4d2187f6ab45aaf9bd4db9a8071c33a4d3da40b2538c7",
     "piliers/scripts/certification-complete.py": "72375701931f430834a34af39a096d0ba739d886f51f621572f42e4428d40174",
-    "piliers/scripts/check-ecosysteme-integrity.py": "bc584e22b9f6bd6e64d7bebc84eb22376e77e4ade1356383c689caff45df3bff",
+    "piliers/scripts/check-ecosysteme-integrity.py": "ece9075a6a7e8746b6f19af1087717b403aea1c854b1712db56a28db8610460c",
     "piliers/scripts/install-ecosysteme-local.sh": "47322f0a5a2c596eea8447267d582b98aa791d647d50eecde991da11496d21db",
-    "piliers/skills/KNOWLEDGE.md": "58eb944b190af3a8740ae6af44defb5afcf52487f93cf29be6b257a57e797682",
+    "piliers/skills/KNOWLEDGE.md": "ef3fde1df4d7c882426ba35d023df9a80c755df87bbc33ed9c87353d3dc6b6c7",
     "piliers/skills/correct-work/SKILL.md": "1c6b16cdc1cff4838f9d5b51e57b327b6df75ac067dff551a41e41cae1d583a3",
     "piliers/skills/gen-plan/SKILL.md": "6f90612617d00608370f11bcdfb983b2f919cc32b74695e855b136312d2793bb"
   },
@@ -28,7 +28,7 @@
     "SYNC-CONTEXT.md": "4eacd593907b31e29cd4d2187f6ab45aaf9bd4db9a8071c33a4d3da40b2538c7"
   },
   "download": {
-    "mon-ecosysteme_archive.zip": "f7b362549ac9791bc5676c8016cd161cbf4ae8473e8d4de38202d68aad3b6b53"
+    "mon-ecosysteme_archive.zip": "541c3ae097ad035cd7f18c2c77922711e85f3c623902dccecb56957785bf7f62"
   },
   "skills": {
     "add-template-pdf": {
@@ -176,8 +176,8 @@
       "version": "1.0.3"
     },
     "prompt-engineering": {
-      "sha256": "32b853d1b3aae715669047948f60ac70da6deba124786b03cf601cab7567c77f",
-      "version": "2.3.1"
+      "sha256": "b10c14d842eaf85b90f80dff44bb1796684c6c05d3d3ba1361c856a954ce9428",
+      "version": "2.4.0"
     },
     "re-curation": {
       "sha256": "42b7d4b52595e0a56ec6ef3fa9f91a7f02cd3a08b2e15dcc08c0949f86f6bf41",

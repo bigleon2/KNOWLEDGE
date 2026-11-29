@@ -1,6 +1,6 @@
 ---
 name: prompt-engineering
-version: 2.3.1
+version: 2.4.0
 category: ecosystem
 language: fr
 tags:
@@ -14,6 +14,8 @@ description: >
   déclencheurs officiels des artefacts de prompts (PMs, SKILL.md).
   Spécialise la méthode prompt-engineering (méthode-mère : gen-plan ; source de vérité : SHARED §7)
   ; matérialisé le 2026-09-06 (recommandation de session, §5.2).
+  Depuis v2.4.0, toute Rédaction (M1) ouvre le prompt produit par un préambule
+  PERSONA d'expert du domaine détecté (§1.6, scripts/detecteur-persona.py).
 dependencies:
   - skill: gen-plan
     version: ">=3.7.0"
@@ -51,7 +53,7 @@ prompt-engineering est le skill d'**optimisation fine des prompts complexes** de
 
 | Opération | Description | Artefacts typiques |
 |-----------|-------------|--------------------|
-| **Rédaction** | Production d'un prompt nouveau à partir d'une intention (objectif, contraintes, formats de sortie) | PM, SKILL.md, evals |
+| **Rédaction** | Production d'un prompt nouveau à partir d'une intention (objectif, contraintes, formats de sortie), ouvert par le préambule PERSONA (§1.6) | PM, SKILL.md, evals |
 | **Restructuration** | Réorganisation d'un prompt existant (sections, hiérarchie, tableaux, suppression de duplication) | PM, SKILL.md |
 | **Évaluation** | Notation d'un prompt selon la grille (§1.4) : clarté, précision, structure, économie, robustesse | Tout artefact de prompt |
 | **Itération** | Boucle évaluer → ajuster → re-évaluer jusqu'au seuil de qualité (loop engineering) | Tout artefact de prompt |
@@ -95,6 +97,24 @@ Détail d'usage : `references/grille-evaluation-prompt.md`.
 2. Ajustements proposés (un par axe sous seuil), classés par impact.
 3. Re-évaluation après application. L'itération s'arrête quand tous les axes PASS, ou après 3 itérations (dérive documentée au worklog, décision utilisateur).
 
+### §1.6 PERSONA d'expert — préambule des prompts produits (v2.4.0)
+
+Toute **Rédaction** (M1) — et toute **Restructuration** produisant un prompt destiné à un
+exécutant — ouvre le prompt produit par un bloc `## PERSONA` qui ancre la compétence
+domaine-spécifique de la requête : intitulé d'expert du métier (ex. « Ingénieur Concepteur
+en System Engineering », « Rédacteur graphiste », « Prompt Engineer senior »), JAMAIS un
+nom de personne inventé (garde anti-hallucination : intitulés de métiers uniquement).
+
+Le domaine est détecté mécaniquement par `scripts/detecteur-persona.py` (Python stdlib ;
+registre unique R4 — domaines, intitulés d'experts et lexiques vivent dans le script seul) :
+`python3 scripts/detecteur-persona.py --requete "<la demande>"` produit le bloc PERSONA
+prêt à injecter en tête du prompt ; `--domaine <id>` force un domaine du registre
+(confiance OVERRIDE, détection court-circuitée) ; `--json` pour la sortie machine,
+`--liste` pour le registre, `--selftest` pour la batterie embarquée (18/18).
+Règles d'honnêteté : score nul → domaine INDETERMINE (persona « Prompt Engineer
+généraliste », incertitude consignée) ; score 1 → confiance FAIBLE_CONFIANCE signalée ;
+égalité de score → premier domaine du registre, égalité consignée dans la sortie JSON.
+
 ### §1.9bis — Apports de veille 2025-2026 (Task 22 — recherches web ciblées)
 
 - **Catalogue technique → cas d'usage** : CoT (raisonnement multi-étapes) · self-consistency (réduction de variance par vote N chemins) · least-to-most (décomposition progressive) · plan-and-act (plans long-horizon, arXiv 2503.09572) · JSON-schema (sortie vérifiable — > 99 % d'adhérence avec validation + retry). → *Application locale* : self-consistency = prototype des 3 runs de confirm des baselines A2 ; JSON-schema = verdicts et answer keys machine-vérifiables.
@@ -110,7 +130,8 @@ Détail d'usage : `references/grille-evaluation-prompt.md`.
 - **Langage** : Markdown (rapports), Python (scripts de mesure), YAML (frontmatter)
 - **Environnement** : `{{SKILLS_ROOT}}prompt-engineering/`
 - **Arbitres mobilisés** : verify-cross.py (cohérence PM ↔ formes), spell-check.py, verify-correct-work.py
-- **Sorties** : rapport d'évaluation (grille §1.4), prompt restructuré (diff documenté), trigger_evals.json (M4)
+- **Outil de détection de domaine** : `scripts/detecteur-persona.py` (v1.0.0 — registre unique 15 domaines → intitulés d'experts, stdlib, selftest 18/18, override --domaine, usage §1.6)
+- **Sorties** : rapport d'évaluation (grille §1.4), prompt restructuré (diff documenté), trigger_evals.json (M4), préambule PERSONA (§1.6)
 
 ## §3 — RELATIONS (extrait de SHARED §3.1)
 

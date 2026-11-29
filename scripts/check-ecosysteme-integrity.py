@@ -86,7 +86,7 @@ ECO_SKILLS = {
     "script-creator": "1.2.0",
     "script-reviewer": "1.0.0",
     "audit-provenance": "1.1.0",
-    "prompt-engineering": "2.3.1",
+    "prompt-engineering": "2.4.0",  # KO-L004 (Task 33, session web-220878ed 2026-11-29 — MINOR v2.4.0 préambule PERSONA d'expert §1.6 [directive trace 1a22680730660b45 : analyse optimisation prompt-engineering + idée persona expert domaine-spécifique JUDICIEUSE] : nouveau script scripts/detecteur-persona.py [registre unique R4 15 domaines → intitulés d'experts, stdlib, selftest 18/18 ×2 idempotent, override --domaine], §1.2 Rédaction + §1.6 + §2 outil/sorties, evals 1.0.1→1.1.0 [+1 eval APE-persona-domaine] + trigger_evals 7→8 cas [+1 cas true PERSONA], KB ; invariant actualisé dans le MÊME commit que la montée, leçon flux C6) ; précédent 2.3.1 (Task 24, session web-fdf5963c 2026-10-23 — PATCH §1.9bis restructurée en bullets actionnables, directive « révisez les §1.9bis des 16 éléments ») ; précédent 2.3.0 (Task 22, session web-fdf5963c 2026-10-23 — MINOR §1.9bis apports de veille 2025-2026),
     "context-engineering": "1.2.2",
     "loop-engineering": "1.2.2",
     "graph-engineering": "1.1.2",

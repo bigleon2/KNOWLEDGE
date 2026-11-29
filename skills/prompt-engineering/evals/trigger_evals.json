@@ -29,5 +29,9 @@
  {
   "query": "Traduis cette consigne en anglais pour mon collègue.",
   "should_trigger": false
+ },
+ {
+  "query": "Ajoute en tête du prompt que tu rédiges un PERSONA d'expert du domaine détecté.",
+  "should_trigger": true
  }
 ]

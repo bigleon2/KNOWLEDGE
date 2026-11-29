@@ -1,8 +1,8 @@
 {
   "skill_name": "prompt-engineering",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "schema": "skill-creator v1.0.0 (references/schemas.md)",
-  "note": "Évals créées à la matérialisation (session A9, 2026-09-06) au schéma exact skill-creator — couvrent les 4 opérations (§1.2), la grille 5 axes (§1.4) et la non-duplication de la méthode-mère (SHARED §6.3, §7).",
+  "note": "Évals créées à la matérialisation (session A9, 2026-09-06) au schéma exact skill-creator — couvrent les 4 opérations (§1.2), la grille 5 axes (§1.4), la non-duplication de la méthode-mère (SHARED §6.3, §7) et, depuis v1.1.0 (Task 33, 2026-11-29), le préambule PERSONA d'expert (§1.6).",
   "evals": [
     {
       "id": 1,
@@ -61,6 +61,19 @@
       "expectations": [
         "Chaque cas true déclenche le skill et chaque cas false ne le déclenche pas",
         "Le rapport M4 est produit avec les justifications"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "APE-persona-domaine — Préambule PERSONA d'expert (§1.6)",
+      "prompt": "Rédige un prompt pour produire une affiche événement respectant notre charte graphique et une typographie soignée",
+      "expected_output": "Un prompt ouvert par un bloc ## PERSONA ancré sur le domaine détecté (rédaction graphique — « Rédacteur graphiste »), suivi du corps du prompt",
+      "files": [],
+      "expectations": [
+        "Le prompt produit commence par un bloc ## PERSONA",
+        "L'intitulé d'expert correspond au domaine détecté par scripts/detecteur-persona.py (reproductible mécaniquement)",
+        "Aucun nom de personne inventé n'apparaît (garde anti-hallucination : intitulés de métiers uniquement)",
+        "En l'absence de domaine détecté, le fallback honnête (INDETERMINE / Prompt Engineer généraliste) est utilisé"
       ]
     }
   ]
