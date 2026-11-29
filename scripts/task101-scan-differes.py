@@ -56,7 +56,17 @@ CODE_CORR_RX = re.compile(r"à corriger", re.IGNORECASE)
 
 RESORBE_RX = re.compile(
     r"ÉTEINT|ÉTEINTE|RÉSORBÉ|résorbé|fermé|FERMÉE|done|DONE|branché|éteinte|éteints"
-    r"|retiré|réparé|corrigé",
+    r"|retiré|réparé|corrigé|régularisé",
+    re.IGNORECASE,
+)
+
+# Zone CODE (Task 32) : marqueur TODO/XXX/FIXME cité en LITTÉRAL — liste de chaînes
+# ou alternance de regex d'un arbitre qui DÉTECTE le marqueur (ex. : ["TODO", "XXX"],
+# r"\{\{[A-Z_]+\}\}|TODO|XXX", "(TODO/XXX/undefined)"). Un vrai différé en code est un
+# commentaire ou une affectation (ex. "# TODO: corriger X") — jamais enserré dans
+# des délimiteurs de littéral.
+QUOTED_MARKER_RX = re.compile(
+    r"[\"'\[(]\s*(TODO|XXX|FIXME)|\|\s*(?:TODO|XXX|FIXME)\s*\|",
     re.IGNORECASE,
 )
 OWNER_RX = re.compile(r"propriétaire|PROPRIÉTAIRE|rotation PAT|PAT frais|révocation", re.IGNORECASE)
@@ -178,6 +188,21 @@ def adjudiquer(item: dict) -> str:
         return "METHODE"             # langage d'analyse (sujets d'examen, non items ouverts — Task 115)
     if "E13" in extrait or "pendance consignée" in extrait:
         return "METHODE_ARBITRE"     # chaîne descriptive du propre arbitre
+    if item.get("zone") == "CODE" and QUOTED_MARKER_RX.search(extrait):
+        return "METHODE_ARBITRE"     # marqueur cité en littéral (liste/regex d'un arbitre
+                                     # qui le détecte — Task 32, faux positifs réels :
+                                     # verifier-task18/19, verifier_cw_task10 ×3)
+    # Règle Task 32 (plan courant — auto-référence, même classe que DOC_VERDICT_CW
+    # Task 116) : le plan qui TRAITE les différés les cite dans son inventaire
+    # item→action (titre, citation de directive, ligne de groupe G*, ligne de table
+    # AVEC action G* ou constat « rien à corriger »/« non exécutables »).
+    # Garde : une ligne de table SANS action (ex. « EN ATTENTE ») reste OPEN.
+    if fichier.startswith("plan-") and (
+        extrait.startswith("#")
+        or re.match(r"^-\s*\*\*(Directive|G[0-9])\*\*", extrait)
+        or (extrait.startswith("|") and re.search(r"\bG[0-9]\b|rien à corriger|non exécutables", extrait))
+    ):
+        return "DOC_METHODE"         # plan = contrat d'exécution (citation ≠ item ouvert)
     return "OPEN"
 
 
@@ -246,6 +271,7 @@ def selftest() -> int:
         ("cron 531684 [AUTOMATIQUE — clause anti-boucle]", "VIVANTE", "AUTO"),
         ("écart structurel cas 6 voie M = proposition future hors cadence", "VIVANTE", "PROPOSITION"),
         ("le rapport contient une faille à corriger avant livraison", "VIVANTE", "OPEN"),
+        ("consignation différée Task 28, régularisée Task 29", "VIVANTE", "RESORBE"),  # Task 32
         ("TODO réviser la garde de ce module", "CODE", "OPEN"),
         ("# FIXME retiré — corrige en réel (Task 76)", "CODE", "RESORBE"),
     ]
@@ -287,6 +313,18 @@ def selftest() -> int:
         ({"fichier": "rapport-cw-task116-cloture-projet.md", "extrait": "| **B4 — Différés consignés (0_DIFFERE_CORRECTABLE)** | rc=0 · verdict=0_DIFFERE_CORRECTABLE | **PASS** |"}, "DOC_VERDICT_CW"),
         ({"fichier": "rapport-cw-task116-cloture-projet.md", "extrait": "**Périmètre vérifié** : état final de la chaîne plan-2026-11-21 après clôture — installation et garde réinjection, certification, conformité, différés consignés, clôture documentaire."}, "DOC_VERDICT_CW"),
         ({"fichier": "rapport-cw-futur.md", "extrait": "Différé réel : l'optimisation X est REPORTÉE à la prochaine session"}, "OPEN"),
+        # Règles Task 32 (marqueurs cités en littéral dans des arbitres — faux positifs réels)
+        ({"zone": "CODE", "fichier": "scripts/verifier_cw.py", "extrait": 'bad =  for m in ["\\ufffd", "TODO", "XXX"] if m in txt]'}, "METHODE_ARBITRE"),
+        ({"zone": "CODE", "fichier": "scripts/verifier-clone.py", "extrait": 'check(": aucun placeholder", not re.search(r"\\{\\{[A-Z_]+\\}\\}|TODO|XXX|待补充", t))'}, "METHODE_ARBITRE"),
+        ({"zone": "CODE", "fichier": "scripts/verifier-doc.py", "extrait": "C03 : 0 placeholder (TODO/XXX/undefined/NaN/待补充)"}, "METHODE_ARBITRE"),
+        ({"zone": "CODE", "fichier": "scripts/legacy.py", "extrait": "# TODO vrai marqueur cité sans délimiteur"}, "OPEN"),
+        # Règles Task 32 (plan courant — auto-référence item→action)
+        ({"fichier": "plan-task99-x.md", "extrait": "# Plan Task 99 — Pendences restantes + différés consignés"}, "DOC_METHODE"),
+        ({"fichier": "plan-task99-x.md", "extrait": "- **Directive** (trace 1a…) : « exécutes les pendences restantes »"}, "DOC_METHODE"),
+        ({"fichier": "plan-task99-x.md", "extrait": "| D001 | PM corpus en retard (R2) | différé réel | G1 : cascade KO-L004 |"}, "DOC_METHODE"),
+        ({"fichier": "plan-task99-x.md", "extrait": "| D005 | items plateforme | PLATEFORME_NON_KB | §0 à jour — rien à corriger |"}, "DOC_METHODE"),
+        ({"fichier": "plan-task99-x.md", "extrait": "- **G4** Consignation worklog ×2 + commit + push + rapport rapport-task99-pendances.md"}, "DOC_METHODE"),
+        ({"fichier": "plan-task99-x.md", "extrait": "| X | pendance réelle | EN ATTENTE — aucune action ce tour |"}, "OPEN"),
     ]
     for item, expected in adj_cases:
         got = adjudiquer(item)

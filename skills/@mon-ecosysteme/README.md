@@ -42,7 +42,7 @@ KNOWLEDGE/
 │   ├── PROMPT-MAITRE-SHARED.md          ← Socle commun (source de vérité)
 │   ├── PROMPT-MAITRE-GEN-PLAN-v3.48.0.md
 │   ├── PROMPT-MAITRE-CORRECT-WORK-v2.11.0.md
-│   ├── PROMPT-MAITRE-CLONE-CHAT-v2.0.2.md
+│   ├── PROMPT-MAITRE-CLONE-CHAT-v2.3.2.md
 │   ├── PROMPT-MAITRE-REFACTOR-GUARD-v1.8.2.md  ← 4e famille (décision D009)
 │   ├── PROMPT-MAITRE-INSTALL-ECOSYSTEME.md  ← Installation (source unique v1.9.11 — pipeline 11 étapes, mécanisme dual + règle d'or n°8)
 │   ├── PROMPT-ULTRA-MAITRE-ORCHESTRATION.md ← Orchestration à l'usage (généré idempotent v1.0.0)

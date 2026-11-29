@@ -16,7 +16,7 @@ Structure dirigée par le propriétaire (Task 17-B) : **un historique par skill*
 |---------|------|
 | `historiques-par-skill/gen-plan.md` | Historique dédié du skill gen-plan — 25 versions (v2.0.0 → v3.23.0), tables migrées verbatim de l'ex-distillation globale (Task 17-B) |
 | `historiques-par-skill/correct-work.md` | Historique dédié du skill correct-work — 12 versions (v1.0.0 → v2.9.0) + révisions documentaires de la famille |
-| `historiques-par-skill/clone-chat.md` | Historique dédié du skill clone-chat — 4 versions (v1.0.0 → v2.0.0) + révisions documentaires (PROMPT 1.0.1-1.0.3) |
+| `historiques-par-skill/clone-chat.md` | Historique dédié du skill clone-chat — 11 versions (v1.0.0 → v2.3.2) + révisions documentaires (PROMPT 1.0.1-1.0.3) |
 | `historiques-par-skill/dessin-technique.md` | Historique dédié du skill dessin-technique — 2 versions (v1.0.0 → v1.1.0), créé Task 10 (2026-10-18, session web-da654199) ; v1.0.0 vit en git dépôt (b944a27 → 26de6c1), SHA-256 scellé au journal |
 | `photos/` | 4 PMs @photos historiques (iphone17 v2.0, iphone18 v1.0, iphone19 v0.9.0/v0.10.0) — extraits git byte-identiques (e62f354, 29e2de1), scellés SHA-256 dans `photos/INDEX.md` (créé Task 48, 2026-10-21) |
 | `@Alias/aliases.json` | **Registre VIVANT** du système d'alias `$<ALIAS>` (skill alias-eco v1.0.0, Task 18 2026-10-23) — phrases récurrentes triées alphabétiquement, dédupliquées ; ÉTAT VIVANT non scellé (mis à jour à chaque scan/analyse correct-work PROJET) — les règles de conservation R2/R4 du présent dossier ne s'y appliquent PAS (il n'est pas une archive scellée) |
@@ -28,10 +28,10 @@ Vue d'ensemble des 3 familles (héritée de l'ex-distillation) :
 
 | Famille | Skill installé | Versions documentées | Fichiers archivés ici | Version vivante (corpus) |
 |---------|----------------|---------------------|----------------------|--------------------------|
-| GEN-PLAN | gen-plan — planification de tâches (4 modes, 15 étapes E1-E15) | 51 (v2.0.0 → v3.47.0) | 52 (v3.6.1 → v3.47.0) | v3.48.0 |
-| CORRECT-WORK | correct-work — vérification/correction (5 étapes, 4 modes) | 22 (v1.0.0 → v2.11.0) | 7 (v2.4.0 → v2.9.0) | v2.11.0 |
-| CLONE-CHAT | clone-chat — archivage de session (7+1 étapes, 8 checks) | 6 (v1.0.0 → v2.0.2) | 2 (v2.0.0, v2.0.1) | v2.0.2 |
-| REFACTOR-GUARD | refactor-guard — garde-fous de refactoring (H01-H15, échelle rollout) | 4 (v1.7.0 → v1.8.1) | 3 (v1.7.0, v1.7.1, v1.8.0) | v1.8.1 |
+| GEN-PLAN | gen-plan — planification de tâches (4 modes, 15 étapes E1-E15) | 51 (v2.0.0 → v3.47.0) | 52 (v3.6.1 → v3.47.0) | v3.49.0 |
+| CORRECT-WORK | correct-work — vérification/correction (5 étapes, 4 modes) | 22 (v1.0.0 → v2.11.0) | 7 (v2.4.0 → v2.9.0) | v2.12.2 |
+| CLONE-CHAT | clone-chat — archivage de session (7+1 étapes, 8 checks + checks 9-10 thématiques/YAML) | 11 (v1.0.0 → v2.3.2) | 3 (v2.0.0, v2.0.1, v2.0.2) | v2.3.2 |
+| REFACTOR-GUARD | refactor-guard — garde-fous de refactoring (H01-H15, échelle rollout) | 4 (v1.7.0 → v1.8.1) | 3 (v1.7.0, v1.7.1, v1.8.0) | v1.8.2 |
 
 Versions documentées SANS fichier archivé : GEN-PLAN v2.0.0 → v3.6.0 (antérieures à la matérialisation du corpus, perdues aux wipes inter-sessions — changements tracés par les §7 successifs) et v3.20.0 (remplacée le jour même par v3.21.0) ; CORRECT-WORK v1.0.0 → v2.3.0 (même cause) ; CLONE-CHAT v1.0.0 → v1.2.0 (même cause). Les PMs CORRECT-WORK v2.6.0/v2.7.0 sont des RECONSTITUTIONS par diffs chirurgicaux (méthode B1, Task 16 session web-8a7e5653 — provenance tracée en tête de chaque PM, aucun faux lignage).
 
@@ -73,6 +73,7 @@ Déplacés du corpus `skills/@mon-ecosysteme/` vers le présent dossier par `git
 | gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.23.1.md | 02002b98586fbe38b45a760748b94a226846da527264fa3331c9dd31984ba59c |
 | correct-work/PROMPT-MAITRE-CORRECT-WORK-v2.7.0.md | dcecb4d62228cef38106e8770aeabf6b8ff5e33372f6992f1529575790196e01 |
 | clone-chat/PROMPT-MAITRE-CLONE-CHAT-v2.0.1.md | 1e8bcb65667a52a902d6010c210dcec9b3ac6c7c71e1b5d16101925992435c80 |
+| clone-chat/PROMPT-MAITRE-CLONE-CHAT-v2.0.2.md | 3be1ce9f95f83bdf9caca20115403a21548834ae14f9912090f22cfb29235d77 |
 | refactor-guard/PROMPT-MAITRE-REFACTOR-GUARD-v1.7.0.md | 74438d695d2fb7b4d7b406f576b16d7fa2706d0b4113183ea6e55fb84215e62e |
 | refactor-guard/PROMPT-MAITRE-REFACTOR-GUARD-v1.7.1.md | 8fceb8c1ac1dbb2848b87a8d154d9970a5b6418551898065caee56f9392de33e |
 | refactor-guard/PROMPT-MAITRE-REFACTOR-GUARD-v1.8.0.md | 907f899247ff5a087c781275223bfcacd779df3bc20a6734b9f34ef1dc1bbb54 |
