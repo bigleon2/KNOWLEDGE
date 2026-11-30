@@ -286,3 +286,12 @@ Task ID: 13 — Gen-plan(step) : analyse et résorption des différés consigné
 - parité worklog hôte ↔ dépôt vérifiée byte-identique (diff -q silencieux) ; archive clone 13ᵉ génération download/clone-session-web-220878ed-20261130-task36-archive-complete.md présente (24 137 octets, coupe suite 192).
 - arbitres fresh IMMÉDIATEMENT avant commit (leçon suite 192 INCIDENT) : verify-correct-work 16/16 ALL PASS + scan-jetons rc=0 (3 674 fichiers, 22 faux positifs structurels) — AU VERT.
 - directive 1a22ab0523a3212d « fournis-moi l'archive de ce chat » : livraison confirmée au propriétaire (chemin + accès + proposition re-clone post-suite 192).
+
+## [2026-11-30 16:52] Task 37bis / suite 194 — continuation cron 553419 (créneau 09:52 Europe/Paris, trace 1a22180f31f0d481)
+- bootstrap canonique en tête de tour : INSTALLE-RÉPARÉ 2,84 s (6ᵉ occurrence de dérive hôte — dry-run 58 divergences KO-L004, sweep §0 5 en-têtes réparés, installation 58 SHA 0 divergence, certification ALL PASS 6/6).
+- état git : push concurrent du propriétaire détecté entre tours — commit Task 37 28c0c887 « nettoyage marqueur de test (poussé par erreur) » (suppression .task37-push-marqueur, auteur bigleon2, 06:16 +0100) ; arbre local propre, réconciliation fast-forward fb3ac1c0 → 28c0c887, parité HEAD = origin/main = 28c0c887 vérifiée post-fetch.
+- parité worklog hôte ↔ dépôt : divergence constatée post-fast-forward → cp resynchronisation → byte-identique vérifié (diff silencieux).
+- arbitres fresh avant toute écriture : verify-correct-work 16/16 ALL PASS + scan-jetons rc=0 (3 674 fichiers, 22 faux positifs structurels) — AU VERT.
+- constat clôture : aucune directive propriétaire nouvelle depuis la suite 193 ; directive archive 1a22ab0523a3212d CLÔTURÉE (livraison confirmée, chemin communiqué) ; file directives Tasks 27-37 vide.
+- pendances exécutables restantes : AUCUNE — pendance n°1 (révocation PAT CRITIQUE) propriétaire-seul hors périmètre assistant ; pendance n°4 (bouton partage) réponse substituts déjà fournie (clones download/) ; Task 37 du propriétaire ne génère aucune action requise côté assistant.
+- consignation suite 194 ×2 (dépôt puis cp vers hôte) — session web-220878ed, chat 11059801.
