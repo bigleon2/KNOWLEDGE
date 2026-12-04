@@ -311,3 +311,11 @@ Task ID: 13 — Gen-plan(step) : analyse et résorption des différés consigné
 - constat clôture : aucune directive propriétaire nouvelle depuis la suite 195 ; file directives Tasks 27-37 vide ; directive archive 1a22ab0523a3212d CLÔTURÉE (livraison confirmée suite 193).
 - pendances exécutables restantes : AUCUNE — pendance n°1 (révocation PAT CRITIQUE) propriétaire-seul hors périmètre assistant ; pendance n°4 (bouton partage) substituts déjà fournis (clones download/).
 - consignation suite 196 ×2 (dépôt puis cp vers hôte) — session web-220878ed, chat 11059801.
+
+## [2026-12-01] Task 38 / suite 197 — directive propriétaire trace 1a242729c1d7e005 « exécute mon skill clone-chat »
+- bootstrap canonique en tête de tour : INSTALLE-RÉPARÉ 2,93 s (9ᵉ occurrence de dérive hôte — dry-run 58 divergences KO-L004, sweep §0 5 en-têtes réparés, installation 58 SHA 0 divergence, certification ALL PASS 6/6).
+- exécution clone-chat v2.3.2 mode Complet (7+1 étapes, 8 checks) : cache d'analyse §1.13 = clone 13ᵉ génération (suites 183-192 réutilisées byte-stables), delta suites 193-197 re-analysé (Tasks 36bis, 37 push propriétaire, 37bis-37quater crons, 38 courante).
+- Étape 1 : worklog collecté (32 entrées Task 12→37quater, 313 lignes, suites ~168→196) ; Étape 2 : artefacts delta = 0 nouveau fichier download/ hors clones ; Étape 3 : 3 décisions nouvelles (1a22ab3483e3e60d, 28c0c887, 1a242729c1d7e005) + directive 1a22ab0523a3212d CLÔTURÉE ; Étape 3.5 : 2 drifts nouveaux (n°7 CORRECTION fast-forward push concurrent, n°8 RECALIBRAGE dérive hôte 4→9 occurrences).
+- Étape 5 : assemblage §0-§6 ordre imposé ; Étape 6 : 8/8 checks PASS (vérification mécanique : 0 placeholder, couverture suites 169-197, 8 drifts typés, structure complète) ; Étape 7 : clone sauvegardé download/clone-session-web-220878ed-20261201-task38-archive-complete.md (275 lignes, 31,4 Ko, 14ᵉ génération, coupe suite 197, HEAD ba6840a0 à la coupe).
+- arbitres fresh IMMÉDIATEMENT avant commit (leçon suite 192) : verify-correct-work 16/16 ALL PASS + scan-jetons rc=0 (3 675 fichiers, 22 faux positifs structurels) — AU VERT.
+- consignation suite 197 ×2 (dépôt puis cp vers hôte) — session web-220878ed, chat 11059801.
