@@ -325,3 +325,12 @@ Task ID: 13 — Gen-plan(step) : analyse et résorption des différés consigné
 - PUSH CONCURRENT détecté au push de la suite 197 : 4 commits d'un fil gen-plan parallèle (2026-12-04) — b9c498a6 (Task 37 consignation livrables, réplication dc3dc76c+b7c7ea39+848d76e6), 65c66e7d/fda26e50/2bc08a0f (Task 38 gen-plan lots 1-3 : plan E8-scellé 5/5, rapport CW 8/8 + journal-fails, scanner task101 recalibré selftest 48) — touchant scripts/ et livrables SANS en-têtes worklog `## [` ; push rejeté (non-fast-forward) → git pull --rebase SANS conflit → commit rebasé c0b07e7d poussé, parité HEAD = origin/main = c0b07e7d vérifiée post-fetch.
 - arbitres fresh : verify-correct-work 16/16 ALL PASS + scan-jetons rc=0 (3 682 fichiers, 22 faux positifs) — AU VERT.
 - drift n°9 consigné au clone 14ᵉ (CORRECTION datation) ; consignation suite 197bis ×2 — session web-220878ed.
+
+## [2026-12-05] Task 38bis / suite 198 — directive propriétaire trace 1a24278c1b5f468d « crée un lien qui servira à partager cette discussion dans une autre de nos discussions »
+- bootstrap canonique en tête de tour : INSTALLE-RÉPARÉ 1,56 s (10ᵉ occurrence de dérive hôte, installation 58 SHA 0 divergence, sweep §0 OK, certification ALL PASS 6/6).
+- visibilité dépôt vérifiée : git ls-remote ANONYME réussi → dépôt bigleon2/KNOWLEDGE PUBLIC (URL partageable sans authentification).
+- substitut pendance n°4 exécuté : clone 14ᵉ génération archivé au dépôt archive/clone-session-web-220878ed-20261205-task38-archive-complete.md → commit ade14e21 poussé, parité HEAD = origin/main = ade14e21 vérifiée post-fetch.
+- lien de partage vérifié en accès réel : curl anonyme HTTP 200 sur https://raw.githubusercontent.com/bigleon2/KNOWLEDGE/main/archive/clone-session-web-220878ed-20261205-task38-archive-complete.md (1ᵉʳᵉ ligne du contenu correcte) ; URL blob = https://github.com/bigleon2/KNOWLEDGE/blob/main/archive/clone-session-web-220878ed-20261205-task38-archive-complete.md.
+- pendance n°4 (lien de partage plateforme) : SUBSTITUT OPÉRATIONNEL — le lien GitHub remplace le bouton plateforme inaccessible à l'assistant (plateforme propriétaire-seul).
+- arbitres fresh avant commit : verify-correct-work 16/16 ALL PASS + scan-jetons rc=0 (3 684 fichiers, 22 faux positifs) — AU VERT.
+- consignation suite 198 ×2 (dépôt puis cp vers hôte) — session web-220878ed, chat 11059801.
