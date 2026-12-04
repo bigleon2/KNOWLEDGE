@@ -168,16 +168,21 @@ def adjudiquer(item: dict) -> str:
     if parent in {"guizang-ppt", "team-okrs", "horizontal-craft", "design",
                   "dream-interpreter"}:
         return "PLATEFORME_NON_KB"   # règle d'or n°8 — copies informationnelles
-    if re.match(r"^(criterion|verification|source|priority|status)\s*:", extrait):
-        return "METHODE_ARBITRE"     # lignes answer key = contrat de méthode du plan (Task 115)
-    if "corriger manuellement en cas d'écart" in extrait or "drift à corriger" in extrait:
-        return "METHODE"             # instruction utilisateur / description du comportement
+    if re.match(r"^-?\s*(decision|criterion|verification|source|priority|status)\s*:", extrait):
+        return "METHODE_ARBITRE"     # lignes answer key = contrat de méthode du plan (Task 115 ;
+                                     # champ decision + préfixe liste — Task 38)
+    if "corriger manuellement en cas d'écart" in extrait or "drift à corriger" in extrait or "aucune erreur non-bloquante à corriger" in extrait:
+        return "METHODE"             # instruction utilisateur / description du comportement /
+                                     # constat négatif (rien à fixer — Task 38)
     if "TODO(M7)" in extrait or "squelette" in extrait:
         return "TEMPLATE_CONCU"      # squelette généré par conception (mode M7)
-    if "TODO list" in extrait or "TODO/fenêtre" in extrait or "fenêtre de tâches" in extrait:
+    if "TODO list" in extrait or "TODO/fenêtre" in extrait or "fenêtre de tâches" in extrait or "fenêtre native TodoWrite" in extrait:
         return "METHODE"             # description de fonctionnalité gen-plan / concept fenêtre de tâches (TodoWrite)
-    if "différées au worklog" in extrait or "explicitement différées" in extrait:
+    if "différées au worklog" in extrait or "explicitement différées" in extrait or "différés consignés — traitement" in extrait.lower():
         return "METHODE"             # politique de report documenté — canal worklog (D005, Task 115)
+    if fichier == "worklog.md" and extrait.startswith("## "):
+        return "METHODE"             # en-tête d'entrée de consignation — titre de tâche, la
+                                     # résolution et le statut sont portés par le corps (Task 38)
     if fichier.startswith("rapport-cw-") and (
         extrait.startswith("|") or "Périmètre vérifié" in extrait
     ):
@@ -294,7 +299,7 @@ def selftest() -> int:
         failures.append({"texte": "PENDANCES (mot entier)", "attendu": "match", "obtenu": "aucun"})
     # Adjudication : règles ordonnées
     adj_cases = [
-        ({"fichier": "gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.43.0.md", "extrait": "- TODO list ordonnée"}, "ARCHIVE_R4"),
+        ({"fichier": "gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.43.0.md", "extrait": "- TODO list ordonné"}, "ARCHIVE_R4"),
         ({"fichier": "skills/@PM-SKILLS/charts/references/mermaid.md", "extrait": "EnRevue --> Brouillon : retours à corriger"}, "DOC_METHODE"),
         ({"fichier": "guizang-ppt/README.pt-BR.md", "extrait": "TODO bare"}, "PLATEFORME_NON_KB"),
         ({"fichier": "skills/dream-interpreter/scripts/example.py", "extrait": "# TODO: Add actual script logic"}, "PLATEFORME_NON_KB"),
@@ -325,6 +330,13 @@ def selftest() -> int:
         ({"fichier": "plan-task99-x.md", "extrait": "| D005 | items plateforme | PLATEFORME_NON_KB | §0 à jour — rien à corriger |"}, "DOC_METHODE"),
         ({"fichier": "plan-task99-x.md", "extrait": "- **G4** Consignation worklog ×2 + commit + push + rapport rapport-task99-pendances.md"}, "DOC_METHODE"),
         ({"fichier": "plan-task99-x.md", "extrait": "| X | pendance réelle | EN ATTENTE — aucune action ce tour |"}, "OPEN"),
+        # Règles Task 38 (régénération STEP — faux positifs réels du re-scan frais : worklog 18:40 + brouillon)
+        ({"fichier": "worklog.md", "extrait": "## [2026-12-04 18:40 Europe/Paris] Task 37 — gen-plan (step) : correct-work + différés + PUSH miroir — session web-92d3e6e0"}, "METHODE"),
+        ({"fichier": "worklog.md", "extrait": "- E8 : answer-key-checker 16/16 ALL PASS + check_plan_protocol P1-P5 — PLAN-AFFICHE (fenêtre native TodoWrite ouverte, mise à jour à chaque fin de groupe)."}, "METHODE"),
+        ({"fichier": "worklog.md", "extrait": "- correct-work (projet) : verifier_cw_task37.py 10/10 PASS — VERDICT GLOBAL PASS → 0 finding frais, aucune erreur non-bloquante à corriger."}, "METHODE"),
+        ({"fichier": "worklog.md", "extrait": "- Différés consignés — traitement :"}, "METHODE"),
+        ({"fichier": "worklog.md", "extrait": "- pendance réelle restée sans correctif ce tour (aucune décision)"}, "OPEN"),
+        ({"fichier": "plan-task38-regeneration-step-cw-differes-push.md", "extrait": "- decision: \"D003\" — recalibrage du scanner task101"}, "METHODE_ARBITRE"),
     ]
     for item, expected in adj_cases:
         got = adjudiquer(item)
