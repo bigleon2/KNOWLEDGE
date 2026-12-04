@@ -299,7 +299,7 @@ def selftest() -> int:
         failures.append({"texte": "PENDANCES (mot entier)", "attendu": "match", "obtenu": "aucun"})
     # Adjudication : règles ordonnées
     adj_cases = [
-        ({"fichier": "gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.43.0.md", "extrait": "- TODO list ordonné"}, "ARCHIVE_R4"),
+        ({"fichier": "gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.43.0.md", "extrait": "- TODO list ordonnée"}, "ARCHIVE_R4"),
         ({"fichier": "skills/@PM-SKILLS/charts/references/mermaid.md", "extrait": "EnRevue --> Brouillon : retours à corriger"}, "DOC_METHODE"),
         ({"fichier": "guizang-ppt/README.pt-BR.md", "extrait": "TODO bare"}, "PLATEFORME_NON_KB"),
         ({"fichier": "skills/dream-interpreter/scripts/example.py", "extrait": "# TODO: Add actual script logic"}, "PLATEFORME_NON_KB"),
