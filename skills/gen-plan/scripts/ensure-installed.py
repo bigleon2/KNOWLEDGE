@@ -134,18 +134,23 @@ def etat() -> dict:
             if not (ROOT / f).exists():
                 e["fichiers_manquants"].append(f)
         kb = ROOT / "skills/KNOWLEDGE.md"
-        if kb.exists():
+        # Task 122 A1 (trace 1a24a99a24fa9241 « zéro redondance ») : lecture
+        # UNIQUE du registre KB — le texte est réutilisé (comptage strict +
+        # dérivation des entrées) ; l’ancienne voie lisait les 263 Ko DEUX
+        # fois par --check. Sémantique identique, addition pure.
+        kb_txt = kb.read_text(encoding="utf-8", errors="replace") if kb.exists() else None
+        if kb_txt is not None:
             # S2-ε (Task 12, réconciliation 28/29 — KO-L003) : invariant dynamisé —
             # comptage STRICT au format d'entrée « ## <skill> v<semver> ». La section
             # « Décisions d'architecture (corrige-ecosysteme v2.0.0) » n'est PAS une
             # entrée KB (le filtre lache " v" in l la sur-comptait → 29 au lieu de 28).
-            e["kb_entrees"] = len([l for l in kb.read_text(encoding="utf-8", errors="replace").splitlines()
+            e["kb_entrees"] = len([l for l in kb_txt.splitlines()
                                    if re.match(r"^## [a-z0-9-]+ v\d+\.\d+\.\d+$", l.rstrip())])
         # Task 56 (L54-1/L55-3) : garde étendue — SKILL.md de TOUTES les entrées KB
         # versionnées (dérivation DYNAMIQUE du registre, regex identique à l'arbitre
         # integrity — KO-L003, jamais figé ; reprise du concept Task 31 critiques_kb).
-        if kb.exists():
-            entrees = re.findall(r"^## ([\w-]+) v[\d.]+", kb.read_text(encoding="utf-8", errors="replace"), re.M)
+        if kb_txt is not None:
+            entrees = re.findall(r"^## ([\w-]+) v[\d.]+", kb_txt, re.M)
             e["skills_kb_manquants"] = [n for n in sorted(set(entrees))
                                          if not n.startswith("@")
                                          and not (ROOT / "skills" / n / "SKILL.md").exists()]
@@ -308,7 +313,7 @@ def lire_marqueur() -> int:
     certification_verte=true ET gen-plan installé → MARQUEUR-CONCORDANT rc=0 ;
     sinon verdict honnête rc=1 (marqueur absent, divergent ou ancien).
     """
-    m = BASE_MARQUEUR = Path(__file__).resolve().parents[3] / "scripts" / "verdict-installation.json"
+    m = Path(__file__).resolve().parents[3] / "scripts" / "verdict-installation.json"
     try:
         d = json.loads(m.read_text(encoding="utf-8"))
     except Exception:

@@ -1,0 +1,8 @@
+04ba7459f4e43fcc0ee7b718600bf7ecc6d0bf800ecd6f4f2b583620214f1bbc  23882  skills/gen-plan/scripts/ensure-installed.py
+8ee8e39f5fb826b742fcf43c2a486f4ee6071c7ab97eabd97b35a7f8c45f6b2e  40810  skills/@mon-ecosysteme/PROMPT-MAITRE-INSTALL-ECOSYSTEME.md
+e067ba7a43a0dc7004c0036a59f3159948cbfdeabe598d2b0b2105e4cc273ad2  30613  skills/gen-plan/SKILL.md
+7e1f12a182a498091726f855551b924cd9c04fb595c34ef5883f32973bf32d90  59959  skills/@mon-ecosysteme/PROMPT-MAITRE-SHARED.md
+6b3f7a169a13ccf8c93d3f6187bda9b42bd550a21bf83679194ffa5836a6ab07  263592  skills/KNOWLEDGE.md
+8bc9a406a2ac35a8dc1c83ef98bd001e762a46f4c8d3a25d471e8e04a9833524  681  scripts/verdict-installation.json
+c40f062166dfab0d9dedea37cebf7672d7522f9055f5731470d98b740139a81f  47341  skills/gen-plan/references/journal-versions.md
+7f113554654ea94f0a907cde05797d6b0b7f5d915bfa9599c55a3253512bac2c  238612  skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.50.0.md

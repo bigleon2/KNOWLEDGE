@@ -354,3 +354,12 @@ Task ID: 2 — gen-plan (step) : Task 121 / suite 201 — tests gen-plan (redond
 Task ID: 2 — gen-plan (step) : Task 121 — clôture E8 (suite 201, complément clones/rapports) — trace 1a24a88856c78885
 
 - E8 VERDICT : PASS AVEC RÉSERVES (horodatage 2026-12-06T09:40:00Z) — chaîne 5/5 items directive : tests gen-plan 19/19 ×2 (défaut --quiet découvert et corrigé : 2 694 o rc=64 → 24 o rc=0) ; correct-work --bloc . B1-B5 (rapport rapport-correct-work-task121-bloc.md) ; différés corrigés (pendance push fermée, Flowith contingence documentée) ; PUSH effectif 6b623368..14a63864 parité confirmée ; clones n°4 + 6 thématiques + index 69/69 ×2. Réserves : WARN S3 hérité (contingence plateforme) + Flowith login (présence propriétaire).
+
+---
+Task ID: 2 — gen-plan (step) : Task 122 / suite 202 — tests PM-INSTALL + E1-INSTALL (perf/redondances via gen-plan) + correctifs A1/A2 — trace 1a24a99a24fa9241
+
+- Directive 5 items : (1) tester PM-INSTALL et E1-INSTALL (toutes disciplines nécessaires) — performances optimales via gen-plan + zéro redondance inutile (ex : pas la première exécution dans une discussion) ; (2) correct-work (projet) --bloc . ; (3) corrections différés/erreurs non bloquantes ; (4) PUSH avec clé propriétaire (usage transitoire) ; (5) clone-chat + (ALL).
+- G1 harnais scripts/task122-tests-pm-e1.py — 23/23 PASS ×2 idempotent : PM-INSTALL (fast-path ligne 12 = 570 tokens vs intégral 10 202 ratio ×17,9 ; P8 verbatim ; CTX unique embarqué ; cohérence §1.16 ; émission no-op 6 tokens) ; E1-INSTALL (idempotence 3× 0 append, one-shot repair, --reinstall no-op, 0 bump, reprise 199 ≤ 800, zéro lecture lourde, latences médianes 39-42,7 ms ≤ 51,6) ; arbitres ALL PASS ; certification ×2 identiques 6/6.
+- DÉFAUTS DÉCOUVERTS ET CORRIGÉS (§1.18 fermés) : (A1) etat() lisait KNOWLEDGE.md (263 592 o) DEUX fois par --check — lecture UNIQUE (kb_txt réutilisé, addition pure, delta +310 o, chaîne P5-P3 ligne 117 verbatim) ; (A2) affectation morte BASE_MARQUEUR supprimée. Garde v3.50.0+correctifs 121/122 publiée au miroir (présent commit).
+- Différés : Flowith ré-émission login 1/1 restante = contingence présence propriétaire navigateur (2,5 min) — NON exécutable de façon autonome, voie consignée journal-fails 09:38Z Task 121. Aucune pendance push ouverte (parité 89f5305e au départ).
+- PUSH : git push origin main au tour authentifié (clé transitoire GIT_ASKPASS éphémère, scan-jetons rc=0 pré-commit) — parité attendue.

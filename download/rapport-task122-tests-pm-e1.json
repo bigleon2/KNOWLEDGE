@@ -1,0 +1,141 @@
+{
+  "tache": "task122-tests-pm-e1-install-via-genplan",
+  "directive": "trace 1a24a99a24fa9241 — item 1 : PM-INSTALL + E1-INSTALL performances optimales, zéro redondance",
+  "verdict": "PASS",
+  "controles": "23/23",
+  "tests": [
+    {
+      "nom": "PA1_fastpath_tete",
+      "verdict": "PASS",
+      "detail": "ligne 12 — bloc 2281 o = 570 tokens (plafond 800)"
+    },
+    {
+      "nom": "PA2_p8_verbatim",
+      "verdict": "PASS",
+      "detail": "pipeline JAMAIS en direct sans rc≠0 + no-op rc=0 (fast-path ligne 12)"
+    },
+    {
+      "nom": "PA3_ctx_unique",
+      "verdict": "PASS",
+      "detail": "1 bloc CTX (1 §0, SHARED v1.7.50) — aucune table dupliquée"
+    },
+    {
+      "nom": "PA4_autoportance",
+      "verdict": "PASS",
+      "detail": "dépendance CTX embarquée — 0 lecture SHARED externe à l'exécution"
+    },
+    {
+      "nom": "PA5_coherence_genplan_116",
+      "verdict": "PASS",
+      "detail": "gen-plan §1.16 ↔ fast-path PM-INSTALL concordants (garde à toute invocation, no-op rc=0, jamais en direct)"
+    },
+    {
+      "nom": "PA6_emission_noop_genplan",
+      "verdict": "PASS",
+      "detail": "émission no-op 24 o = 6 tokens (≤ 30 P3)"
+    },
+    {
+      "nom": "PA7_economie_fastpath",
+      "verdict": "PASS",
+      "detail": "voie courte 570 tokens vs PM-INSTALL intégral 10202 (ratio ×17.9)"
+    },
+    {
+      "nom": "PA8_zero_pm_install_exec",
+      "verdict": "PASS",
+      "detail": "0 exécution PM INSTALL /1 au worklog (rc=0 → no-op absolu)"
+    },
+    {
+      "nom": "E1_garde_check",
+      "verdict": "PASS",
+      "detail": "INSTALLE"
+    },
+    {
+      "nom": "E2_garde_marqueur",
+      "verdict": "PASS",
+      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-06T09:11:25Z\", \"head_mir"
+    },
+    {
+      "nom": "E3_reinstall_noop",
+      "verdict": "PASS",
+      "detail": "Déjà installé (HEAD 89f5305e) — no-op (idempotence D006)."
+    },
+    {
+      "nom": "E4_idempotence_3x",
+      "verdict": "PASS",
+      "detail": "rc×3 [0, 0, 0] — appends worklog 26→26 (0 répétition)"
+    },
+    {
+      "nom": "E5_oneshot_repair",
+      "verdict": "PASS",
+      "detail": "1er INSTALLE → 2e INSTALLE (0 réparation répétée, §0 sweeped v1.7.50 — racine fermée)"
+    },
+    {
+      "nom": "E6_zero_bump",
+      "verdict": "PASS",
+      "detail": "0 fichier(s) v3.51.x — []"
+    },
+    {
+      "nom": "E7_kb_lecture_unique",
+      "verdict": "PASS",
+      "detail": "1 occurrence(s) kb.read_text (attendu 1 — défaut A1 si 2 : 263 592 o × 2 = lecture double à chaque --check)"
+    },
+    {
+      "nom": "E8_zero_affectation_morte",
+      "verdict": "PASS",
+      "detail": "BASE_MARQUEUR absent (affectation morte ligne 311 sinon)"
+    },
+    {
+      "nom": "E9_sans_lecture_lourde",
+      "verdict": "PASS",
+      "detail": "3 mentions présence (0 lecture)"
+    },
+    {
+      "nom": "E10_reprise_tokens",
+      "verdict": "PASS",
+      "detail": "quiet 6 + marqueur 23 + verdict 170 = 199 tokens (plafond P5 800)"
+    },
+    {
+      "nom": "P1_latences_garde",
+      "verdict": "PASS",
+      "detail": "médianes {'check': 42.6, 'quiet': 42.4, 'marqueur': 40.7} ms (seuil 51.6 — §1.17 < 1000 ms)"
+    },
+    {
+      "nom": "P2_arbitres_verts",
+      "verdict": "PASS",
+      "detail": "P2-P8 ALL PASS / verifier-cw ALL PASS / marqueur vert"
+    },
+    {
+      "nom": "R2g_certification_x2_identique",
+      "verdict": "PASS",
+      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (1 avertissement(s), 0 échec) (6/6"
+    },
+    {
+      "nom": "R2_golden_invariant",
+      "verdict": "PASS",
+      "detail": "6 cibles invariantes inchangées (1 correctif contrôlé + 1 état runtime exclus) — deltas []"
+    },
+    {
+      "nom": "R2_cible_correctif_controlee",
+      "verdict": "PASS",
+      "detail": "delta +310 o — chaîne P5-P3 ligne 117 verbatim préservée — kb.read_text ×1"
+    }
+  ],
+  "perfs_ms": {
+    "garde_medianes": {
+      "check": 42.6,
+      "quiet": 42.4,
+      "marqueur": 40.7
+    },
+    "seuil_task120_ms": 51.6
+  },
+  "mesures_tokens": {
+    "fastpath_pminstall": 570,
+    "pmi_integral": 10202,
+    "reprise": 199
+  },
+  "defauts": {
+    "A1_double_lecture_kb": false,
+    "A2_affectation_morte": false
+  },
+  "golden_master": "scripts/golden-master-task122/avant-sha.txt"
+}
