@@ -1,0 +1,157 @@
+{
+ "tache": "Task 117 tests F+P (réapplication post-S3 incluse)",
+ "trace": "1a245bbff4d81b01 + 1a24a314fea8000d + 1a24a37555125d15",
+ "synthese": {
+  "total": 23,
+  "pass": 23,
+  "fail": 0
+ },
+ "performances": {
+  "garde_quiet_ms_mediane": 39.6,
+  "garde_check_ms_mediane": 39.6,
+  "garde_quiet_tokens": 5,
+  "gain_genplan_octets": 16228,
+  "gain_pminstall_octets": 26542,
+  "integrity_s": 0.04
+ },
+ "tests": [
+  {
+   "type": "F",
+   "nom": "F1_garde_check",
+   "verdict": "PASS",
+   "detail": "INSTALLE"
+  },
+  {
+   "type": "F",
+   "nom": "F1_garde_quiet",
+   "verdict": "PASS",
+   "detail": "{\"verdict\": \"INSTALLE\"}"
+  },
+  {
+   "type": "F",
+   "nom": "F1_garde_marqueur",
+   "verdict": "PASS",
+   "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-06T07:41:30Z\", \"head_miroir\": null"
+  },
+  {
+   "type": "F",
+   "nom": "F2_skill_350",
+   "verdict": "PASS",
+   "detail": "30613 o"
+  },
+  {
+   "type": "F",
+   "nom": "F2_pmi_11010",
+   "verdict": "PASS",
+   "detail": "40810 o"
+  },
+  {
+   "type": "F",
+   "nom": "F2_shared_1750",
+   "verdict": "PASS",
+   "detail": "v1.7.50 + P8"
+  },
+  {
+   "type": "F",
+   "nom": "F3_kb_350",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "type": "F",
+   "nom": "F3_ecoskills_350",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "type": "F",
+   "nom": "F3_pm_350",
+   "verdict": "PASS",
+   "detail": "238612 o"
+  },
+  {
+   "type": "F",
+   "nom": "F3_ultra_1750",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "type": "F",
+   "nom": "F4_archive_9",
+   "verdict": "PASS",
+   "detail": "9 entrées"
+  },
+  {
+   "type": "F",
+   "nom": "F4_archive_roundtrip",
+   "verdict": "PASS",
+   "detail": "9/9 byte-identiques au corpus"
+  },
+  {
+   "type": "F",
+   "nom": "F5_citations_sans_stale",
+   "verdict": "PASS",
+   "detail": "0 ligne vive stale"
+  },
+  {
+   "type": "F",
+   "nom": "F5_pm49_historique",
+   "verdict": "PASS",
+   "detail": "R4 — retrait sanctionné"
+  },
+  {
+   "type": "F",
+   "nom": "F6_arbitre_p2p8",
+   "verdict": "PASS",
+   "detail": "VERDICT : ALL PASS"
+  },
+  {
+   "type": "F",
+   "nom": "F6_marqueur_verte",
+   "verdict": "PASS",
+   "detail": "2026-12-06T07:41:30Z"
+  },
+  {
+   "type": "F",
+   "nom": "F7_reapplication_30613",
+   "verdict": "PASS",
+   "detail": "30613 o == 30 610 o (passes condensation) + 3 o (extension PEK .md, contrôle 5c)"
+  },
+  {
+   "type": "F",
+   "nom": "F8_routage",
+   "verdict": "PASS",
+   "detail": "SIMPLE"
+  },
+  {
+   "type": "F",
+   "nom": "P1_garde_latence",
+   "verdict": "PASS",
+   "detail": "--quiet 39.6 ms / --check 39.6 ms (cible < 1000 ms §1.17)"
+  },
+  {
+   "type": "F",
+   "nom": "P2_quiet_tokens",
+   "verdict": "PASS",
+   "detail": "5 tokens (cible ≈ 30, P3)"
+  },
+  {
+   "type": "F",
+   "nom": "P3_gain_genplan",
+   "verdict": "PASS",
+   "detail": "SKILL.md 46841 → 30613 o (−16228 o, −34.6 %)"
+  },
+  {
+   "type": "F",
+   "nom": "P3_gain_pminstall",
+   "verdict": "PASS",
+   "detail": "PM-INSTALL 67352 → 40 810 o (−26542 o, −39.4 %)"
+  },
+  {
+   "type": "F",
+   "nom": "P4_integrity_temps",
+   "verdict": "PASS",
+   "detail": "0.04 s (cible < 60 s)"
+  }
+ ]
+}

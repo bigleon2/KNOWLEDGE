@@ -1,0 +1,4 @@
+6f90612617d00608370f11bcdfb983b2f919cc32b74695e855b136312d2793bb  skills/gen-plan/SKILL.md
+acdcc0e33902fc917bbd9730385680c2a93c59cb336abc1095f3b9ebcbe907c2  skills/@mon-ecosysteme/PROMPT-MAITRE-INSTALL-ECOSYSTEME.md
+20f1acefd297875b802ec5b3e725cadcaac4b33fece7ecfa5bde118378ea71ab  skills/@mon-ecosysteme/PROMPT-MAITRE-SHARED.md
+050ade2cdc82a2b1d3536e15411b90c60e403545004f537c276a29c33eb6ed89  scripts/ensure-installed.py

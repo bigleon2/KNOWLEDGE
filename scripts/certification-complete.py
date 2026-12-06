@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.47)
+⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.50)
 SKILLS_ROOT = skills/ | KB_PATH = skills/KNOWLEDGE.md | PROFILE = NORMAL
 Conventions : kebab-case | semver | #token | {{VARIABLE}} | @historique/ (archive R4)
 Règle Zéro : skills auto-contenus, KB source de vérité, dépendances YAML.
@@ -333,6 +333,20 @@ def main():
         ]
     RAPPORT.write_text(json.dumps(rapport, ensure_ascii=False, indent=2,
                                   sort_keys=True), encoding="utf-8")
+
+
+    # — P7 (v3.50.0) : marqueur verdict-installation.json (raccourci « à jour ? ») —
+    try:
+        from datetime import datetime, timezone as _tz
+        _marq = RAPPORT.parent / "verdict-installation.json"
+        _marq.write_text(json.dumps({
+            "date_iso": datetime.now(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "verdict": verdict_global,
+            "certification_verte": verdict_global.startswith("CERTIFICATION COMPLÈTE"),
+            "arbitres": [{"nom": r["nom"], "verdict": r["verdict"]} for r in resultats],
+        }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except Exception as _exc:
+        print("Marqueur P7 non écrit (non bloquant) :", _exc)
 
     sys.exit(0 if verts == len(ARBITRES) else 1)
 

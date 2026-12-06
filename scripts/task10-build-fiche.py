@@ -7,7 +7,7 @@ Sortie : assets_tmp/task10/fiche-kps-standardized-work.html (+ images copiées).
 Le PDF est produit ensuite par html2pdf-next.js (règle ferme du skill pdf).
 """
 
-# ⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.47)
+# ⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.50)
 # SKILLS_ROOT = skills/ | KB_PATH = skills/KNOWLEDGE.md | PROFILE = NORMAL
 # Conventions : kebab-case | semver | #token | {{VARIABLE}} | @historique/ (archive R4)
 # Règle Zéro : skills auto-contenus, KB source de vérité, dépendances YAML.

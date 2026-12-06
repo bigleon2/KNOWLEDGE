@@ -1,0 +1,212 @@
+{
+  "tache": "task120-analyse-optimisation-tokens",
+  "directive": "trace 1a24a5f6c009a0d9 — analyse + branche optimiser / COMMIT+PUSH",
+  "verdict_controles": "PASS",
+  "controles": "16/16",
+  "verdict_global": "NON-OPTIMISABLE",
+  "branche": "SINON — COMMIT + PUSH (publication v3.50.0)",
+  "voies_consommation": {
+    "skill_load": {
+      "tokens": 7653,
+      "condition": "chargement du skill gen-plan"
+    },
+    "pmi_fastpath": {
+      "tokens": 569,
+      "condition": "lecture courte fast-path (rc≠0 // /R)"
+    },
+    "garde_quiet": {
+      "tokens": 5,
+      "condition": "garde É1-INSTALL flux normal"
+    },
+    "reprise_session": {
+      "tokens": 261,
+      "condition": "reprise (quiet+marqueur+verdict)"
+    },
+    "pmi_full": {
+      "tokens": 10202,
+      "condition": "lecture complète PM-INSTALL (rare — rc≠0 // /R)"
+    },
+    "disclosure_demande": {
+      "tokens": 21682,
+      "condition": "tables R4 — à la demande explicite"
+    },
+    "shared_hors_flux": {
+      "tokens": 14989,
+      "condition": "cascade/génération uniquement"
+    },
+    "pm_corpus_hors_flux": {
+      "tokens": 59653,
+      "condition": "régénération pm-skill uniquement"
+    }
+  },
+  "candidats": [
+    {
+      "candidat": "O1 condensation SKILL.md supplémentaire",
+      "potentiel_tokens": 0,
+      "verdict": "NUL — mécanique P2-P8 épuisée",
+      "preuves": "marge plafond 0.35 % ; 7 sections ## (toutes requises) ; 3 pointeurs R4 ; clé YAML used_at absente (mentions = historique §6 uniquement) ; stub §1.2bis = pointeur R4 vers protocoles-detailles ; tables R4 hors corps (references/ = 21682 tokens à la demande)",
+      "contraintes": "R4 mono-source — contenu restant normatif (0 section supprimée, décision plan P2-P8)"
+    },
+    {
+      "candidat": "O2 condensation PM-INSTALL supplémentaire",
+      "potentiel_tokens": 0,
+      "verdict": "NUL — mécanique épuisée + voie complète rare",
+      "preuves": "marge DD 0.37 % ; fast-path ligne 12 (lecture courte 569 tokens = voie normale) ; table §7 déplacée R4 (install-ecosysteme.md, 28579 o)",
+      "contraintes": "DD ≤ 40 960 o ; lecture complète conditionnelle (rc≠0 // /R) — P8"
+    },
+    {
+      "candidat": "O3 retrait du CONTEXTE SYSTÈME embarqué du PM-INSTALL",
+      "potentiel_tokens": 0,
+      "verdict": "REJETÉ — auto-portance (contrainte de conception)",
+      "preuves": "CTX embarqué requis : « Dépend : CONTEXTE SYSTÈME (embarqué ci-dessous) » — le PM doit être auto-contenu (SHARED §6.2, aucune lecture externe requise)",
+      "contraintes": "auto-portance PM — violation directe"
+    },
+    {
+      "candidat": "O4 condensation SHARED (59 959 o)",
+      "potentiel_tokens": 0,
+      "verdict": "REJETÉ — gain nul sur la voie normale",
+      "preuves": "la garde référence SHARED uniquement dans FICHIERS_CLES (contrôle de PRÉSENCE, 0 token chargé — 1 occurrence(s)) ; le PM-INSTALL embarque un CTX dérivé (déjà compté dans PMI) ; SHARED complet = cascade/génération uniquement (14989 tokens hors flux)",
+      "contraintes": "SHARED §7 = source de vérité normative — cascade complète ×80 skills pour gain 0"
+    },
+    {
+      "candidat": "O5 fast-path raccourci",
+      "potentiel_tokens": 0,
+      "verdict": "NUL — bloc déjà minimal",
+      "preuves": "bloc fast-path 2277 o / 569 tokens (règle P8 obligatoire en tête) ; garde --quiet 5 tokens (≤ 30 P3)",
+      "contraintes": "le bloc porte la règle normative P8 (garde d'abord) — sémantique minimale"
+    },
+    {
+      "candidat": "O6 disclosure tables R4",
+      "potentiel_tokens": 0,
+      "verdict": "DÉJÀ OPTIMAL — à la demande",
+      "preuves": "tables R4 21682 tokens STRICTEMENT hors SKILL.md (7653 tokens) — chargées à la demande explicite",
+      "contraintes": "aucune"
+    },
+    {
+      "candidat": "O7 voie de reprise",
+      "potentiel_tokens": 0,
+      "verdict": "DANS LE PLAFOND P5",
+      "preuves": "reprise mesurée 261 tokens ≤ 800 (P5) — ratio vs réinstallation ≈ 50 000 : ×192",
+      "contraintes": "P5 300-800 tokens"
+    },
+    {
+      "candidat": "O8 condensation PM corpus v3.50.0 (238 612 o)",
+      "potentiel_tokens": 0,
+      "verdict": "HORS VOIE — régénération à la demande",
+      "preuves": "la garde ne lit pas le PM corpus ; 59653 tokens chargés uniquement via pm-skill / régénération KO-L004 — jamais dans le flux de session",
+      "contraintes": "le corpus est la forme générée mécaniquement (byte-exact archive) — R2"
+    }
+  ],
+  "levier_residuel": {
+    "levier": "persistance durable de v3.50.0 au miroir (dépôt bigleon2/KNOWLEDGE)",
+    "gain_estime": "≈ 50 000 #token par réversion S3 future évitée + chaîne de réapplication (ratio ×192 vs reprise 261 tokens — contingence P5)",
+    "realise_par": "branche SINON — COMMIT + PUSH (G3 du plan task120)"
+  },
+  "tests": [
+    {
+      "type": "F",
+      "nom": "F1_garde_3modes",
+      "verdict": "PASS",
+      "detail": "check 0 / quiet 0 / marqueur 0"
+    },
+    {
+      "type": "F",
+      "nom": "F2_formes_v3500",
+      "verdict": "PASS",
+      "detail": "SKILL 30613 / PMI 40810 / SHARED 59959 / PM v3.50.0 238612 o"
+    },
+    {
+      "type": "F",
+      "nom": "F3_rapport_task119_pass",
+      "verdict": "PASS",
+      "detail": "task119 PASS 15/15 — source du périmètre (DA1)"
+    },
+    {
+      "type": "F",
+      "nom": "F4_rapport_task118_pass",
+      "verdict": "PASS",
+      "detail": "task118 11/11 — chaîne de preuve intacte"
+    },
+    {
+      "type": "F",
+      "nom": "F5_baseline_miroir_sha",
+      "verdict": "PASS",
+      "detail": "baselines pré-P2-P8 SHA-OK (46841 / 67352 o @ bd988fbc)"
+    },
+    {
+      "type": "M",
+      "nom": "M1_O1_skill_epuisee",
+      "verdict": "PASS",
+      "detail": "marge 0.35 % ≤ 0,5 ; sections 7 ; pointeurs True ; used_at: ABSENTE ; stub §1.2bis pointeur R4 OK"
+    },
+    {
+      "type": "M",
+      "nom": "M2_O2_pmi_epuisee",
+      "verdict": "PASS",
+      "detail": "marge 0.37 % ≤ 0,5 ; fast-path ligne 12 ; table §7 R4 présente"
+    },
+    {
+      "type": "M",
+      "nom": "M3_O3_ctx_requis",
+      "verdict": "PASS",
+      "detail": "CONTEXTE SYSTÈME embarqué présent (auto-portance) — rejet fondé"
+    },
+    {
+      "type": "M",
+      "nom": "M4_O4_shared_hors_flux",
+      "verdict": "PASS",
+      "detail": "garde : SHARED en présence seule (1 occ.) ; CTX dérivé embarqué dans PMI"
+    },
+    {
+      "type": "M",
+      "nom": "M5_O5_fastpath_minimal",
+      "verdict": "PASS",
+      "detail": "fast-path 2277 o ≤ 2 500 ; quiet 5 ≤ 30 tokens"
+    },
+    {
+      "type": "M",
+      "nom": "M6_O6_disclosure_demande",
+      "verdict": "PASS",
+      "detail": "tables 21682 > SKILL 7653 tokens — non chargées par défaut"
+    },
+    {
+      "type": "M",
+      "nom": "M7_O7_reprise_plafond",
+      "verdict": "PASS",
+      "detail": "reprise 261 ≤ 800 tokens"
+    },
+    {
+      "type": "M",
+      "nom": "M8_O8_pm_hors_voie",
+      "verdict": "PASS",
+      "detail": "garde sans lecture PM corpus — hors voie obligatoire"
+    },
+    {
+      "type": "P",
+      "nom": "P1_garde_latence",
+      "verdict": "PASS",
+      "detail": "médianes {'check': 43.4, 'quiet': 43.3, 'marqueur': 43.3} ms — seuil 51.6 ms (baseline task119 ×1,2) et < 1 s"
+    },
+    {
+      "type": "P",
+      "nom": "P2_arbitres_verts",
+      "verdict": "PASS",
+      "detail": "marqueur vert 2026-12-06T08:15:54Z ; verifier-cw 17/17 ; P2-P8 53/53"
+    },
+    {
+      "type": "R",
+      "nom": "R2_non_regression",
+      "verdict": "PASS",
+      "detail": "10 cibles SHA inchangées avant/après (lecture seule)"
+    }
+  ],
+  "perfs_ms": {
+    "garde_medianes": {
+      "check": 43.4,
+      "quiet": 43.3,
+      "marqueur": 43.3
+    },
+    "seuil_da5_ms": 51.6
+  },
+  "golden_master": "scripts/golden-master-task120/avant-sha.txt"
+}

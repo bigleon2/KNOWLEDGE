@@ -294,8 +294,40 @@ def do_reinstall(e, preempt=False):
     sys.exit(0 if ok else 4)
 
 
+def emettre(sortie: dict, quiet: bool) -> None:
+    """P3 (v3.50.0) : émission --quiet — rc + verdict seuls (~30 tokens)."""
+    print(json.dumps({"verdict": sortie["verdict"]}, ensure_ascii=False)
+          if quiet else json.dumps(sortie, ensure_ascii=False))
+
+
+def lire_marqueur() -> int:
+    """P7 (v3.50.0) : « à jour ? » en une lecture quand les SHAs concordent.
+
+    Raccourci (R2-CACHE) : la preuve demeure la certification ×2. Lit
+    scripts/verdict-installation.json (écrit par certification-complete.py) :
+    certification_verte=true ET gen-plan installé → MARQUEUR-CONCORDANT rc=0 ;
+    sinon verdict honnête rc=1 (marqueur absent, divergent ou ancien).
+    """
+    m = BASE_MARQUEUR = Path(__file__).resolve().parents[3] / "scripts" / "verdict-installation.json"
+    try:
+        d = json.loads(m.read_text(encoding="utf-8"))
+    except Exception:
+        print(json.dumps({"verdict": "MARQUEUR-ABSENT"}, ensure_ascii=False))
+        return 1
+    e = etat()
+    if d.get("certification_verte") is True and installe(e):
+        print(json.dumps({"verdict": "MARQUEUR-CONCORDANT", "date_iso": d.get("date_iso"),
+                          "head_miroir": d.get("head_miroir")}, ensure_ascii=False))
+        return 0
+    print(json.dumps({"verdict": "MARQUEUR-DIVERGENT"}, ensure_ascii=False))
+    return 1
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "--check"
+    QUIET = "--quiet" in sys.argv
+    if mode == "--marqueur":
+        sys.exit(lire_marqueur())
     e = etat()
     if mode == "--check":
         ok = installe(e)
@@ -350,7 +382,7 @@ def main():
             # byte-identiques) sont consignées au verdict honnête — plus jamais un
             # INSTALLE-REPARÉ à vide porté par de simples reportés.
             sortie["reinjection_reportés"] = rep["reportés"]
-        print(json.dumps(sortie, ensure_ascii=False))
+        emettre(sortie, QUIET)
         sys.exit(0 if ok else 1)
 
     if mode == "--reinstall":

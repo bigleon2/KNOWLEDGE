@@ -1,0 +1,131 @@
+{
+  "tache": "task119-verif-economie-tokens",
+  "verdict": "PASS",
+  "controles": "15/15",
+  "methode_tokens": "octets // 4 (harnais task117 P2)",
+  "baseline_source": "git show bd988fbc:… (miroir KNOWLEDGE-repo) — SHA golden master vérifiés",
+  "mesures": {
+    "skill_tokens": {
+      "avant": 11710,
+      "apres": 7653,
+      "gain_pct": 34.6
+    },
+    "pmi_tokens": {
+      "avant": 16838,
+      "apres": 10202,
+      "gain_pct": 39.4
+    },
+    "fastpath_tokens": {
+      "lecture_courte": 569,
+      "voie_ancienne": 16838,
+      "gain_pct": 96.6
+    },
+    "garde_quiet_tokens": 5,
+    "reprise_tokens": {
+      "quiet": 5,
+      "marqueur": 86,
+      "verdict": 170,
+      "total": 261
+    },
+    "ratio_reprise_vs_reinstallation": "×192",
+    "disclosure_a_la_demande_tokens": 21682
+  },
+  "tests": [
+    {
+      "type": "F",
+      "nom": "F1_garde_3modes",
+      "verdict": "PASS",
+      "detail": "check 0 / quiet 0 / marqueur 0"
+    },
+    {
+      "type": "F",
+      "nom": "F2_formes_v3500",
+      "verdict": "PASS",
+      "detail": "SKILL 30613 / PMI 40810 / SHARED 59959"
+    },
+    {
+      "type": "F",
+      "nom": "F3_baseline_miroir_sha",
+      "verdict": "PASS",
+      "detail": "SKILL old 46841 o SHA OK ; PMI old 67352 o SHA OK"
+    },
+    {
+      "type": "F",
+      "nom": "F4_provenance_baselines",
+      "verdict": "PASS",
+      "detail": "worklog + rapport-application-p2p8.md citent 46 841 et 67 352"
+    },
+    {
+      "type": "F",
+      "nom": "F5_contingences_p5",
+      "verdict": "PASS",
+      "detail": "reprise 300-800 / réinstallation ≈ 50 000 présentes"
+    },
+    {
+      "type": "F",
+      "nom": "F6_pointeurs_disclosure",
+      "verdict": "PASS",
+      "detail": "3 pointeurs references/ cités"
+    },
+    {
+      "type": "F",
+      "nom": "F7_fastpath_tete",
+      "verdict": "PASS",
+      "detail": "ligne 12 — lecture courte = 2277 o"
+    },
+    {
+      "type": "M",
+      "nom": "M1_economie_skill",
+      "verdict": "PASS",
+      "detail": "11710 → 7653 tokens (46841 → 30613 o) = −34.6 %"
+    },
+    {
+      "type": "M",
+      "nom": "M2_economie_pmi",
+      "verdict": "PASS",
+      "detail": "16838 → 10202 tokens (67352 → 40810 o) = −39.4 %"
+    },
+    {
+      "type": "M",
+      "nom": "M3_fastpath_economie",
+      "verdict": "PASS",
+      "detail": "lecture courte 569 tokens vs voie ancienne complète 16838 tokens = −96.6 %"
+    },
+    {
+      "type": "M",
+      "nom": "M4_quiet_tokens",
+      "verdict": "PASS",
+      "detail": "sortie 23 o = 5 tokens (cible ≤ 30)"
+    },
+    {
+      "type": "M",
+      "nom": "M5_reprise_plafond",
+      "verdict": "PASS",
+      "detail": "quiet 5 + marqueur 86 + verdict 170 = 261 tokens ≤ 800"
+    },
+    {
+      "type": "M",
+      "nom": "M6_ratio_reprise_reinstall",
+      "verdict": "PASS",
+      "detail": "50 000 / 261 = ×192"
+    },
+    {
+      "type": "M",
+      "nom": "M7_disclosure_demande",
+      "verdict": "PASS",
+      "detail": "tables R4 = 21682 tokens à la demande (> SKILL.md 7653) ; ancien SKILL.md portait les tables intégrales : oui"
+    },
+    {
+      "type": "F",
+      "nom": "R2_non_regression",
+      "verdict": "PASS",
+      "detail": "8 cibles SHA inchangées avant/après"
+    }
+  ],
+  "perfs_ms": {
+    "garde_check_ms_mediane": 42.8,
+    "garde_quiet_ms_mediane": 43.0,
+    "garde_marqueur_ms_mediane": 42.8
+  },
+  "golden_master": "scripts/golden-master-task119/avant-sha.txt"
+}

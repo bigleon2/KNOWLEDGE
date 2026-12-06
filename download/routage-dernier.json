@@ -1,7 +1,7 @@
 {
  "script": "routage-skills-agents",
  "version": "1.0.0",
- "tache": "analyser le skill prompt-engineering pour optimiser fonctionnement performances resultats - persona expert du domaine specifique de la requete - creer fonction ou skill de detection du domaine et des experts - insertion en tete du prompt produit",
+ "tache": "traduire un pdf chinois en français",
  "verdict_complexite": "SIMPLE",
  "criteres_complexite": {
   "multi_livrables": false,
@@ -13,68 +13,68 @@
  "criteres_remplis": 1,
  "skills_recommandes": [
   {
-   "nom": "cahier-des-charges",
-   "score": 21,
+   "nom": "traduction-zh-fr",
+   "score": 20,
    "extraits": [
-    "Déclencher quand la demande concerne : concevoir, rédiger, établir, produire ou faire évoluer un cahier des charges (CDC) ou un document d'e"
-   ]
-  },
-  {
-   "nom": "orchestrateur-tsi",
-   "score": 14,
-   "extraits": [
-    "Déclencher quand la demande concerne : orchestration de la famille TSI, mission de bout en bout sur un mapping (concevoir + valider + docume"
-   ]
-  },
-  {
-   "nom": "agent-prompt-engineering",
-   "score": 12,
-   "extraits": [
-    "Déclencher quand la demande concerne : optimiser, évaluer, itérer ou valider un prompt complexe (rédaction, restructuration, restructure, re"
-   ]
-  },
-  {
-   "nom": "resume-youtube",
-   "score": 12,
-   "extraits": [
-    "Déclencher quand la demande concerne : skill autonome de résumé de vidéos YouTube — déclencher dès que la tâche demande de résumer, analyser"
-   ]
-  },
-  {
-   "nom": "tsi-architect",
-   "score": 12,
-   "extraits": [
-    "Déclencher quand la demande concerne : architecture d'un mapping TSI, structure de fichier .tsi Traktor (devices, mappings, assignments, mod"
+    "Déclencher quand la demande concerne : traduction chinois→français, francisation, traduire un PDF chinois, traduire un fichier .md chinois"
    ]
   },
   {
    "nom": "analyse-doc-s4mk2",
-   "score": 11,
+   "score": 5,
    "extraits": [
     "Déclencher quand la demande concerne : analyser un ZIP/dossier de mapping TSI avec TOUS ses fichiers liés (PDF, images, textes, sous-dossier"
    ]
   },
   {
-   "nom": "agent-engineering",
-   "score": 10,
+   "nom": "charts",
+   "score": 5,
    "extraits": [
-    "Déclencher quand la demande concerne : l'ingénierie des agents et systèmes d'agents — conception, construction, outillage, évaluation, obser"
+    "Ne pas déclencher pour la mise en page PDF (pdf), les diaporamas (pptx), les"
    ]
   },
   {
-   "nom": "pm-skill",
-   "score": 10,
+   "nom": "docx",
+   "score": 5,
    "extraits": [
-    "Déclencher quand la demande concerne : exporter ou utiliser un skill de l'écosystème dans une IA externe (ChatGPT, Claude, Gemini…), générer"
+    "Ne pas déclencher pour les PDF natifs (pdf), les diaporamas (pptx) ni les"
+   ]
+  },
+  {
+   "nom": "midi-doc-expert",
+   "score": 5,
+   "extraits": [
+    "Déclencher quand la demande concerne : documenter un mapping TSI validé, générer un document technique MIDI (tableaux de référence MIDI, éta"
+   ]
+  },
+  {
+   "nom": "mise-en-page",
+   "score": 5,
+   "extraits": [
+    "Déclencher quand la demande concerne : mettre en page, optimiser la mise en page, corriger des titres orphelins, améliorer la pagination, la"
+   ]
+  },
+  {
+   "nom": "pdf",
+   "score": 5,
+   "extraits": [
+    "Déclencher quand la demande concerne : produire un PDF (rapport, affiche,"
+   ]
+  },
+  {
+   "nom": "pdf-llm",
+   "score": 5,
+   "extraits": [
+    "Déclencher quand la demande concerne : extraction documentaire PDF vers Markdown + JSON structuré RAG-ready"
    ]
   }
  ],
  "agents_recommandes": [],
  "portegardes_agents": "verdict SIMPLE — délégation d'agents réservée aux cas complexes (>= 2/5 critères, grille PROMPT-GATEWAY §1.6 ; gen-plan §1.17)",
  "metadonnees": {
-  "skills_scannes": 122,
+  "skills_scannes": 80,
   "agents_scannes": 4,
-  "duree_ms": 33.14,
+  "duree_ms": 15.36,
   "langue": "fr (règle d'or n°6 — rappel permanent gen-plan v3.47.0)"
  }
 }

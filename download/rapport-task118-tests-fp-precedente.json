@@ -1,0 +1,86 @@
+{
+ "tache": "Task 118 — tests F+P des éléments de la requête précédente",
+ "trace": "1a24a478765056b9",
+ "synthese": {
+  "total": 11,
+  "pass": 11,
+  "fail": 0
+ },
+ "performances": {
+  "task117-restauration-corpus.py": 31.5,
+  "task117-recalibrations.py": 21.3,
+  "task117-registre-contingences.py": 21.1,
+  "task117-garde-p3-p7.py": 21.0,
+  "verifier-cw-task117_s": 0.07,
+  "integrity_s": 0.06,
+  "certification_s": 0.35
+ },
+ "tests": [
+  {
+   "type": "F",
+   "nom": "F1_task117-restauration-corpus",
+   "verdict": "PASS",
+   "detail": "rc=[0, 0] ; état byte-identique"
+  },
+  {
+   "type": "F",
+   "nom": "F1_task117-recalibrations",
+   "verdict": "PASS",
+   "detail": "rc=[0, 0] ; état byte-identique"
+  },
+  {
+   "type": "F",
+   "nom": "F1_task117-registre-contingences",
+   "verdict": "PASS",
+   "detail": "rc=[0, 0] ; état byte-identique"
+  },
+  {
+   "type": "F",
+   "nom": "F1_task117-garde-p3-p7",
+   "verdict": "PASS",
+   "detail": "rc=[0, 0] ; état byte-identique"
+  },
+  {
+   "type": "F",
+   "nom": "F2_verifier_cw_task117",
+   "verdict": "PASS",
+   "detail": "VERDICT : ALL PASS"
+  },
+  {
+   "type": "F",
+   "nom": "F3_clones_6",
+   "verdict": "PASS",
+   "detail": "6/6 conformes"
+  },
+  {
+   "type": "F",
+   "nom": "F4_cloneall_byteexact",
+   "verdict": "PASS",
+   "detail": "rc=0 ; 6/6 régénérés identiques"
+  },
+  {
+   "type": "F",
+   "nom": "F5_identite_etat_R2",
+   "verdict": "PASS",
+   "detail": "15 cibles byte-identiques"
+  },
+  {
+   "type": "F",
+   "nom": "P1_editeurs_latence",
+   "verdict": "PASS",
+   "detail": "task117-restauration-corpus.py=31.5 ms ; task117-recalibrations.py=21.3 ms ; task117-registre-contingences.py=21.1 ms ; task117-garde-p3-p7.py=21.0 ms (cible < 60 s chacun)"
+  },
+  {
+   "type": "F",
+   "nom": "P2_verifier_cw_latence",
+   "verdict": "PASS",
+   "detail": "0.07 s (cible < 120 s)"
+  },
+  {
+   "type": "F",
+   "nom": "P3_suite_arbitres",
+   "verdict": "PASS",
+   "detail": "integrity 0.06 s + certification 0.35 s (cible suite < 300 s)"
+  }
+ ]
+}

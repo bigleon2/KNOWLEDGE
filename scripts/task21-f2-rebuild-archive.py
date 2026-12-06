@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.47)
+⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.50)
 SKILLS_ROOT = skills/ | KB_PATH = skills/KNOWLEDGE.md | PROFILE = NORMAL
 Conventions : kebab-case | semver | #token | {{VARIABLE}} | @historique/ (archive R4)
 Règle Zéro : skills auto-contenus, KB source de vérité, dépendances YAML.
@@ -39,6 +39,12 @@ RETRAITS_SANCTIONNES = {
     # PM GEN-PLAN v3.47.0 DÉPLACÉ vers skills/@historique/prompts-maitres/gen-plan/
     # — byte-identité vérifiée par la garde ci-dessous (SHA e21f868c4d485472…).
     "PROMPT-MAITRE-GEN-PLAN-v3.47.0.md",
+    # Cascade P2-P8 (session web-543e5547, 2026-12-05) : PM GEN-PLAN v3.49.0 DÉPLACÉ
+    # vers skills/@historique/prompts-maitres/gen-plan/ (R4 byte-identité, SHA
+    # 51a07820fa0aa23e7fb0aba5b27299f76acaa5b3b3f00515bc0850a93c45d28f) au profit de
+    # PROMPT-MAITRE-GEN-PLAN-v3.50.0.md (généré mécaniquement, invariant §11 1 841 L).
+    "PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
+
     "PROMPT-MAITRE-GEN-PLAN-v3.42.0.md",  # cascade gen-plan v3.43.0 (Task 92 — leçon L011 → règle KO-L011 adaptation autonome erreurs runtime SSE/JSON, directive 1a1de66691f9c2d5)
     "PROMPT-MAITRE-GEN-PLAN-v3.41.0.md",  # cascade gen-plan v3.42.0 (Task 84 G3 — inscription socle n°56)
     "PROMPT-MAITRE-GEN-PLAN-v3.40.0.md",

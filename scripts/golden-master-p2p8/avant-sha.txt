@@ -1,0 +1,9 @@
+6f90612617d00608370f11bcdfb983b2f919cc32b74695e855b136312d2793bb  skills/gen-plan/SKILL.md
+2f4cd1e5b02f171cbb61bec1293568cf008defa712b4ef0980a25026e935a3d2  skills/gen-plan/scripts/ensure-installed.py
+3d09bebaf13b7a5a0bd591a9a667f5b93f913dd02aa3fa6c176d9bca61868aec  skills/gen-plan/references/grille-token.md
+20f1acefd297875b802ec5b3e725cadcaac4b33fece7ecfa5bde118378ea71ab  skills/@mon-ecosysteme/PROMPT-MAITRE-SHARED.md
+acdcc0e33902fc917bbd9730385680c2a93c59cb336abc1095f3b9ebcbe907c2  skills/@mon-ecosysteme/PROMPT-MAITRE-INSTALL-ECOSYSTEME.md
+690279b343587e8b2b514402626cafd001f3de079ba9917ae2ab07c341dad5b3  skills/@mon-ecosysteme/PROMPT-ULTRA-MAITRE-ORCHESTRATION.md
+ef3fde1df4d7c882426ba35d023df9a80c755df87bbc33ed9c87353d3dc6b6c7  skills/KNOWLEDGE.md
+51a07820fa0aa23e7fb0aba5b27299f76acaa5b3b3f00515bc0850a93c45d28f  skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md
+3fec5d501dbb866ead259eae7f0fb570a6a18db4edd564489f058b7eef8ab839  download/mon-ecosysteme_archive.zip

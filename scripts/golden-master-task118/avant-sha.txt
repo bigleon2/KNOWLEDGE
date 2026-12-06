@@ -1,0 +1,15 @@
+bc46ba2e60b607610d2bc8493c1271bdf5cd68712bf6c316ad2c00dfe8f6d16f  skills/@mon-ecosysteme/PROMPT-MAITRE-CLONE-CHAT-v2.3.2.md
+3e12aa5ceace69916427efed92e7125fbb2e22dc61445f4485fd8b5f542dca21  skills/@mon-ecosysteme/PROMPT-MAITRE-CORRECT-WORK-v2.12.2.md
+7f113554654ea94f0a907cde05797d6b0b7f5d915bfa9599c55a3253512bac2c  skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.50.0.md
+8ee8e39f5fb826b742fcf43c2a486f4ee6071c7ab97eabd97b35a7f8c45f6b2e  skills/@mon-ecosysteme/PROMPT-MAITRE-INSTALL-ECOSYSTEME.md
+8893504ba2307826afa5929875a0f4e9802306a699cb8ed660e8a8f8dc4a11e4  skills/@mon-ecosysteme/PROMPT-MAITRE-REFACTOR-GUARD-v1.8.2.md
+7e1f12a182a498091726f855551b924cd9c04fb595c34ef5883f32973bf32d90  skills/@mon-ecosysteme/PROMPT-MAITRE-SHARED.md
+b1abd691989c2e5aea7459afe235ae962ae065631f8a7a3d64f4b28ad9b1eb11  skills/@mon-ecosysteme/PROMPT-ULTRA-MAITRE-ORCHESTRATION.md
+4d125af62803e05e9e4d5ba69df858809866bda2786703210d3ac2b9b690920c  skills/@mon-ecosysteme/README.md
+4eacd593907b31e29cd4d2187f6ab45aaf9bd4db9a8071c33a4d3da40b2538c7  skills/@mon-ecosysteme/SYNC-CONTEXT.md
+e067ba7a43a0dc7004c0036a59f3159948cbfdeabe598d2b0b2105e4cc273ad2  skills/gen-plan/SKILL.md
+6b3f7a169a13ccf8c93d3f6187bda9b42bd550a21bf83679194ffa5836a6ab07  skills/KNOWLEDGE.md
+fc802dca468b88472c8c02121b01312955c822021d654a0c37a65ce1cc695a37  skills/gen-plan/scripts/ensure-installed.py
+cd627ad82db6b6228bb0388c3afc5e9f3edb024ae66909647b519f5b9f9e7cbe  scripts/certification-complete.py
+fbd21ff8ff8e232db8b054055c2e603a7d8df0bff4324118c1928b90e00b87cf  download/mon-ecosysteme-task117-clone-2026-12-06.md
+73475aea8f793e8674da6c6806ebee6f70c4ee7618caa64f1ff1c616014a270a  download/mon-ecosysteme-task117-clone-themes-index-2026-12-06.md

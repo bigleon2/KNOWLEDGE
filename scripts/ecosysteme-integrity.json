@@ -2,265 +2,259 @@
   "archive": {
     "PROMPT-MAITRE-CLONE-CHAT-v2.3.2.md": "bc46ba2e60b607610d2bc8493c1271bdf5cd68712bf6c316ad2c00dfe8f6d16f",
     "PROMPT-MAITRE-CORRECT-WORK-v2.12.2.md": "3e12aa5ceace69916427efed92e7125fbb2e22dc61445f4485fd8b5f542dca21",
-    "PROMPT-MAITRE-GEN-PLAN-v3.49.0.md": "51a07820fa0aa23e7fb0aba5b27299f76acaa5b3b3f00515bc0850a93c45d28f",
-    "PROMPT-MAITRE-INSTALL-ECOSYSTEME.md": "acdcc0e33902fc917bbd9730385680c2a93c59cb336abc1095f3b9ebcbe907c2",
+    "PROMPT-MAITRE-GEN-PLAN-v3.50.0.md": "7f113554654ea94f0a907cde05797d6b0b7f5d915bfa9599c55a3253512bac2c",
+    "PROMPT-MAITRE-INSTALL-ECOSYSTEME.md": "8ee8e39f5fb826b742fcf43c2a486f4ee6071c7ab97eabd97b35a7f8c45f6b2e",
     "PROMPT-MAITRE-REFACTOR-GUARD-v1.8.2.md": "8893504ba2307826afa5929875a0f4e9802306a699cb8ed660e8a8f8dc4a11e4",
-    "PROMPT-MAITRE-SHARED.md": "20f1acefd297875b802ec5b3e725cadcaac4b33fece7ecfa5bde118378ea71ab",
-    "PROMPT-ULTRA-MAITRE-ORCHESTRATION.md": "690279b343587e8b2b514402626cafd001f3de079ba9917ae2ab07c341dad5b3",
+    "PROMPT-MAITRE-SHARED.md": "7e1f12a182a498091726f855551b924cd9c04fb595c34ef5883f32973bf32d90",
+    "PROMPT-ULTRA-MAITRE-ORCHESTRATION.md": "b1abd691989c2e5aea7459afe235ae962ae065631f8a7a3d64f4b28ad9b1eb11",
     "README.md": "4d125af62803e05e9e4d5ba69df858809866bda2786703210d3ac2b9b690920c",
-    "SYNC-CONTEXT.md": "4eacd593907b31e29cd4d2187f6ab45aaf9bd4db9a8071c33a4d3da40b2538c7",
-    "piliers/scripts/certification-complete.py": "72375701931f430834a34af39a096d0ba739d886f51f621572f42e4428d40174",
-    "piliers/scripts/check-ecosysteme-integrity.py": "ece9075a6a7e8746b6f19af1087717b403aea1c854b1712db56a28db8610460c",
-    "piliers/scripts/install-ecosysteme-local.sh": "47322f0a5a2c596eea8447267d582b98aa791d647d50eecde991da11496d21db",
-    "piliers/skills/KNOWLEDGE.md": "ef3fde1df4d7c882426ba35d023df9a80c755df87bbc33ed9c87353d3dc6b6c7",
-    "piliers/skills/correct-work/SKILL.md": "1c6b16cdc1cff4838f9d5b51e57b327b6df75ac067dff551a41e41cae1d583a3",
-    "piliers/skills/gen-plan/SKILL.md": "6f90612617d00608370f11bcdfb983b2f919cc32b74695e855b136312d2793bb"
+    "SYNC-CONTEXT.md": "4eacd593907b31e29cd4d2187f6ab45aaf9bd4db9a8071c33a4d3da40b2538c7"
   },
   "corpus": {
     "PROMPT-MAITRE-CLONE-CHAT-v2.3.2.md": "bc46ba2e60b607610d2bc8493c1271bdf5cd68712bf6c316ad2c00dfe8f6d16f",
     "PROMPT-MAITRE-CORRECT-WORK-v2.12.2.md": "3e12aa5ceace69916427efed92e7125fbb2e22dc61445f4485fd8b5f542dca21",
-    "PROMPT-MAITRE-GEN-PLAN-v3.49.0.md": "51a07820fa0aa23e7fb0aba5b27299f76acaa5b3b3f00515bc0850a93c45d28f",
-    "PROMPT-MAITRE-INSTALL-ECOSYSTEME.md": "acdcc0e33902fc917bbd9730385680c2a93c59cb336abc1095f3b9ebcbe907c2",
+    "PROMPT-MAITRE-GEN-PLAN-v3.50.0.md": "7f113554654ea94f0a907cde05797d6b0b7f5d915bfa9599c55a3253512bac2c",
+    "PROMPT-MAITRE-INSTALL-ECOSYSTEME.md": "8ee8e39f5fb826b742fcf43c2a486f4ee6071c7ab97eabd97b35a7f8c45f6b2e",
     "PROMPT-MAITRE-REFACTOR-GUARD-v1.8.2.md": "8893504ba2307826afa5929875a0f4e9802306a699cb8ed660e8a8f8dc4a11e4",
-    "PROMPT-MAITRE-SHARED.md": "20f1acefd297875b802ec5b3e725cadcaac4b33fece7ecfa5bde118378ea71ab",
-    "PROMPT-ULTRA-MAITRE-ORCHESTRATION.md": "690279b343587e8b2b514402626cafd001f3de079ba9917ae2ab07c341dad5b3",
+    "PROMPT-MAITRE-SHARED.md": "7e1f12a182a498091726f855551b924cd9c04fb595c34ef5883f32973bf32d90",
+    "PROMPT-ULTRA-MAITRE-ORCHESTRATION.md": "b1abd691989c2e5aea7459afe235ae962ae065631f8a7a3d64f4b28ad9b1eb11",
     "README.md": "4d125af62803e05e9e4d5ba69df858809866bda2786703210d3ac2b9b690920c",
     "SYNC-CONTEXT.md": "4eacd593907b31e29cd4d2187f6ab45aaf9bd4db9a8071c33a4d3da40b2538c7"
   },
   "download": {
-    "mon-ecosysteme_archive.zip": "541c3ae097ad035cd7f18c2c77922711e85f3c623902dccecb56957785bf7f62"
+    "mon-ecosysteme_archive.zip": "cd54f6d233c198c50b16b3d677ef5a714c679a4ebab6442d14f08fdb264e194b"
   },
   "skills": {
     "add-template-pdf": {
-      "sha256": "e186a267f121678562b9113071a695c9cccd04553b6f278f215ef3d695761133",
+      "sha256": "4a345ffb4823f9c96497bda8b2c028a3a3dc516cb37c934e7322833771cc294c",
       "version": "1.0.1"
     },
     "agent-creator": {
-      "sha256": "a0fe03528f2f74c0292c16b8bd55066528782dfe96cef5d8920bde7f43d81cd7",
+      "sha256": "3c97a38999290c24edda83190d6e0d1a3db2934324463e2421a933d423e15dec",
       "version": "2.3.1"
     },
     "agent-engineering": {
-      "sha256": "e65c31c75e84c6518b976f535f0b1cb2066393c3dbdb41f9f83b0f29257a32ef",
+      "sha256": "ac0bf07e3f9743561ca5ce55fd539aa373ea7a9968d65a5854029ee188a673a9",
       "version": "1.1.1"
     },
     "agent-prompt-engineering": {
-      "sha256": "ac1a1a34ac74ae5412b4f35883665a616102d812e31ec6004f51983c8879d6f5",
+      "sha256": "0d82bfb8eff57b16e0c87776589e1a7d4e78c437c3da3e2c34c5611f333dd220",
       "version": "1.2.1"
     },
     "alias-eco": {
-      "sha256": "a29e1ad097ad16e8c3f3b2b66c7da071c8d1d27eaa6f22f7c611a47032a31edf",
+      "sha256": "473fac322b5a7fc67698f855e4991fa806cfc7a8250b933cb80e39545412f987",
       "version": "1.3.0"
     },
     "analyse-doc-s4mk2": {
-      "sha256": "ead225b343521abca7c680262845becfc14221375a62f3aa4a4e32725b094671",
+      "sha256": "4444defd539485eb8581584bcbf9a03847dca652e11b9bb7df86bd227f0f0607",
       "version": "1.3.3"
     },
     "audio-metadata": {
-      "sha256": "21e6866d3d8d9b286df86c76069ee75448c5ce60460f7614042f632199a662ee",
+      "sha256": "ae5200d89a962015767a52a2313ed63202a8b600d1f3f92c4ef4044a0d6e2954",
       "version": "1.1.0"
     },
     "audit-provenance": {
-      "sha256": "a599e7d8dd1002681f95bb18e481a0dd9cb2653d1990be11f33f2123670b0e5c",
+      "sha256": "10d8069ddfeb03514c6248d20f3f11dc7d479be54a18ef526b4c381a0754b175",
       "version": "1.1.0"
     },
     "autonomous-agent": {
-      "sha256": "d781f6abfab57342ebbdf440925808287a00ac8e7765f8de429c2fc9131a85fd",
+      "sha256": "27e98d83f0858f69e9221d11809fd62f2bc3899a086be0e397492c6f6f189cc3",
       "version": "1.2.2"
     },
     "cahier-des-charges": {
-      "sha256": "60da808b457689c09287f932775bf882c58fc0248c0998ba0b080680bf8d3002",
+      "sha256": "187e5bc9f212d3f03654c65d3082b2b8e17014bb658fd7d9fedfce6e38f784f3",
       "version": "2.0.2"
     },
     "clone-chat": {
-      "sha256": "4f659005f313e243bb16c2479fb126b2de3d8b4ba86ae504d294834415fac7c6",
+      "sha256": "7acfa21203bf9e736c09b7eb5a19687b944d4207b2406753ec9cb91b5a1f169e",
       "version": "2.3.2"
     },
     "context-engineering": {
-      "sha256": "08f6d5563f50dedc133907f73d35931e2a027ef93d12a729aab0bb2521bf939d",
+      "sha256": "096aa0776fb67ac645c686cc8153c24f382e40dcf87915702469f41d76c1d868",
       "version": "1.2.2"
     },
     "correct-py": {
-      "sha256": "f67cdda233e312560e476c0b1ad4ab1eb60562dc94f13846cc03f2f3e4f2d8e6",
+      "sha256": "ac5f8b2c5e4e1e575e1cd08131d0f13addd8471ca24c279e6314891d1a29e769",
       "version": "1.2.0"
     },
     "correct-work": {
-      "sha256": "1c6b16cdc1cff4838f9d5b51e57b327b6df75ac067dff551a41e41cae1d583a3",
+      "sha256": "cd8515280c1f8feea4db56b64421cde3b615f33e51aabebe22c84a12a6a87939",
       "version": "2.12.2"
     },
     "cpp-analysis": {
-      "sha256": "29b57ff7fd0518b712ac1095ad0ee57afafc76b13b22a08494d7380b47248edf",
+      "sha256": "7eded3528451acc2b190eb48b403a6959e538099b08b0b47cb3ef0b82c054f80",
       "version": "1.1.1"
     },
     "dessin-technique": {
-      "sha256": "b666beefacf1cb97049fb2794ca8dd72ef4335efd75550e55cc527f8207690cf",
+      "sha256": "c1e2b809424dc016ed3d942039d26e83146111061e219bd9f046333e3b362361",
       "version": "1.3.0"
     },
     "fleet-engineering": {
-      "sha256": "53b6c4f9fefd15fb40921bf197d6b0d1c54758f0994be54c4327c0daf3f687d4",
+      "sha256": "ad24a9f00f679b5cced8722b220af471f96bba9491b1daa6d4cb1b85e2e3574d",
       "version": "1.1.1"
     },
     "fullstack-dev": {
-      "sha256": "6c97732b1a329911cddc616341e832df3b9887c2e1ff4f5348f14df237330ad3",
+      "sha256": "34f55d4b03abab4a70a3e12adf16d227936e36f60e95925881d9301bc88d307c",
       "version": "1.0.0"
     },
     "gen-plan": {
-      "sha256": "6f90612617d00608370f11bcdfb983b2f919cc32b74695e855b136312d2793bb",
-      "version": "3.49.0"
+      "sha256": "e067ba7a43a0dc7004c0036a59f3159948cbfdeabe598d2b0b2105e4cc273ad2",
+      "version": "3.50.0"
     },
     "ghorg-cmdr": {
-      "sha256": "53820830eab20e0bec121ad4389f821fc3da9625cc76d2e3e583de2fd756ffd1",
+      "sha256": "ff2db1b0cb318ada96f20a2acda815832930edcdaf5fe4283995467ec1488dd0",
       "version": "1.1.0"
     },
     "graph-engineering": {
-      "sha256": "0884a706c043c820791e3c58c7c80fa0aba6090fd417ab8368e231c6d60d972a",
+      "sha256": "395daa1f02949d254e5c6e9799ceff9611de36d4c61b5efc47b4687e602bd018",
       "version": "1.1.2"
     },
     "harness-engineering": {
-      "sha256": "8b4ec1c20a0f6c0eb9c5d7bfdae8d8d922c0eab81f12a34689dc4d4410a5be1c",
+      "sha256": "ae3c31474d6695dfdc02025da234675691b0801a2fb679aa5bad8c47a93bc13a",
       "version": "1.2.2"
     },
     "inter-scripts": {
-      "sha256": "330ccab7b4b9524bf4a95f0ed8773eb076449a2c63f0d45392762b48c1b20da1",
+      "sha256": "117f2d2d60b023710c3969f547ee22a8b20b522db8231188ec942d763d3b8006",
       "version": "1.0.0"
     },
     "iphone17": {
-      "sha256": "fce5aa1c4d17a97e1360410acec0bb3ce5efcf2a16f7d04ebb004bf4c83864eb",
+      "sha256": "bc05967a15fc978a1c01121f761079319ab401c409307ff2492aee4b973bfa25",
       "version": "1.1.1"
     },
     "iphone18": {
-      "sha256": "936a6aa2646c7403e22fa6f49509af364b70c0bdb2a63a04b71c3a9481f55d56",
+      "sha256": "5613b6e54312c33e0e3206d9a9c7b8dae0e8dc4c3a297bf3162bd425f938aec4",
       "version": "1.1.1"
     },
     "iphone19": {
-      "sha256": "06990b0f58eb090b739f933ed9015ee963253dad739cdd4ea67c8c2c2bdf3cab",
+      "sha256": "334d9e7199023e2dbe201315d461d193c2f35e3d8a8903c3b2e3d8388fd92a34",
       "version": "0.12.1"
     },
     "knowledge-observer": {
-      "sha256": "2e15d5bf88ba7b04235bf4db10878959412dded8e454d1e41ff98fd30174681f",
+      "sha256": "b04478b3bde15953c82a524541760d5df456f8837207a72d13038b64c841edd2",
       "version": "1.1.0"
     },
     "livraison-garantie": {
-      "sha256": "3cd173b875bd9c7eb3ae76fd9f1fe60fa35de62690af45b36a886804ed798bba",
+      "sha256": "4bdae5e09af216673a4e4f310be4bab87dd5a5df6177dd9450eb8877a7f6e22b",
       "version": "1.1.1"
     },
     "loop-engineering": {
-      "sha256": "7b1fef0a8ccf147868a8a98272755862e29001aecefe4d783c8ee8cadb1a8b69",
+      "sha256": "11576d339e9fff900bcd3b78c936e561ff8c816397e105b875e197d4c23fffbb",
       "version": "1.2.2"
     },
     "memory-engineering": {
-      "sha256": "e1cb828c32c63ea79922b5f157eff4d4118731f6d7b479d20b18b2e7fd8356a4",
+      "sha256": "570d89209265d19170345843fc9eeaa72e3cc608c4e8a8b2bc9e1a74b307ed0b",
       "version": "1.2.1"
     },
     "midi-doc-expert": {
-      "sha256": "68f50912ac56c96326741f207fc95061343cfd209bcfafd61feeca007e1e485f",
+      "sha256": "e0e66c18b0aa58e390d88ee3765d643d080a62ef552ce38f55e0ca27a6de77b4",
       "version": "1.2.2"
     },
     "multi-shift-architect": {
-      "sha256": "61993c0a3d9b9fef8420fff357ef588dfbef645c02e1f2e8b41022a36881c9e8",
+      "sha256": "00e8f2f04d6d4f3893f6fe9f5bd13a29c098bfc7561d1d6fea027c7fdc05aa84",
       "version": "1.1.1"
     },
     "orchestrateur-tsi": {
-      "sha256": "764890756efffae65f0ecdd2472a2ded06b18bc8f79e357f77f7f7f1a263ec0f",
+      "sha256": "6f5b2236def731b6b6e0c7d8e64a0692cd9fd50d2985f7066eb0f57f4f0c7a07",
       "version": "1.1.3"
     },
     "orchestration-disciplines": {
-      "sha256": "df84168c44531849a6629d0e9bef268beba92b57c2ec8fc7dc0ae02562f1dae5",
+      "sha256": "6b113ecbae7b14b4830d1bc1e683692a8eb1325e6ad6eebe26ce34bb2e75ba78",
       "version": "1.0.0"
     },
     "pdf-llm": {
-      "sha256": "486c4f57a17015508b6c67be52d29dc3d104edab263e01eb03ef94e69d033603",
+      "sha256": "0f3239bb43050fcbae82e376eed5e7f31592629b3ada7595d8e4873f22ef3e6f",
       "version": "1.0.0"
     },
     "pm-skill": {
-      "sha256": "3e3b164cd1cd21426f19414772f7948e34f07e59348573a930d9eedc736de1e2",
+      "sha256": "60aecb2b958fd3e44a6d18892b15f4ed423b452c88d88571d1d2651c8003a59c",
       "version": "1.0.3"
     },
     "prompt-engineering": {
-      "sha256": "b10c14d842eaf85b90f80dff44bb1796684c6c05d3d3ba1361c856a954ce9428",
+      "sha256": "be314374f85cceede4a9fa492cf64767c6a4963c0c091eda23fd81a4d0863158",
       "version": "2.4.0"
     },
     "re-curation": {
-      "sha256": "42b7d4b52595e0a56ec6ef3fa9f91a7f02cd3a08b2e15dcc08c0949f86f6bf41",
+      "sha256": "85d50b67a22c6d08c23a718edc28f1f2b8894ed6001c827b63ce4703805f2913",
       "version": "1.2.5"
     },
     "rea-analysis": {
-      "sha256": "d657cfe4fca413e778739b366ca286b8338dc8c85592d2a4380ecd1784df57ff",
+      "sha256": "c31473d591499c3280833c765f013869033b009db810759fabf601a861228703",
       "version": "1.0.1"
     },
     "refactor-guard": {
-      "sha256": "df56e2bc6eee647ec442b00b63e307fe6905a4c151520c5d8d427787e1f8ac58",
+      "sha256": "41ae02cc1db62eea296e14f1802a6530d9a2f639e84af8ca88ccb9743a137a19",
       "version": "1.8.2"
     },
     "refactoring-engineering": {
-      "sha256": "5a104358cdcb8e7272f6fbfe0bf851241d6f8b489ac29fe8f428b7d0665e1f26",
+      "sha256": "da8ad318605a43083458eccec76be187c3b02075c96d367115f576b432126718",
       "version": "1.1.2"
     },
     "refactoring-test": {
-      "sha256": "de2ff60192d43ec2fa5258467eca2072dcc10a51544b7bc50b48ffedbbc9444f",
+      "sha256": "d9303bc7c19adf451513929fc3c477239b6b00e18b188c06e52538358e954e8f",
       "version": "1.1.2"
     },
     "resource-monitor": {
-      "sha256": "ddeb224b7efbbd564c0b796f4cbd50a5c445d07f3357824c2ed20f5f2354b10c",
+      "sha256": "875be8dc4431c4b4cb2c3ad1682aefc0afbd604c8898edac457994d0dd0f5e93",
       "version": "1.1.1"
     },
     "resume-youtube": {
-      "sha256": "7e1d1c7ad2d0bbd2fc1f35a8bb21d600797377035a8760796a2e5feb8d05c731",
+      "sha256": "41dede1a0c941cf21a292277391e98599ecf8aa9f4f9d93f580ee04c4701feeb",
       "version": "1.1.0"
     },
     "script-creator": {
-      "sha256": "a11731426020b1bbf542ec387e02ec8efad5118a14fd7167720c542678e64d76",
+      "sha256": "df8517cd5937d497a7fa9d1175c0a4349be19a9ce6ad89fd98e7f463fe4081dc",
       "version": "1.2.0"
     },
     "script-mon-ecosysteme-infrastructure": {
-      "sha256": "b296eee5dc4c112672f39ebf827d55eeff3efa053faa2654bf26a7f90b10762a",
+      "sha256": "e8cadbe01423a16fe52bf5bbb5c6fc4774812246dca06c8784f93eb9ff6db82b",
       "version": "1.1.0"
     },
     "script-reviewer": {
-      "sha256": "bd6eba17c595ce2dbacb18f08a2b2cffa0a8f19dd3fc80384a90aedccf45402b",
+      "sha256": "6819e2d57479f83b11e45773714cb3f8b0012eaa6de1d756697f51cf74ea836a",
       "version": "1.0.0"
     },
     "skill-creator": {
-      "sha256": "a12f6aedadecbc378e5e1dbfa68ce1f977286cb25926781d5cc2567e02f6abe9",
+      "sha256": "62521fbb89ccc82c80255d5034ac0a9d75a6edad2ed96dfd978b1b463af71c67",
       "version": "1.1.0"
     },
     "skill-finder-cn": {
-      "sha256": "f1e4e5da1d160a462855370c6320f44e7c3d8d64860afea04d3b2efe5818e298",
+      "sha256": "de490c7824db490623a3a1a28304ef48320869941feabd8ada379a3bdb592aec",
       "version": "1.0.1"
     },
     "skills-inventory": {
-      "sha256": "4734fafc989942d1b8de4ad349f0122a143dd842f81a41bff41e0aed22b4e638",
+      "sha256": "b56e65616cff9133e77db5e69d4d0e159bc0264bc9bf4c59d2a716978eb64619",
       "version": "1.1.1"
     },
     "spec-driven-development": {
-      "sha256": "c8a4fe680228f419e7d74cc37cea3d05239beed7a67540ac507addf3c6d6194a",
+      "sha256": "0a3bd029bc90965886ac31b1223e36834540e48d304226c10312a2ed1655965e",
       "version": "1.1.1"
     },
     "traduction-zh-fr": {
-      "sha256": "14a2c635f2b196f28f2672a2ed3f5f9a16cf9f708b436048af4dfe7791de2a40",
+      "sha256": "fa5a0832146269cee0e7f504350cd7875e739bada9b26e72088c73e1baa5c525",
       "version": "1.3.1"
     },
     "tsi-architect": {
-      "sha256": "56fff4beba580d04ef47f808567cb6b645c0ced0a4ba725540942d5aebec5a70",
+      "sha256": "bf765c99593d12b0cd0ef82683862402665ed1f656c11e2806ebe3a7ed804217",
       "version": "1.2.2"
     },
     "tsi-validator": {
-      "sha256": "cde9daf8b3e07c0c86100885efc00c1b3a6376c1668043d5c81928ff9f1aae45",
+      "sha256": "f9bc88922fb294716ed02dd668763bf09e0181b5322fc87bcde065fd8270481e",
       "version": "1.3.2"
     },
     "version-management": {
-      "sha256": "80e885104b1014dcb83054605f58709d74c5801b528523aabaa36d34a4a6d5b7",
+      "sha256": "c07bba592a52a160cdf10c969c264b2fe25b32c48d5cb730079714defff4adc0",
       "version": "1.3.0"
     },
     "vue-upload": {
-      "sha256": "2b2124cf6b0f038b65e3996071a2aff060f6bb75ccf9a51dea5f3ead349e06fc",
+      "sha256": "65c3061110ca8a8c6f30e344890e6baffea3b090145af8eac5d8058ee1d5d395",
       "version": "1.5.0"
     },
     "web-reader": {
-      "sha256": "24ab814e5c654a569078fbf4e3dbb221cd849eff5557cec3fa36ebde0243d9af",
+      "sha256": "31b70b0406826a04cd248b0f9f763251871c9c81f8cbb6e6fd752d2c30f569c4",
       "version": "1.0.0"
     },
     "web-search": {
-      "sha256": "39e3842acf3acd1c3b83b5881751c5868917612a49d90e0c504682b4b9c166c1",
+      "sha256": "d949db3a201f8aa05c11f863d92f6b8b30ef88974eaf7c35b53789f6babba693",
       "version": "1.0.0"
     }
   }

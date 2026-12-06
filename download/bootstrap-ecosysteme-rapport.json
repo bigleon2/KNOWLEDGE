@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-11-22T09:29:06Z",
+  "horodatage": "2026-12-06T07:12:07Z",
   "voie": "V3-canonique (entrée consolidée PM-INSTALL §3.2-c, GO-1 Task 107)",
   "commandes": 1,
   "tours": 1,
@@ -7,22 +7,27 @@
     {
       "etape": "preflight-git",
       "statut": "PROPRE",
-      "detail": "0 porcelain"
+      "detail": "0 porcelain · HEAD 0 devant / origin/main 1 devant — réalignement descendant-tolérant requis (git pull --rebase, décision tracée)"
     },
     {
       "etape": "dry-run",
       "statut": "DIVERGENCE-HÔTE",
-      "detail": "1 divergences — réparation à l'étape suivante"
+      "detail": "58 divergences — réparation à l'étape suivante"
     },
     {
       "etape": "installation",
-      "statut": "OK",
-      "detail": "rc=0 · post-install 56 SHA, 0 divergence"
+      "statut": "ECHEC",
+      "detail": ""
+    },
+    {
+      "etape": "sweep-§0",
+      "statut": "RÉPARÉ",
+      "detail": "5 en-tête(s) §0 alignés"
     },
     {
       "etape": "certification",
-      "statut": "ALL-PASS-6/6",
-      "detail": "rc=0"
+      "statut": "ECHEC",
+      "detail": "rc=1 · VERDICT : CERTIFICATION INCOMPLÈTE : 2 arbitre(s) en échec (4/6)"
     },
     {
       "etape": "garde-E1-INSTALL",
@@ -31,14 +36,15 @@
     }
   ],
   "garanties_couvertes": [
-    "préflight git dépôt",
+    "préflight git dépôt (core.fileMode false + divergence v1.10.7)",
     "dry-run lecture seule",
     "installation canonique + rescellement v2.3",
+    "sweep §0 alignement SHARED vivant (v1.10.7)",
     "certification complète 6 arbitres",
     "garde É1-INSTALL"
   ],
-  "verdict_global": "INSTALLE-REPARÉ",
-  "duree_s": 0.8197,
-  "octets_sortie": 411,
-  "verdict_compact": "=== BOOTSTRAP CONSOLIDÉ (entrée canonique — PM-INSTALL §3.2-c) ===\npreflight-git     : PROPRE 0 porcelain\ndry-run           : DIVERGENCE-HÔTE 1 divergences — réparation à l'étape suivante\ninstallation      : OK rc=0 · post-install 56 SHA, 0 divergence\ncertification     : ALL-PASS-6/6 rc=0\ngarde-E1-INSTALL  : INSTALLE rc=0\nVERDICT GLOBAL     : INSTALLE-REPARÉ (durée 0.8197 s, 1 commande, 1 tour)"
+  "verdict_global": "ECHEC",
+  "duree_s": 2.3752,
+  "octets_sortie": 555,
+  "verdict_compact": "=== BOOTSTRAP CONSOLIDÉ (entrée canonique — PM-INSTALL §3.2-c) ===\npreflight-git     : PROPRE 0 porcelain · HEAD 0 devant / origin/main 1 devant — réalignement descendant-tol\ndry-run           : DIVERGENCE-HÔTE 58 divergences — réparation à l'étape suivante\ninstallation      : ECHEC\nsweep-§0          : RÉPARÉ 5 en-tête(s) §0 alignés\ncertification     : ECHEC rc=1 · VERDICT : CERTIFICATION INCOMPLÈTE : 2 arbitre(s) en échec (4/6)\ngarde-E1-INSTALL  : INSTALLE rc=0\nVERDICT GLOBAL     : ECHEC (durée 2.3752 s, 1 commande, 1 tour)"
 }

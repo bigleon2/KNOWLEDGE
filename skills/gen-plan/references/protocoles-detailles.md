@@ -112,3 +112,32 @@
 4. **Exceptions (lectures intégrales légitimes)** : captures golden-master et lecture de contrats en PRE/POST d'une re-curation ou d'un amendement — UN fichier à la fois, jamais en transverse.
 
 **Anti-régression** : le sondage borné ne réduit JAMAIS la preuve mécanique (les vérifications comptent les MATCHES, pas les octets affichés — `-l` + `rg -c` suffisent aux comptages) ; il ne retarde pas non plus une lecture exigée par un verdict (l'exception 4 prime). Sa non-application reproduit le symptôme SG2.2 : plafond de sortie atteint, diagnostic perdu puis repris manuellement.
+
+
+### §hooks-patterns — Table intégrale des hooks patterns avancés (§1.2bis — déplacée R1/R4 byte-identité v3.50.0)
+
+> **Provenance (R4 byte-identité — re-curation R1 v3.50.0, validation propriétaire P2-P8 2026-12-05)** : table des 9 hooks + paragraphes E1-RES/E7-DISP déplacés VERBATIM depuis le SKILL.md gen-plan §1.2bis — jamais réédités, jamais dupliqués (le SKILL.md conserve un résumé opérationnel + le présent pointeur — progressive disclosure, précédent v3.39.0 contingences). SHA-256 du bloc déplacé : `b08ed3558cb82fe7f338b662b2ea233f33b0101e4595b8a027e48a53f00229db`.
+
+### §1.2bis Hooks patterns avancés (v3.13.0, phase N20)
+
+<!-- PATTERN:GEN-PLAN-HOOKS-PATTERNS-v1.0.0 -->
+
+| Hook | Étape | Mécanisme | Référence |
+|------|-------|-----------|-----------|
+| **Answer key obligatoire** | **E1** | Chaque décision E1 devient une entrée `D0NN` de l'answer key (criterion, verification exécutable, source, priority S1-S4, status pending) | `references/answer-key-template.md` |
+| **Arbitre answer-key-checker** | **E7/E8** | Le plan référence l'answer key ; à E8, l'arbitre mécanique `scripts/answer-key-checker.py` (16 checks) valide structure, fonctionnalité, idempotence et intégration — verdict PASS requis pour S1/S2 | `scripts/answer-key-checker.py` |
+| **E7-DISP — Affichage obligatoire du plan** | **E7/E8/E13 + ouverture d'étape (v3.36.0) + fenêtre native (v3.39.0)** | Plan écrit + answer key + verdict E8 (horodatages couplés) + worklog R5 `PLAN-AFFICHE` + bloc récapitulatif au chat — garde bloquante ; affichage REJOUABLE (v3.27.0) | `scripts/check_plan_protocol.py` |
+| **Graph Diamond** | **E9-E14** | Parallélisation PAR DÉFAUT des tâches ET commandes indépendantes (série = exception justifiée — #4 v3.24.0/v3.32.0/v3.40.0 émission : fan-out bloc + `&`+`wait`) — tracé worklog | `references/graph-diamond-pattern.md` |
+| **Sondage borné** | **E9-E14** | Inspection transverse sur l'arbre skills/ TOUJOURS bornée : mode fichiers (-l) d'abord, greps multi-fichiers tronqués + limite de résultats ; §0/contrats jamais affichés en entier | `references/protocoles-detailles.md` |
+| **Observer** | **E15** | Invoque knowledge-observer en modes M1-M2 (observation + analyse post-session) ; les modes M3-M4 exigent un verdict correct-work | `references/observation-patterns.md` |
+| **E5-POIDS — arbitre de poids de chargement** | **E5** (v3.38.0) | `scripts/poids-chargement.py` (étude Task 70 R1) mesure le poids de chargement (Kio + #token) ; CRITIQUE (≥ 60 Kio) ou LOURD (≥ 30 Kio) → lecture ciblée : §0 + sommaire, sections dédiées ensuite, `references/` à la demande — JAMAIS de lecture intégrale par défaut | `scripts/poids-chargement.py` |
+| **R2-CACHE — cache de verdicts** | **E9-E14** (v3.38.0) | Graders coûteux ré-exécutés à entrées inchangées via `scripts/cache-verdicts.py` (étude Task 70 R2) : verdict figé (rc + stdout + durée), re-jeu sans ré-appel, invalidation auto par état des cibles, `--force` — un verdict figé n'est JAMAIS une preuve en soi | `scripts/cache-verdicts.py` |
+| **É5-DISCIPLINES — orchestration des disciplines** | **E5/E7** (v3.49.0) | `orchestration-disciplines/scripts/routage-disciplines.py --tache "<n>" --declencheur <m> --complexite <v>` → section « Orchestration des disciplines » du plan ; disciplines à déclenchement automatique (SHARED §7) | `skills/orchestration-disciplines/` |
+
+<!-- FIN-PATTERN:GEN-PLAN-HOOKS-PATTERNS-v1.0.0 -->
+
+<!-- RÉSUMÉ v3.39.0 — intégraux : references/protocoles-detailles.md -->
+
+**Hook E1-RES — ouverture de session (4 vérifications AVANT analyse)** : (1) lecture préalable B-11 (worklog/plan/arbitres) ; (2) collecte G-RES (`monitor.py` : OK/PRESSION/CRITIQUE, journalisé) ; (3) fraîcheur du plan (modifiée et valide → re-généré avant reprise) ; (4) garde post-coupure (règle d'or n°9 : piliers + integrity → rétablissement auto). **Reprise (v3.27.0)** : message pendant un plan en vol → worklog + fraîcheur + E13 + E8 + R5 + affichage ; état « en vol » dérivé du DISQUE (RC3).
+
+**Hook E7-DISP — affichage obligatoire (garde bloquante)** : (1) plan écrit `download/` ; (2) answer key >= 1 décision ; (3) E8 aux horodatages COUPLÉS (toute écriture = re-validation) ; (4) worklog R5 + marqueur `PLAN-AFFICHE` ; (5) bloc récapitulatif AU chat — garde `check_plan_protocol.py` (P1-P5), affichage REJOUABLE ; ouverture d'étape (v3.36.0, tous modes) : PLAN-AFFICHE d'évolution au début de chaque groupe. **(6) Fenêtre native (v3.39.0 — directive 1a1b7fe1c7238e8d)** : fenêtre des étapes du plan via le mécanisme NATIF de l'agent dédié à ce rôle (Z.ai : `TodoWrite`/`TodoRead`), affichée au DÉBUT de l'exécution et MISE À JOUR à chaque FIN d'étape ; intégral : `references/protocoles-detailles.md` (point 6).
