@@ -1,0 +1,416 @@
+{
+  "tache": "task121-clone-all",
+  "verdict": "PASS",
+  "controles": "69/69",
+  "fichiers": [
+    {
+      "fichier": "mon-ecosysteme-task121-clone-2026-12-06.md",
+      "type": "complet",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "20323 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "20323 o ∈ [1500, 40000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_regle_zero",
+          true,
+          "§0 règle zéro"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_trace_directive",
+          true,
+          "1a24a88856c78885"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-theme-bootstrap-certification-2026-12-06.md",
+      "type": "thematique",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "2042 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "2042 o ∈ [1200, 8000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_garde_mono_source",
+          true,
+          "§0 garde + renvoi parent"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_parent_reference",
+          true,
+          "référence clone parent"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-theme-flowith-install-2026-12-06.md",
+      "type": "thematique",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "2306 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "2306 o ∈ [1200, 8000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_garde_mono_source",
+          true,
+          "§0 garde + renvoi parent"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_parent_reference",
+          true,
+          "référence clone parent"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-theme-optimisation-gen-plan-2026-12-06.md",
+      "type": "thematique",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "2006 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "2006 o ∈ [1200, 8000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_garde_mono_source",
+          true,
+          "§0 garde + renvoi parent"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_parent_reference",
+          true,
+          "référence clone parent"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-theme-application-p2-p8-reapplication-2026-12-06.md",
+      "type": "thematique",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "2877 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "2877 o ∈ [1200, 8000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_garde_mono_source",
+          true,
+          "§0 garde + renvoi parent"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_parent_reference",
+          true,
+          "référence clone parent"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-theme-tests-economie-tokens-2026-12-06.md",
+      "type": "thematique",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "2713 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "2713 o ∈ [1200, 8000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_garde_mono_source",
+          true,
+          "§0 garde + renvoi parent"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_parent_reference",
+          true,
+          "référence clone parent"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-theme-publication-push-2026-12-06.md",
+      "type": "thematique",
+      "verdict": "PASS",
+      "controles": "9/9",
+      "details": [
+        [
+          "c1_utf8_lisible",
+          true,
+          "3903 o"
+        ],
+        [
+          "c2_taille_bornee",
+          true,
+          "3903 o ∈ [1200, 8000]"
+        ],
+        [
+          "c3_en_tete_clone",
+          true,
+          "titre # CLONE"
+        ],
+        [
+          "c4_garde_mono_source",
+          true,
+          "§0 garde + renvoi parent"
+        ],
+        [
+          "c5_sections_requises",
+          true,
+          "manquants : aucun"
+        ],
+        [
+          "c6_date_presente",
+          true,
+          "2026-12-06"
+        ],
+        [
+          "c7_aucun_marqueur_interdit",
+          true,
+          "aucun"
+        ],
+        [
+          "c8_parent_reference",
+          true,
+          "référence clone parent"
+        ],
+        [
+          "c9_auto_contenance",
+          true,
+          "mécanisme clonage référencé"
+        ]
+      ]
+    },
+    {
+      "fichier": "mon-ecosysteme-task121-clone-themes-index-2026-12-06.md",
+      "type": "index",
+      "verdict": "PASS",
+      "controles": "6/6",
+      "details": [
+        [
+          "i1_existence",
+          true,
+          "/home/z/my-project/download/mon-ecosysteme-task121-clone-themes-index-2026-12-06.md"
+        ],
+        [
+          "i2_6_themes_listes",
+          true,
+          "6 thèmes listés"
+        ],
+        [
+          "i3_faits_transverses",
+          true,
+          "section faits transverses"
+        ],
+        [
+          "i4_clone_complet_reference",
+          true,
+          "référence canonique"
+        ],
+        [
+          "i5_aucun_interdit",
+          true,
+          "aucun marqueur"
+        ],
+        [
+          "i6_trace",
+          true,
+          "1a24a88856c78885"
+        ]
+      ]
+    }
+  ]
+}

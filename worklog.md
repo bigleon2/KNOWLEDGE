@@ -350,3 +350,7 @@ Task ID: 2 — gen-plan (step) : Task 121 / suite 201 — tests gen-plan (redond
 - DÉFAUT DÉCOUVERT ET CORRIGÉ (§1.18 fermé) : « --quiet » isolé → rc=64 + dump usage 2 694 o (~600 tokens inutiles) ; correctif G3 addition pure (argv_modes filtre, mode par défaut --check, chaîne arbitre P5-P3 verbatim préservée) → 24 o rc=0 (−99 % émission). Garde v3.50.0+correctif publié au miroir (présent commit).
 - Différés : push git Task 120 LEVÉ par la présente publication (clé propriétaire fournie — usage transitoire, jamais persistée) ; Flowith ré-émission login 1/1 restante = contingence présence propriétaire navigateur (2,5 min) — commande de relance consignée au journal-fails.
 - PUSH : git push origin main exécuté au tour authentifié (fast-forward, parité HEAD=origin/Main) — complément clones/rapports en clôture.
+---
+Task ID: 2 — gen-plan (step) : Task 121 — clôture E8 (suite 201, complément clones/rapports) — trace 1a24a88856c78885
+
+- E8 VERDICT : PASS AVEC RÉSERVES (horodatage 2026-12-06T09:40:00Z) — chaîne 5/5 items directive : tests gen-plan 19/19 ×2 (défaut --quiet découvert et corrigé : 2 694 o rc=64 → 24 o rc=0) ; correct-work --bloc . B1-B5 (rapport rapport-correct-work-task121-bloc.md) ; différés corrigés (pendance push fermée, Flowith contingence documentée) ; PUSH effectif 6b623368..14a63864 parité confirmée ; clones n°4 + 6 thématiques + index 69/69 ×2. Réserves : WARN S3 hérité (contingence plateforme) + Flowith login (présence propriétaire).
