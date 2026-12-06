@@ -1,0 +1,117 @@
+{
+  "tache": "task121-tests-genplan-redondances-perf",
+  "directive": "trace 1a24a88856c78885 — item 1 : performances optimales + zéro redondance",
+  "verdict": "PASS",
+  "controles": "19/19",
+  "tests": [
+    {
+      "nom": "F1_garde_check",
+      "verdict": "PASS",
+      "detail": "INSTALLE"
+    },
+    {
+      "nom": "F2_garde_quiet",
+      "verdict": "PASS",
+      "detail": "24 o = 6 tokens"
+    },
+    {
+      "nom": "F3_garde_marqueur",
+      "verdict": "PASS",
+      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-06T08:57:02Z\", \"head_mir"
+    },
+    {
+      "nom": "F4_fastpath_tete",
+      "verdict": "PASS",
+      "detail": "ligne 12 — bloc 2281 o = 570 tokens"
+    },
+    {
+      "nom": "F5_skill_forme",
+      "verdict": "PASS",
+      "detail": "30613 o = 7653 tokens (plafond 30 720)"
+    },
+    {
+      "nom": "R1_garde_idempotente_3x",
+      "verdict": "PASS",
+      "detail": "rc×3 [0, 0, 0] — appends worklog 23→23 (0 réparation répétée)"
+    },
+    {
+      "nom": "R2_reinstall_noop",
+      "verdict": "PASS",
+      "detail": "Déjà installé (HEAD 72bfdd22) — no-op (idempotence D006)."
+    },
+    {
+      "nom": "R3_quiet_isole_minimal",
+      "verdict": "PASS",
+      "detail": "24 o = 6 tokens"
+    },
+    {
+      "nom": "R4_zero_bump",
+      "verdict": "PASS",
+      "detail": "0 fichier(s) v3.51.x — []"
+    },
+    {
+      "nom": "R5_propagate_idempotent",
+      "verdict": "PASS",
+      "detail": "2e passage consécutif : 0 skill / 0 script / 0 agent — 0 delta(s) golden — []"
+    },
+    {
+      "nom": "R6_cible_correctif_controlee",
+      "verdict": "PASS",
+      "detail": "delta +359 o — chaîne P5-P3 verbatim préservée"
+    },
+    {
+      "nom": "R7_garde_sans_lecture_lourde",
+      "verdict": "PASS",
+      "detail": "3 mentions présence (0 lecture) / PM corpus 0 / SHARED 1"
+    },
+    {
+      "nom": "R8_journal_archive_coherente",
+      "verdict": "PASS",
+      "detail": "archive v3.49.0 ×2 (migration R4) — 3.51 ×0 (0 version future)"
+    },
+    {
+      "nom": "M1_skill_tokens",
+      "verdict": "PASS",
+      "detail": "7653 tokens (≤ 8000)"
+    },
+    {
+      "nom": "M2_reprise_tokens",
+      "verdict": "PASS",
+      "detail": "quiet 6 + marqueur 23 + verdict 170 = 199 tokens (plafond P5 800)"
+    },
+    {
+      "nom": "M3_fastpath_tokens",
+      "verdict": "PASS",
+      "detail": "lecture courte 570 tokens vs PMI complet 10202"
+    },
+    {
+      "nom": "P1_latences_garde",
+      "verdict": "PASS",
+      "detail": "médianes {'check': 42.1, 'quiet': 42.0, 'marqueur': 40.5} ms (seuil 51.6 — §1.17 < 1000 ms)"
+    },
+    {
+      "nom": "P2_arbitres_verts",
+      "verdict": "PASS",
+      "detail": "P2-P8 ALL PASS / verifier-cw ALL PASS / marqueur vert"
+    },
+    {
+      "nom": "R2g_certification_x2_identique",
+      "verdict": "PASS",
+      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (1 avertissement(s), 0 échec) (6/6"
+    }
+  ],
+  "perfs_ms": {
+    "garde_medianes": {
+      "check": 42.1,
+      "quiet": 42.0,
+      "marqueur": 40.5
+    },
+    "seuil_task120_ms": 51.6
+  },
+  "mesures_tokens": {
+    "skill": 7653,
+    "reprise": 199,
+    "fastpath": 570
+  },
+  "golden_master": "scripts/golden-master-task121/avant-sha.txt"
+}

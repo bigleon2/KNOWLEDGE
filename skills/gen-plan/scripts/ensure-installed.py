@@ -324,7 +324,12 @@ def lire_marqueur() -> int:
 
 
 def main():
-    mode = sys.argv[1] if len(sys.argv) > 1 else "--check"
+    # Task 121 G3 : « --quiet » isolé = --check quiet — le modificateur seul ne
+    # doit JAMAIS tomber dans le dump d'usage (~600 tokens émis pour rien :
+    # redondance d'élimination constatée rc=64 + 2 694 o). Addition pure ;
+    # P3 inchangé, chaîne arbitre P5-P3 préservée verbatim.
+    argv_modes = [a for a in sys.argv[1:] if a != "--quiet"]
+    mode = argv_modes[0] if argv_modes else "--check"
     QUIET = "--quiet" in sys.argv
     if mode == "--marqueur":
         sys.exit(lire_marqueur())

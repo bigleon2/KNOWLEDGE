@@ -6,6 +6,15 @@ SHA-vérifiée contre scripts/golden-master-p2p8/avant-sha.txt — jamais de mé
 Méthode d'estimation : tokens = octets // 4 (méthode harnais task117 P2, cohérente avant/après).
 Idempotent ×2 ; lecture seule (R2 — SHA des cibles inchangés avant/après).
 """
+
+# ⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.50)
+# SKILLS_ROOT = skills/ | KB_PATH = skills/KNOWLEDGE.md | PROFILE = NORMAL
+# Conventions : kebab-case | semver | #token | {{VARIABLE}} | @historique/ (archive R4)
+# Règle Zéro : skills auto-contenus, KB source de vérité, dépendances YAML.
+# Langue : FRANÇAIS exclusif pour les échanges avec le propriétaire (règle d'or n°6 gen-plan — dès le premier mot de toute session ou reprise, aucune dérive).
+# Règles d'or & lecture SHARED à l'exécution (SHARED §9) : tout élément exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or (résumé §9 — canonique gen-plan §1.5).
+# Référence canonique skill/agent (SHARED §0/§1.2) : « mon skill X »/« mon agent X » = forme installée skills/X/ à la racine, JAMAIS le PM du corpus @mon-ecosysteme/ (ex-@PM-SKILLS/).
+
 from __future__ import annotations
 import hashlib
 import json
