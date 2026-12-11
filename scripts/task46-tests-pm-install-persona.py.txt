@@ -1,1 +1,0 @@
-Harnais Python 355 lignes (19 401 o) versionné localement et poussé par la voie directe au prochain tour authentifié — contenu identique à la copie hôte scripts/task46-tests-pm-install-persona.py (id, verdicts et mesures du rapport JSON ci-joint).

@@ -80,9 +80,10 @@ def groupe_pm_install():
     n_lignes = len(lignes)
     tokens = est_tokens(texte)
 
-    # PMI1 — forme canonique et version
-    test("pm_install", "PMI1", "forme canonique : PM-INSTALL v1.10.10 présent au dépôt",
-         "Version : 1.10.10" in texte and "PROMPT MAÎTRE — Pipeline d'installation" in texte,
+    # PMI1 — forme canonique et version (pin recalé v1.10.11 — Task 47 / suite 210,
+    # montée résorption S4 PMI9, directive trace 1a266174098631f1)
+    test("pm_install", "PMI1", "forme canonique : PM-INSTALL v1.10.11 présent au dépôt",
+         "Version : 1.10.11" in texte and "PROMPT MAÎTRE — Pipeline d'installation" in texte,
          {"octets": taille, "lignes": n_lignes, "tokens_estimes": tokens})
 
     # PMI2 — fast-path en tête (P1+P8) : le lecteur est libéré AVANT de payer le coût complet

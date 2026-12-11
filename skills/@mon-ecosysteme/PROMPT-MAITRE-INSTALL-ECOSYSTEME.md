@@ -1,7 +1,7 @@
 # PROMPT MAÎTRE — Pipeline d'installation de l'écosystème personnel
 
-Version : 1.10.10
-Date : 2026-11-28
+Version : 1.10.11
+Date : 2026-12-12
 Fusionne : INSTALL-ECOSYSTEME.md v1.0.0 (périmètre §A — supprimé, directive utilisateur « source d'installation unique »)
 Répare : le bloc CONTEXTE SYSTÈME embarqué, corrompu depuis le sync b13-r7-c (table dupliquée cassée, résolu par git @1519bbe)
 Dépend : CONTEXTE SYSTÈME (embarqué ci-dessous)
@@ -104,9 +104,9 @@ Note (recalibrage v1.1.0) : comptes et versions d'époque remplacés par des inv
 - les 3 skills fonctionnelles : `gen-plan/`, `correct-work/`, `skills-inventory/` (formes installées complètes : SKILL.md + `references/` + `evals/` + `scripts/`) ;
 - leurs éléments liés, dérivés MÉCANIQUEMENT (jamais figés — KO-L003) : dépendances déclarées (frontmatter + KB « Dépend de ») et affectations SHARED §7 — à date : `resource-monitor`, `prompt-engineering`, les 4 disciplines d'exécution (context/loop/graph/harness), les 5 disciplines n°54/n°55/56 (fleet, memory, spec-driven, refactoring-engineering, agent-engineering), `refactoring-test`, `refactor-guard`, `knowledge-observer`, `audit-provenance`, `skill-creator`, `agent-creator`, `script-creator`, `script-reviewer`, `script-mon-ecosysteme-infrastructure`, `skill-finder-cn`, `alias-eco` ;
 - les agents requis : `PROMPT-ULTRA-MAITRE-ORCHESTRATION.md`, `PROMPT-MAITRE-SHARED.md`, `SYNC-CONTEXT.md`, plus `PROMPT-MAITRE-INSTALL-ECOSYSTEME.md` (véhicule de la réinstallation D006) et `PROMPT-MAITRE-REFACTOR-GUARD-v<version>.md` (4e famille — source de l'étape 6, décision D009) ;
-- l'outillage et le registre : `scripts/` (arbitres, certification-complete.py, G-RES, ensure-installed.py, task23-install-minimale.py, refactoring-test-graph.py) et `skills/KNOWLEDGE.md` (source de vérité).
+- l'outillage et le registre : `scripts/` (arbitres, certification-complete.py, G-RES, ensure-installed.py, task23-install-minimale.py (archivé : `scripts/_archive/`), refactoring-test-graph.py) et `skills/KNOWLEDGE.md` (source de vérité).
 
-**Propriétés** : COMPLET demeure le DÉFAUT et couvre les formes installées de TOUTES les entrées KB (8 disciplines + trio refactoring + 4e famille incluses) ; la fermeture MINIMALE est calculée par `scripts/task23-install-minimale.py` (manifeste `scripts/install-profile.json` : profil, fermeture, empreintes, gain mesuré) ; corpus `@mon-ecosysteme/` et archive d'intégrité restent TOUJOURS complets — l'élagage ne s'applique qu'à l'arbre installé.
+**Propriétés** : COMPLET demeure le DÉFAUT et couvre les formes installées de TOUTES les entrées KB (8 disciplines + trio refactoring + 4e famille incluses) ; la fermeture MINIMALE est calculée par `scripts/_archive/task23-install-minimale.py` (manifeste `scripts/install-profile.json` : profil, fermeture, empreintes, gain mesuré) ; corpus `@mon-ecosysteme/` et archive d'intégrité restent TOUJOURS complets — l'élagage ne s'applique qu'à l'arbre installé.
 
 ## §2ter — Références explicites des PMs les plus récents et du socle indispensable (instantané v1.7.0, 2026-10-12)
 
@@ -137,7 +137,7 @@ refactor-guard (4e famille — décision D009, bootstrap v1.7.0) : installé à 
 | `scripts/task14-scan-doublons.py` | Garde anti-doublons `download/` (0 doublon attendu) | Étape 10 |
 | `scripts/task21-f2-rebuild-archive.py` | Rescellage de l'archive d'intégrité (round-trip v2.2) | Étapes 2, 10 |
 | `scripts/refactoring-test-graph.py` | Outil n°55 — graphe d'interactions (blast radius) | Usage refactoring (pré-vol/post-vol) |
-| `scripts/install-ecosystem.py` · `ensure-installed.py` · `task23-install-minimale.py` | Bootstrap, réinstallation garantie (garde É1-INSTALL), profil MINIMALE | Étapes 3-8 |
+| `scripts/install-ecosystem.py` · `ensure-installed.py` · `scripts/_archive/task23-install-minimale.py` | Bootstrap, réinstallation garantie (garde É1-INSTALL), profil MINIMALE (outil calcul fermé archivé — manifeste `scripts/install-profile.json` vivant) | Étapes 3-8 |
 | `scripts/bootstrap-ecosysteme.py` | ENTRÉE CONSOLIDÉE CANONIQUE du bootstrap de session (GO-1 Task 107 — 1 commande : préflight git → dry-run → installation → sweep §0 → certification → É1-INSTALL) | Toutes étapes |
 | `scripts/sweep-entetes-shared.py` | Balayage §0 — alignement mécanique des en-têtes §0 sur le SHARED vivant (v1.10.7 C2). **Frontière R4 (v1.10.8)** : RÉPARATION §0 au bootstrap — DISTINCT de `sync-context-block.py` (INJECTION §0 à la GÉNÉRATION, skill script-mon-ecosysteme-infrastructure) — rôles complémentaires, aucune fusion | Étape installation (bootstrap 3-bis) |
 | `skills/KNOWLEDGE.md` | Registre KB — source de vérité de l'état installé | Étape 7 |
@@ -216,6 +216,7 @@ Contrôle mécanique (v1.9.0, Task 49) : (a) 0 `PROMPT-MAITRE-*` sous `skills/<s
 
 | Version | Date | Changements |
 |---------|------|-------------|
+| v1.10.11 | 2026-12-12 | Résorption S4 PMI9 (Task 47 / suite 210, directive trace 1a266174098631f1) : les 3 références à l'outil d'installation minimale au chemin vivant de `scripts/` (§2bis outillage, §2bis Propriétés, §2ter socle) pointent désormais `scripts/_archive/task23-install-minimale.py` (outil archivé — manifeste `scripts/install-profile.json` inchangé, 0 référence morte) ; harnais Task 46 recalé et re-passé 17/17 PASS ×2 ; §A.3 instantané courant recalé |
 | v1.10.10 | 2026-12-05 | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : gen-plan v3.49.0→v3.50.0 ; recalibrage croisé : SHARED v1.7.50 (§6.1), §2ter, §A.3 |
 | v1.10.9 | 2026-11-29 | KO-L004 mécanique : clone-chat v2.0.2→v2.3.2 ; SHARED v1.7.48 (§6.1), §2ter, §A.3 |
 | v1.10.8 | 2026-11-28 | KO-L004 gen-plan v3.49.0 ; SHARED v1.7.47 ; frontière sweep-entetes ↔ sync-context-block (trace 1a21e38435b96641) ; alignement n°9 ↔ É1-INSTALL |
@@ -296,7 +297,7 @@ Note P4 (recalibrée v1.7.0) : les SKILL.md + références des 4 familles (gen-p
 ### §A.3 Registre KB cible (14 entrées d'époque + 6 extensions v1.7.0)
 Règle de version (v1.1.0, anti-drift) : la version de chaque entrée est celle du PM le plus récent du corpus au moment de l'installation (dérivation dynamique — KO-L003) ; les versions figées d'époque ci-dessous sont des instantanés historiques.
 
-Instantané courant (v1.10.10, 2026-12-05) : gen-plan v3.50.0 · correct-work v2.12.2 · clone-chat v2.3.2 · refactor-guard v1.8.2 — cf. §2ter.
+Instantané courant (v1.10.11, 2026-12-12) : gen-plan v3.50.0 · correct-work v2.12.2 · clone-chat v2.3.2 · refactor-guard v1.8.2 — cf. §2ter.
 
 | Entrée KNOWLEDGE.md | Version d'époque |
 |---------------------|------------------|
