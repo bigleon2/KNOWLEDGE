@@ -75,7 +75,7 @@
       "mesures": {
         "rc": 0,
         "verdict": "INSTALLE",
-        "latence_s": 0.037,
+        "latence_s": 0.039,
         "shim": "scripts/ensure-installed.py"
       }
     },
@@ -204,8 +204,8 @@
       "mesures": {
         "identiques": true,
         "latences_ms": [
-          31.7,
-          31.9
+          31.8,
+          32.2
         ]
       }
     },
@@ -229,7 +229,7 @@
         "domaines": 15,
         "hors_stdlib": [],
         "octets_script": 20180,
-        "latence_detection_ms": 31.4
+        "latence_detection_ms": 31.8
       }
     }
   ],
