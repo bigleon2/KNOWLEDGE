@@ -16,6 +16,7 @@ Zones (dynamiques — Task 115, KO-L003 : jamais de listes figées) :
 Classification par mots-clés de contexte :
   OPEN         : candidat réel à corriger (aucun marqueur de résolution/acteur)
   RESORBE      : résolution attestée dans la ligne (éteint/résorbé/fermé/done/branché)
+                 + liquidé (correctif Task 52 — consignations d'atterrissage)
   PROPRIETAIRE : rotation PAT / propriétaire
   AUTO         : automatique / cron / aux prochaines montées
   PROPOSITION  : proposition hors cadence (non une correction différée)
@@ -56,7 +57,7 @@ CODE_CORR_RX = re.compile(r"à corriger", re.IGNORECASE)
 
 RESORBE_RX = re.compile(
     r"ÉTEINT|ÉTEINTE|RÉSORBÉ|résorbé|fermé|FERMÉE|done|DONE|branché|éteinte|éteints"
-    r"|retiré|réparé|corrigé|régularisé",
+    r"|retiré|réparé|corrigé|régularisé|liquidé",
     re.IGNORECASE,
 )
 
@@ -70,7 +71,9 @@ QUOTED_MARKER_RX = re.compile(
     re.IGNORECASE,
 )
 OWNER_RX = re.compile(r"propriétaire|PROPRIÉTAIRE|rotation PAT|PAT frais|révocation", re.IGNORECASE)
-AUTO_RX = re.compile(r"\[AUTO|\[AUTOMATIQUE|automatique|cron 531684|prochaines montées|prochain tick", re.IGNORECASE)
+# Correctif Task 52 : identifiant de cron NON codé en dur — l'ancien motif
+# ancré « cron 531684 » classait OPEN toute ligne citant le cron courant (553419).
+AUTO_RX = re.compile(r"\[AUTO|\[AUTOMATIQUE|automatique|cron \d+|prochaines montées|prochain tick", re.IGNORECASE)
 PROPO_RX = re.compile(r"proposition (future|hors cadence)|HORS cadence", re.IGNORECASE)
 
 ZONES_LIVE_WORKLOG = [HOST / "worklog.md", REPO / "worklog.md"]
@@ -114,13 +117,15 @@ def zones_historiques() -> list:
 def last_suites(worklog_text: str, n: int = 3) -> str:
     """Extrait les n dernières suites du worklog (sections '## 2026-').
 
-    Deux formats d'en-tête coexistent (correctif Task 50) :
+    Deux formats d'en-tête coexistent (correctifs Task 50 + Task 52) :
       ancien  : '## 2026-11-28 (Task 12, session ...)'        (suites ~167-199)
       nouveau : '## [2026-12-12] Task 49 / suite 212 — ...'   (suites 200+)
-    Le motif reconnaît les DEUX — sinon la coupe « 3 dernières suites »
-    s'arrête au dernier en-tête ancien et balaye ~10 suites historiques
-    (faux positifs OPEN sur des pendances depuis lors liquidées)."""
-    idx = [m.start() for m in re.finditer(r"^## \[?2026-", worklog_text, re.MULTILINE)]
+    Le motif reconnaît les DEUX formats, TOUTES ANNÉES (correctif Task 52 :
+    l'ancienne ancre '\\[?2026-' codait l'année en dur — au 2027-01-01 les
+    en-têtes 2027 n'auraient plus été des frontières et la coupe « 3
+    dernières suites » aurait EXCLU les suites les plus récentes du scan).
+    Fonctionne avec '\\[?\\d{4}-' quel que soit le millésime."""
+    idx = [m.start() for m in re.finditer(r"^## \[?\d{4}-", worklog_text, re.MULTILINE)]
     if not idx:
         return worklog_text
     return worklog_text[idx[-n]:] if len(idx) >= n else worklog_text[idx[0]:]
@@ -187,6 +192,10 @@ def adjudiquer(item: dict) -> str:
         return "METHODE"             # description de fonctionnalité gen-plan / concept fenêtre de tâches (TodoWrite)
     if "différées au worklog" in extrait or "explicitement différées" in extrait or "différés consignés — traitement" in extrait.lower():
         return "METHODE"             # politique de report documenté — canal worklog (D005, Task 115)
+    if fichier == "worklog.md" and "VERDICT GLOBAL PASS" in extrait:
+        return "METHODE"             # ligne de verdict d'un harnais citée en consignation — écho
+                                     # mécanique du bilan (Task 52 ; même classe que
+                                     # DOC_VERDICT_CW Task 116 pour les rapports)
     if fichier == "worklog.md" and extrait.startswith("## "):
         return "METHODE"             # en-tête d'entrée de consignation — titre de tâche, la
                                      # résolution et le statut sont portés par le corps (Task 38)
@@ -309,6 +318,25 @@ def selftest() -> int:
     if "suite 212" not in suites2 or "suite 211" not in suites2 or "suite 200" not in suites2:
         failures.append({"texte": "last_suites nouveau format", "attendu": "suites 200+211+212",
                          "obtenu": suites2[:80]})
+    # Correctif Task 52 : année NON codée en dur — un en-tête 2027 DOIT être une
+    # frontière (sinon la coupe exclut les suites les plus récentes du scan).
+    mixte27 = ("## 2026-11-28 (Task 35, suite 191)\nV\n"
+               "## [2026-12-06] Task 120 / suite 200\nW\n"
+               "## [2026-12-12] Task 49 / suite 212\nY\n"
+               "## [2027-01-05] Task 60 / suite 230\nZ\n")
+    suites3 = last_suites(mixte27, 3)
+    if "suite 191" in suites3 or "suite 230" not in suites3 or "suite 212" not in suites3:
+        failures.append({"texte": "last_suites année 2027", "attendu": "suites 200/212/230 seules",
+                         "obtenu": suites3[:80]})
+    # Correctif Task 52 : cron courant — identifiant NON codé en dur
+    if classify("pendance Z — continuation cron 553419 au prochain cycle", "VIVANTE") != "AUTO":
+        failures.append({"texte": "cron 553419 → AUTO", "attendu": "AUTO", "obtenu": "OPEN"})
+    # Correctif Task 52 : consignation d'atterrissage (pendances liquidées) + ligne
+    # de verdict d'harnais — classes RESORBE / METHODE (faux OPEN auto-référentiels)
+    if classify("pendances liquidées suites 198-212 : push atterri", "VIVANTE") != "RESORBE":
+        failures.append({"texte": "pendances liquidées", "attendu": "RESORBE", "obtenu": "OPEN"})
+    if adjudiquer({"fichier": "worklog.md", "extrait": "- CW (projet) --bloc : VERDICT GLOBAL PASS 21/21 ×2 idempotent (B5 pendances 2/2)"}) != "METHODE":
+        failures.append({"texte": "verdict harnais en worklog", "attendu": "METHODE", "obtenu": "OPEN"})
     # Faux positifs éteints par conception des marqueurs
     if CODE_TODO_RX.search("todo configurado (pt-BR — tout en portugais)"):
         failures.append({"texte": "pt-BR todo", "attendu": "aucun match", "obtenu": "match"})
@@ -388,7 +416,7 @@ def selftest() -> int:
         finally:
             ZONE_DL_HOTE, ZONE_DL_DEPOT = ancien_h, ancien_r
     report = {"selftest": "PASS" if not failures else "FAIL", "echecs": failures,
-              "nb_cas": len(cases) + 3 + len(adj_cases) + 2}
+              "nb_cas": len(cases) + 7 + len(adj_cases) + 2}
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if not failures else 1
 

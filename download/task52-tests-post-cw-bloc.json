@@ -1,0 +1,111 @@
+{
+  "tache": "task52-tests-post-cw-bloc",
+  "directives": "traces 1a2683a22bfa1b81 + 1a2683cf22f655e1 — gen-plan mode STEP, plan plan-task52-tests-post-cw-bloc-2026-12-12.md",
+  "perimetre": "7 éléments corrigés directive D suite 213 (trace 1a2681d400e2ec0d)",
+  "mode": "COMPLET",
+  "verdict": "PASS",
+  "controles": "20/20",
+  "tests": [
+    {
+      "test": "T01_selftest_scanner",
+      "verdict": "PASS",
+      "detail": "selftest embarqué PASS (tous formats + adjudication + zones dynamiques)"
+    },
+    {
+      "test": "T02_flaw_annee_2027",
+      "verdict": "PASS",
+      "detail": "coupe n=3 sur formats mixtes 2026+2027 → suites 200/212/230 seules (F1 : le motif ^## \\[?2026- excluait les frontières 2027 — régression différée au 2027-01-01)"
+    },
+    {
+      "test": "T03_flaw_cron_actuel",
+      "verdict": "PASS",
+      "detail": "classify(cron 553419) = AUTO (F2 : AUTO_RX ancré sur le cron historique 531684 → faux OPEN)"
+    },
+    {
+      "test": "T04_rescan_reel_x2",
+      "verdict": "PASS",
+      "detail": "re-scan ×2 rc=0 — 0_DIFFERE_CORRECTABLE (173 marqueurs, déterministe)"
+    },
+    {
+      "test": "T05_injection_adversaire",
+      "verdict": "PASS",
+      "detail": "injection d'un différé réel synthétique → bien classé OPEN (détection vivante)"
+    },
+    {
+      "test": "T06_coupe_regression_task50",
+      "verdict": "PASS",
+      "detail": "coupe n=2 sur 3 frontières formats mixtes 2026 — cas Task 50 conservé (les 2\ndernières suites 200/212 seules)"
+    },
+    {
+      "test": "T07_p2p8_rejeu",
+      "verdict": "PASS",
+      "detail": "53 PASS — rejeu réel de l'arbitre corrigé suite 213"
+    },
+    {
+      "test": "T08_pins_v11011_plafond",
+      "verdict": "PASS",
+      "detail": "pin v1.10.11 · 41446 o ≤ 41 984 (DD) — marge 538 o pour la prochaine montée mécanique"
+    },
+    {
+      "test": "T09_golden_p2p8_baseline",
+      "verdict": "PASS",
+      "detail": "9/9 entrées baseline historique pré-P2-P8 intègre — 8 deltas légitimes post-scellage + 1 migration R4 (PM v3.49.0 → @historique, SHA 51a07820… conservé byte-ide"
+    },
+    {
+      "test": "T10_base_harmonisee",
+      "verdict": "PASS",
+      "detail": "motif BASE dépôt-canonique-avec-repli-hôte présent dans les 2 arbitres corrigés (harmonisation suite 213)"
+    },
+    {
+      "test": "T11_verrou_epoque_stable",
+      "verdict": "PASS",
+      "detail": "rejeu ×2 sans crash — 16 PASS / 1 FAIL (l'unique FAIL = pin d'époque B5 documenté, statut verrou d'époque)"
+    },
+    {
+      "test": "T12_p2_independante_verrou",
+      "verdict": "PASS",
+      "detail": "P2 des batteries re-calée sur verify-correct-work.py — invocations vivantes du verrou d'époque : aucune"
+    },
+    {
+      "test": "T13_batterie_task121",
+      "verdict": "PASS",
+      "detail": "19/19 PASS"
+    },
+    {
+      "test": "T14_batterie_task122",
+      "verdict": "PASS",
+      "detail": "23/23 PASS"
+    },
+    {
+      "test": "T15_reseal_noop_x2",
+      "verdict": "PASS",
+      "detail": "rescellage idempotent ×2 — NO-OP ×2 à chaque passage"
+    },
+    {
+      "test": "T16_worklogs_byte_identiques",
+      "verdict": "PASS",
+      "detail": "cmp worklog hôte/dépôt — byte-identique (E6)"
+    },
+    {
+      "test": "T17_sweep_s0_v1750",
+      "verdict": "PASS",
+      "detail": "131 en-têtes §0 au canon SHARED v1.7.50 — divergences aucune (E7 : sweep §0 suite 213 tenu)"
+    },
+    {
+      "test": "T18_codes_retour_documentes",
+      "verdict": "PASS",
+      "detail": "scanner 0/2 (rc=2 = RESIDUS_OPEN) · arbitres 0/1 — conventions documentées aux sources (limites documentées, non normalisées — R2)"
+    },
+    {
+      "test": "T19_chaine_d_cw_bloc",
+      "verdict": "PASS",
+      "detail": "rapport task50-cw-bloc.json (état de référence suite 213) — verdict 21/21 PASS"
+    },
+    {
+      "test": "T20_empreinte_harnais",
+      "verdict": "PASS",
+      "detail": "SHA-256 harnais 17dc3958ba0be104… — 19 tests, mode COMPLET"
+    }
+  ],
+  "empreinte_sha256": "17dc3958ba0be10456dba7b902e8f186c852b953189118d09ac33bfd8c909e5f"
+}
