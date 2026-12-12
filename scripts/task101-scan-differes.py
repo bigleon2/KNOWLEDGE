@@ -112,8 +112,15 @@ def zones_historiques() -> list:
 
 
 def last_suites(worklog_text: str, n: int = 3) -> str:
-    """Extrait les n dernières suites du worklog (sections '## 2026-')."""
-    idx = [m.start() for m in re.finditer(r"^## 2026-", worklog_text, re.MULTILINE)]
+    """Extrait les n dernières suites du worklog (sections '## 2026-').
+
+    Deux formats d'en-tête coexistent (correctif Task 50) :
+      ancien  : '## 2026-11-28 (Task 12, session ...)'        (suites ~167-199)
+      nouveau : '## [2026-12-12] Task 49 / suite 212 — ...'   (suites 200+)
+    Le motif reconnaît les DEUX — sinon la coupe « 3 dernières suites »
+    s'arrête au dernier en-tête ancien et balaye ~10 suites historiques
+    (faux positifs OPEN sur des pendances depuis lors liquidées)."""
+    idx = [m.start() for m in re.finditer(r"^## \[?2026-", worklog_text, re.MULTILINE)]
     if not idx:
         return worklog_text
     return worklog_text[idx[-n]:] if len(idx) >= n else worklog_text[idx[0]:]
@@ -288,6 +295,20 @@ def selftest() -> int:
     suites = last_suites("## 2026-11-01 suite 1\nA\n## 2026-11-02 suite 2\nB\n## 2026-11-03 suite 3\nC\n## 2026-11-04 suite 4\nD\n", 2)
     if "suite 4" not in suites or "suite 2" in suites:
         failures.append({"texte": "last_suites(2)", "attendu": "suites 3-4", "obtenu": suites[:80]})
+    # Correctif Task 50 : le format d'en-tête '## [AAAA-MM-JJ] Task N / suite NNN'
+    # (suites 200+) doit être reconnu comme frontière de suite — mélangé aux
+    # anciens en-têtes, la coupe prend les n dernières TOUTES FORMATS.
+    mixte = ("## 2026-11-30 (Task 35, suite 191)\nV\n"
+             "## [2026-12-06] Task 120 / suite 200\nW\n"
+             "## [2026-12-12] Task 48 / suite 211\nX\n"
+             "## [2026-12-12] Task 49 / suite 212\nY\n")
+    suites2 = last_suites(mixte, 3)
+    if "suite 191" in suites2:
+        failures.append({"texte": "last_suites formats mixtes", "attendu": "suites 200-212 seules",
+                         "obtenu": suites2[:80]})
+    if "suite 212" not in suites2 or "suite 211" not in suites2 or "suite 200" not in suites2:
+        failures.append({"texte": "last_suites nouveau format", "attendu": "suites 200+211+212",
+                         "obtenu": suites2[:80]})
     # Faux positifs éteints par conception des marqueurs
     if CODE_TODO_RX.search("todo configurado (pt-BR — tout en portugais)"):
         failures.append({"texte": "pt-BR todo", "attendu": "aucun match", "obtenu": "match"})

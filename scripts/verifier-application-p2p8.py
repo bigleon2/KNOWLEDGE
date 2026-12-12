@@ -10,13 +10,23 @@ Contrôles :
   P1 B1        — éditeurs à substitutions verrouillées (mécanisme ABANDON sans écriture)
   P2 R2/R6/DB  — SKILL.md ≤ 30 720 o, 7 sections ##, frontmatter complet, 0 stale 3.10.0
   P3 R4        — migrations byte-identité (journal-versions, @historique PM v3.49.0, §7 archive)
-  P4 KO-L004   — PM v3.50.0 corpus, SHARED v1.7.50, PM-INSTALL v1.10.10 ≤ 40 960, KB, ECO_SKILLS,
+  P4 KO-L004   — PM v3.50.0 corpus, SHARED v1.7.50, PM-INSTALL v1.10.11 ≤ 41 984, KB, ECO_SKILLS,
                  ULTRA, sweep §0, archive 9 entrées
   P5 P3/P5/P7  — --quiet/--marqueur code, contingences grille, marqueur verdict-installation.json
   P6 P8        — normative SHARED §1.2/§3.2 + fast-path PM-INSTALL + gen-plan §1.16
 
 Déterministe (aucun horodatage) ; idempotent ×2.
 Codes retour : 0 = ALL PASS · 1 = FAIL.
+
+Correctif Task 50 (directive 1a2681d400e2ec0d) :
+  - BASE : canonique DÉPÔT d'abord (persistant, poussé à origin) — le profil hôte
+    d'origine est recyclé entre sessions (17 dérives documentées) : son download/
+    portait l'archive obsolète 15 entrées pré-rescellage Task 47 et ses scripts/
+    des copies périmées. Repli hôte si le dépôt est absent.
+  - P4 : pin PM-INSTALL porté v1.10.10 → v1.10.11 (montée mécanique Task 47,
+    convention n°10 « la batterie suit la montée mécanique ») ; plafond (DD)
+    porté 40 960 → 41 984 o (41 KiB) — v1.10.11 = 41 446 o (+636 o documentés
+    Task 47 : 3 refs re-pointées + §A.3 + §7).
 """
 import hashlib
 import json
@@ -24,7 +34,12 @@ import re
 import sys
 from pathlib import Path
 
-BASE = Path("/home/z/my-project")
+# Correctif Task 50 : canonique dépôt d'abord (persistant, poussé à origin) —
+# l'hôte d'origine se recycle (17 dérives documentées : download/ périmé,
+# scripts/ en retard). Repli hôte si le dépôt est absent.
+BASE = Path("/home/z/my-project/KNOWLEDGE-repo")
+if not (BASE / "skills").is_dir():
+    BASE = Path("/home/z/my-project")
 ok, fails = [], []
 
 
@@ -93,8 +108,8 @@ check("P4-SHARED v1.7.50", "> **Version** : 1.7.50" in sh)
 check("P4-SHARED §6.1 gen-plan v3.50.0", "PROMPT-MAITRE-GEN-PLAN-v3.50.0.md" in sh)
 pmi = (BASE / "skills/@mon-ecosysteme/PROMPT-MAITRE-INSTALL-ECOSYSTEME.md").read_text(encoding="utf-8")
 pmi_bytes = len(pmi.encode("utf-8"))
-check("P4-PM-INSTALL v1.10.10", "Version : 1.10.10" in pmi)
-check("P4-PM-INSTALL ≤ 40 960 (DD)", pmi_bytes <= 40960, f"{pmi_bytes} octets")
+check("P4-PM-INSTALL v1.10.11", "Version : 1.10.11" in pmi)
+check("P4-PM-INSTALL ≤ 41 984 (DD)", pmi_bytes <= 41984, f"{pmi_bytes} octets")
 check("P4-PM-INSTALL fast-path P1 en tête", "FAST-PATH (P1 + P8" in pmi and pmi.index("FAST-PATH") < pmi.index("⚙️ CONTEXTE SYSTÈME"))
 check("P4-CTX dérivé SHARED v1.7.50", "Extrait SHARED v1.7.50" in pmi)
 check("P4-§2ter gen-plan v3.50.0", "`PROMPT-MAITRE-GEN-PLAN-v3.50.0.md`" in pmi)

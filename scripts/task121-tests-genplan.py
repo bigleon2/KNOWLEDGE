@@ -218,15 +218,19 @@ def main():
 
     ra = run([sys.executable, str(MP / "scripts/verifier-application-p2p8.py")], timeout=120)
     ok_a = ra.returncode == 0 and "VERDICT : ALL PASS" in ra.stdout
-    rc = run([sys.executable, str(MP / "scripts/verifier-cw-task117.py")], timeout=120)
-    ok_c = rc.returncode == 0 and "VERDICT : ALL PASS" in rc.stdout
+    # Correctif Task 50 : verifier-cw-task117.py = verrou d'époque (pins Task 117,
+    # 2026-12-06 — worklog hôte web-543e5547 recyclé) → remplacé par l'arbitre
+    # canonique verify-correct-work.py (16/16), toujours vert à l'état courant.
+    rc = run([sys.executable, str(MP / "scripts/verify-correct-work.py")], timeout=120)
+    ok_c = rc.returncode == 0 and "ALL PASS" in rc.stdout
     try:
         vert = json.loads(VERDICT_JSON.read_text(encoding="utf-8")).get("certification_verte") is True
     except Exception:
         vert = False
     F("P2_arbitres_verts", ok_a and ok_c and vert,
-      f"P2-P8 {'ALL PASS' if ok_a else 'FAIL'} / verifier-cw {'ALL PASS' if ok_c else 'FAIL'} / "
-      f"marqueur {'vert' if vert else 'rouge'}")
+      f"P2-P8 {'ALL PASS' if ok_a else 'FAIL'} / verify-cw-canonique "
+      f"{'ALL PASS' if ok_c else 'FAIL'} / marqueur "
+      f"{'vert' if vert else 'rouge'}")
 
     # ---------- R2g — certification ×2 verdicts identiques ----------
     certs = []

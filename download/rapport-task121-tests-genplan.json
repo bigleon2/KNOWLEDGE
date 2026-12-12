@@ -17,7 +17,7 @@
     {
       "nom": "F3_garde_marqueur",
       "verdict": "PASS",
-      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-06T08:57:09Z\", \"head_mir"
+      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-12T03:02:07Z\", \"head_mir"
     },
     {
       "nom": "F4_fastpath_tete",
@@ -32,12 +32,12 @@
     {
       "nom": "R1_garde_idempotente_3x",
       "verdict": "PASS",
-      "detail": "rc×3 [0, 0, 0] — appends worklog 23→23 (0 réparation répétée)"
+      "detail": "rc×3 [0, 0, 0] — appends worklog 48→48 (0 réparation répétée)"
     },
     {
       "nom": "R2_reinstall_noop",
       "verdict": "PASS",
-      "detail": "Déjà installé (HEAD 14a63864) — no-op (idempotence D006)."
+      "detail": "Déjà installé (HEAD 5a04552d) — no-op (idempotence D006)."
     },
     {
       "nom": "R3_quiet_isole_minimal",
@@ -57,7 +57,7 @@
     {
       "nom": "R6_cible_correctif_controlee",
       "verdict": "PASS",
-      "detail": "delta +359 o — chaîne P5-P3 verbatim préservée"
+      "detail": "byte-identique au golden (pré-correctif)"
     },
     {
       "nom": "R7_garde_sans_lecture_lourde",
@@ -77,40 +77,40 @@
     {
       "nom": "M2_reprise_tokens",
       "verdict": "PASS",
-      "detail": "quiet 6 + marqueur 23 + verdict 170 = 199 tokens (plafond P5 800)"
+      "detail": "quiet 6 + marqueur 23 + verdict 157 = 186 tokens (plafond P5 800)"
     },
     {
       "nom": "M3_fastpath_tokens",
       "verdict": "PASS",
-      "detail": "lecture courte 570 tokens vs PMI complet 10202"
+      "detail": "lecture courte 570 tokens vs PMI complet 10361"
     },
     {
       "nom": "P1_latences_garde",
       "verdict": "PASS",
-      "detail": "médianes {'check': 42.1, 'quiet': 42.1, 'marqueur': 40.6} ms (seuil 51.6 — §1.17 < 1000 ms)"
+      "detail": "médianes {'check': 39.3, 'quiet': 39.3, 'marqueur': 39.5} ms (seuil 51.6 — §1.17 < 1000 ms)"
     },
     {
       "nom": "P2_arbitres_verts",
       "verdict": "PASS",
-      "detail": "P2-P8 ALL PASS / verifier-cw ALL PASS / marqueur vert"
+      "detail": "P2-P8 ALL PASS / verify-cw-canonique ALL PASS / marqueur vert"
     },
     {
       "nom": "R2g_certification_x2_identique",
       "verdict": "PASS",
-      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (1 avertissement(s), 0 échec) (6/6"
+      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : ALL PASS (6/6)"
     }
   ],
   "perfs_ms": {
     "garde_medianes": {
-      "check": 42.1,
-      "quiet": 42.1,
-      "marqueur": 40.6
+      "check": 39.3,
+      "quiet": 39.3,
+      "marqueur": 39.5
     },
     "seuil_task120_ms": 51.6
   },
   "mesures_tokens": {
     "skill": 7653,
-    "reprise": 199,
+    "reprise": 186,
     "fastpath": 570
   },
   "golden_master": "scripts/golden-master-task121/avant-sha.txt"

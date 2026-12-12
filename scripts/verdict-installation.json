@@ -1,7 +1,7 @@
 {
- "date_iso": "2026-12-08T13:58:15Z",
- "verdict": "CERTIFICATION INCOMPLÈTE : 2 arbitre(s) en échec",
- "certification_verte": false,
+ "date_iso": "2026-12-12T03:02:37Z",
+ "verdict": "CERTIFICATION COMPLÈTE : ALL PASS",
+ "certification_verte": true,
  "arbitres": [
   {
    "nom": "verify-cross (axes 1-6)",
@@ -17,11 +17,11 @@
   },
   {
    "nom": "check-ecosysteme-integrity",
-   "verdict": "FAIL"
+   "verdict": "ALL PASS"
   },
   {
    "nom": "test-coherence-interactions (§11b)",
-   "verdict": "NON PARSÉ"
+   "verdict": "COHÉRENCE DES INTERACTIONS : PASS STRICT"
   },
   {
    "nom": "check-tool-routing (Task 22, D006)",

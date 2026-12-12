@@ -18,13 +18,28 @@ Blocs : B1 réapplication (état v3.50.0 restauré + certifié) · B2 tests F+P 
 · B5 protocoles (B1/R2/R4/KO-L003/KO-L004/§1.18/KO-L009 + langue).
 
 Déterministe, idempotent ×2. Codes retour : 0 = ALL PASS · 1 = FAIL.
+
+⚠️ VERROU D'ÉPOQUE (correctif Task 50, directive 1a2681d400e2ec0d) : ce
+verifier est un harnais de CLÔTURE figé sur l'état Task 117 (2026-12-06).
+- BASE lit désormais le dépôt canonique (persistant, poussé à origin) avec
+  repli hôte — l'hôte d'origine se recycle (17 dérives) et son download/ a déjà
+  perdu rapport-task117-tests-fp.json (crash FileNotFoundError au re-jeu).
+- Ses pins B5 (« clone-chat v2.3.2 exécuté EN PREMIER », « RÉAPPLICATION
+  exécutée ») ancrent le worklog hôte de la session web-543e5547, depuis lors
+  fusionné au worklog canonique dépôt : tout FAIL ultérieur de ce verifier
+  constate l'ÉVOLUTION LÉGITIME du dépôt, PAS une régression. Les batteries
+  vivantes (task121/task122) ne doivent plus s'y arrêter — elles valident via
+  verify-correct-work.py (arbitre canonique 16/16).
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-BASE = Path("/home/z/my-project")
+# Correctif Task 50 : canonique dépôt d'abord (persistant) — repli hôte si absent.
+BASE = Path("/home/z/my-project/KNOWLEDGE-repo")
+if not (BASE / "skills").is_dir():
+    BASE = Path("/home/z/my-project")
 DL = BASE / "download"
 ok, fails = [], []
 

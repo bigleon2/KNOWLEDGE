@@ -37,7 +37,7 @@
     {
       "nom": "PA7_economie_fastpath",
       "verdict": "PASS",
-      "detail": "voie courte 570 tokens vs PM-INSTALL intégral 10202 (ratio ×17.9)"
+      "detail": "voie courte 570 tokens vs PM-INSTALL intégral 10361 (ratio ×18.2)"
     },
     {
       "nom": "PA8_zero_pm_install_exec",
@@ -52,17 +52,17 @@
     {
       "nom": "E2_garde_marqueur",
       "verdict": "PASS",
-      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-06T09:11:25Z\", \"head_mir"
+      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-12T03:02:34Z\", \"head_mir"
     },
     {
       "nom": "E3_reinstall_noop",
       "verdict": "PASS",
-      "detail": "Déjà installé (HEAD 89f5305e) — no-op (idempotence D006)."
+      "detail": "Déjà installé (HEAD 5a04552d) — no-op (idempotence D006)."
     },
     {
       "nom": "E4_idempotence_3x",
       "verdict": "PASS",
-      "detail": "rc×3 [0, 0, 0] — appends worklog 26→26 (0 répétition)"
+      "detail": "rc×3 [0, 0, 0] — appends worklog 48→48 (0 répétition)"
     },
     {
       "nom": "E5_oneshot_repair",
@@ -92,22 +92,22 @@
     {
       "nom": "E10_reprise_tokens",
       "verdict": "PASS",
-      "detail": "quiet 6 + marqueur 23 + verdict 170 = 199 tokens (plafond P5 800)"
+      "detail": "quiet 6 + marqueur 23 + verdict 157 = 186 tokens (plafond P5 800)"
     },
     {
       "nom": "P1_latences_garde",
       "verdict": "PASS",
-      "detail": "médianes {'check': 42.6, 'quiet': 42.4, 'marqueur': 40.7} ms (seuil 51.6 — §1.17 < 1000 ms)"
+      "detail": "médianes {'check': 37.7, 'quiet': 37.8, 'marqueur': 38.0} ms (seuil 51.6 — §1.17 < 1000 ms)"
     },
     {
       "nom": "P2_arbitres_verts",
       "verdict": "PASS",
-      "detail": "P2-P8 ALL PASS / verifier-cw ALL PASS / marqueur vert"
+      "detail": "P2-P8 ALL PASS / verify-cw-canonique ALL PASS / marqueur vert"
     },
     {
       "nom": "R2g_certification_x2_identique",
       "verdict": "PASS",
-      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (1 avertissement(s), 0 échec) (6/6"
+      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : ALL PASS (6/6)"
     },
     {
       "nom": "R2_golden_invariant",
@@ -117,21 +117,21 @@
     {
       "nom": "R2_cible_correctif_controlee",
       "verdict": "PASS",
-      "detail": "delta +310 o — chaîne P5-P3 ligne 117 verbatim préservée — kb.read_text ×1"
+      "detail": "byte-identique au golden (pré-correctif)"
     }
   ],
   "perfs_ms": {
     "garde_medianes": {
-      "check": 42.6,
-      "quiet": 42.4,
-      "marqueur": 40.7
+      "check": 37.7,
+      "quiet": 37.8,
+      "marqueur": 38.0
     },
     "seuil_task120_ms": 51.6
   },
   "mesures_tokens": {
     "fastpath_pminstall": 570,
-    "pmi_integral": 10202,
-    "reprise": 199
+    "pmi_integral": 10361,
+    "reprise": 186
   },
   "defauts": {
     "A1_double_lecture_kb": false,

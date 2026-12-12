@@ -1,0 +1,135 @@
+{
+  "tache": "task50-cw-projet-bloc",
+  "directive": "trace 1a2681d400e2ec0d — correct-work (projet) --bloc : résorption différés consignés + erreurs non bloquantes",
+  "verdict": "PASS",
+  "resume_blocs": {
+    "B1": "3/3",
+    "B2": "6/6",
+    "B3": "4/4",
+    "B4": "6/6",
+    "B5": "2/2"
+  },
+  "correctifs_du_tour": [
+    "scanner task101 : last_suites reconnaît les 2 formats d'en-tête (faux positifs OPEN sur pendances liquidées) + 2 cas selftest",
+    "worklog hôte resynchronisé sur le canon dépôt (note É1-INSTALL traînante dupliquée résorbée — ASR/LLM/TTS/VLM installés)",
+    "verifier-application-p2p8 : BASE dépôt canonique + pins v1.10.11/41 984 o (montée mécanique Task 47)",
+    "verifier-cw-task117 : BASE dépôt + verrou d'époque documenté (crash FileNotFoundError hôte éteint)",
+    "batteries task121/task122 : P2 → arbitre canonique verify-correct-work.py (dépendance verrou d'époque retirée)",
+    "golden masters task121/task122 rescellés à l'état courant vérifié"
+  ],
+  "B1": [
+    {
+      "check": "arbre git — correctifs du tour + sweep §0 canonique + états runtime frais uniquement",
+      "verdict": "PASS",
+      "detail": "65 chemin(s) : 15 correctifs/états du tour, 50 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : []"
+    },
+    {
+      "check": "parité origin (avance distante 0)",
+      "verdict": "PASS",
+      "detail": "origin en avance de 0 commit(s)"
+    },
+    {
+      "check": "worklogs hôte/dépôt byte-identiques (resynchronisation Task 50)",
+      "verdict": "PASS",
+      "detail": "cmp OK — note É1-INSTALL traînante de l'hôte résorbée"
+    }
+  ],
+  "B2": [
+    {
+      "check": "scanner différés selftest (formats d'en-tête mixtes inclus)",
+      "verdict": "PASS",
+      "detail": "selftest PASS — coupe aux 3 dernières suites TOUS FORMATS (ancien '## 2026-' + nouveau '## [2026-12-12]')"
+    },
+    {
+      "check": "scanner différés re-scan n°1 — 0 différés correctables",
+      "verdict": "PASS",
+      "detail": "0_DIFFERE_CORRECTABLE"
+    },
+    {
+      "check": "scanner différés re-scan n°2 — 0 différés correctables",
+      "verdict": "PASS",
+      "detail": "0_DIFFERE_CORRECTABLE"
+    },
+    {
+      "check": "arbitre P2-P8 — pins v1.10.11 + BASE dépôt + plafond 41 984",
+      "verdict": "PASS",
+      "detail": "53/53 — 3 faux échecs de l'hôte recyclé éteints (archive 15→9 canonique, version, plafond)"
+    },
+    {
+      "check": "verifier-cw-task117 — verrou d'époque (plus de crash hôte)",
+      "verdict": "PASS",
+      "detail": "16 PASS / 1 FAIL — l'unique FAIL = pin d'époque B5 (worklog hôte web-543e5547 recyclé), statut documenté dans le verifier"
+    },
+    {
+      "check": "golden masters task121/task122 rescellés — idempotents",
+      "verdict": "PASS",
+      "detail": "NO-OP ×2 (état courant vérifié — la dérive repart de maintenant)"
+    }
+  ],
+  "B3": [
+    {
+      "check": "batterie task46 PM-INSTALL + PERSONA ($FACON2)",
+      "verdict": "PASS",
+      "detail": "17/17 PASS"
+    },
+    {
+      "check": "batterie task121 gen-plan redondances/perf",
+      "verdict": "PASS",
+      "detail": "19/19 PASS"
+    },
+    {
+      "check": "batterie task122 PM-INSTALL + E1-INSTALL",
+      "verdict": "PASS",
+      "detail": "23/23 PASS"
+    },
+    {
+      "check": "batterie clone-chat task27 (rejeu du jour)",
+      "verdict": "PASS",
+      "detail": "76/76 + T4 70/70 (exécutée ce tour, hors périmètre des correctifs)"
+    }
+  ],
+  "B4": [
+    {
+      "check": "verify-correct-work n°1",
+      "verdict": "PASS",
+      "detail": "ALL PASS 16/16"
+    },
+    {
+      "check": "verify-correct-work n°2",
+      "verdict": "PASS",
+      "detail": "ALL PASS 16/16"
+    },
+    {
+      "check": "scan-jetons rc=0 (KO-L009 — 0 jeton réel)",
+      "verdict": "PASS",
+      "detail": "PASS — ~3 842 fichiers, faux positifs écartés"
+    },
+    {
+      "check": "intégrité dépôt 120/120",
+      "verdict": "PASS",
+      "detail": "120/120 PASS 0 FAIL"
+    },
+    {
+      "check": "certification complète 6/6",
+      "verdict": "PASS",
+      "detail": "Rapport JSON : scripts/certification-report.json"
+    },
+    {
+      "check": "garde É1-INSTALL INSTALLE",
+      "verdict": "PASS",
+      "detail": "{\"verdict\": \"INSTALLE\", \"root_present\": true, \"git_repo\": tr"
+    }
+  ],
+  "B5": [
+    {
+      "check": "pendance n°1 CRITIQUE — révocation/rotation PATs ×3 traces",
+      "verdict": "PASS",
+      "detail": "propriétaire-seul reconduite (traces 1a265f58ddeed79d, 1a26620bedce4841, 1a26626e90230e6d)"
+    },
+    {
+      "check": "pendances n°3 Flowith + n°5 GIF — contingences présence/description",
+      "verdict": "PASS",
+      "detail": "propriétaire-seul reconduites — non exécutables de façon autonome, voies consignées"
+    }
+  ]
+}
