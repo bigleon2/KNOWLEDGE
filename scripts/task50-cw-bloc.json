@@ -21,7 +21,7 @@
     {
       "check": "arbre git — correctifs du tour + sweep §0 canonique + états runtime frais uniquement",
       "verdict": "PASS",
-      "detail": "65 chemin(s) : 15 correctifs/états du tour, 50 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : []"
+      "detail": "0 chemin(s) : 0 correctifs/états du tour, 0 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : []"
     },
     {
       "check": "parité origin (avance distante 0)",

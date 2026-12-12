@@ -52,17 +52,17 @@
     {
       "nom": "E2_garde_marqueur",
       "verdict": "PASS",
-      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-12T03:23:44Z\", \"head_mir"
+      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-12T03:57:38Z\", \"head_mir"
     },
     {
       "nom": "E3_reinstall_noop",
       "verdict": "PASS",
-      "detail": "Déjà installé (HEAD 2eb91da3) — no-op (idempotence D006)."
+      "detail": "Déjà installé (HEAD 58a43057) — no-op (idempotence D006)."
     },
     {
       "nom": "E4_idempotence_3x",
       "verdict": "PASS",
-      "detail": "rc×3 [0, 0, 0] — appends worklog 48→48 (0 répétition)"
+      "detail": "rc×3 [0, 0, 0] — appends worklog 50→50 (0 répétition)"
     },
     {
       "nom": "E5_oneshot_repair",
@@ -97,7 +97,7 @@
     {
       "nom": "P1_latences_garde",
       "verdict": "PASS",
-      "detail": "médianes {'check': 37.8, 'quiet': 37.6, 'marqueur': 37.7} ms (seuil 51.6 — §1.17 < 1000 ms)"
+      "detail": "médianes {'check': 37.1, 'quiet': 37.1, 'marqueur': 37.2} ms (seuil 51.6 — §1.17 < 1000 ms)"
     },
     {
       "nom": "P2_arbitres_verts",
@@ -122,9 +122,9 @@
   ],
   "perfs_ms": {
     "garde_medianes": {
-      "check": 37.8,
-      "quiet": 37.6,
-      "marqueur": 37.7
+      "check": 37.1,
+      "quiet": 37.1,
+      "marqueur": 37.2
     },
     "seuil_task120_ms": 51.6
   },
