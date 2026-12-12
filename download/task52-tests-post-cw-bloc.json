@@ -24,7 +24,7 @@
     {
       "test": "T04_rescan_reel_x2",
       "verdict": "PASS",
-      "detail": "re-scan ×2 rc=0 — 0_DIFFERE_CORRECTABLE (173 marqueurs, déterministe)"
+      "detail": "re-scan ×2 rc=0 — 0_DIFFERE_CORRECTABLE (156 marqueurs, déterministe)"
     },
     {
       "test": "T05_injection_adversaire",

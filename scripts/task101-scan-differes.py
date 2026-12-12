@@ -57,7 +57,7 @@ CODE_CORR_RX = re.compile(r"à corriger", re.IGNORECASE)
 
 RESORBE_RX = re.compile(
     r"ÉTEINT|ÉTEINTE|RÉSORBÉ|résorbé|fermé|FERMÉE|done|DONE|branché|éteinte|éteints"
-    r"|retiré|réparé|corrigé|régularisé|liquidé",
+    r"|retiré|réparé|corrigé|régularisé|liquidé|clôturé|clôturés|clôturée",
     re.IGNORECASE,
 )
 
@@ -335,6 +335,15 @@ def selftest() -> int:
     # de verdict d'harnais — classes RESORBE / METHODE (faux OPEN auto-référentiels)
     if classify("pendances liquidées suites 198-212 : push atterri", "VIVANTE") != "RESORBE":
         failures.append({"texte": "pendances liquidées", "attendu": "RESORBE", "obtenu": "OPEN"})
+    # Correctif F5 (suite 217) : nom de clone thématique « git-pendances » cité dans
+    # une consignation décrivant des clôtures — la ligne porte « CLÔTURÉS », mot
+    # alors absent de RESORBE_RX → faux OPEN auto-référentiel (même classe de
+    # faille que F4, déclenchée par l'entrée worklog suite 216 ajoutée après le
+    # scan de clôture). RESORBE_RX étendu à « clôturé/clôturés/clôturée ».
+    if classify("table des 7 thèmes actualisée (3 CLÔTURÉS sans activité delta) ; git-pendances (suites 212/214)", "VIVANTE") != "RESORBE":
+        failures.append({"texte": "thèmes CLÔTURÉS + clone git-pendances", "attendu": "RESORBE", "obtenu": "OPEN"})
+    if classify("pendance n°5 GIF — sera clôturée par le propriétaire seul", "VIVANTE") != "PROPRIETAIRE":
+        failures.append({"texte": "clôturée MAIS propriétaire (priorité OWNER_RX)", "attendu": "PROPRIETAIRE", "obtenu": "RESORBE"})
     if adjudiquer({"fichier": "worklog.md", "extrait": "- CW (projet) --bloc : VERDICT GLOBAL PASS 21/21 ×2 idempotent (B5 pendances 2/2)"}) != "METHODE":
         failures.append({"texte": "verdict harnais en worklog", "attendu": "METHODE", "obtenu": "OPEN"})
     # Faux positifs éteints par conception des marqueurs
@@ -416,7 +425,8 @@ def selftest() -> int:
         finally:
             ZONE_DL_HOTE, ZONE_DL_DEPOT = ancien_h, ancien_r
     report = {"selftest": "PASS" if not failures else "FAIL", "echecs": failures,
-              "nb_cas": len(cases) + 7 + len(adj_cases) + 2}
+              # +2 F4 (liquidées/verdict) +2 F5 (CLÔTURÉS + priorité OWNER_RX)
+              "nb_cas": len(cases) + 7 + len(adj_cases) + 4}
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if not failures else 1
 
