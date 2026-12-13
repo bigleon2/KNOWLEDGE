@@ -3,7 +3,7 @@
   "directive": "trace 1a2681d400e2ec0d — correct-work (projet) --bloc : résorption différés consignés + erreurs non bloquantes",
   "verdict": "FAIL",
   "resume_blocs": {
-    "B1": "2/3",
+    "B1": "3/3",
     "B2": "4/6",
     "B3": "2/4",
     "B4": "4/6",
@@ -20,8 +20,8 @@
   "B1": [
     {
       "check": "arbre git — correctifs du tour + sweep §0 canonique + états runtime frais uniquement",
-      "verdict": "FAIL",
-      "detail": "8 chemin(s) : 7 correctifs/états du tour, 0 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : ['scripts/test-gen-link-fonctionnel.py']"
+      "verdict": "PASS",
+      "detail": "5 chemin(s) : 5 correctifs/états du tour, 0 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : []"
     },
     {
       "check": "parité origin (avance distante 0)",

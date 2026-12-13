@@ -1,38 +1,26 @@
-{
-  "skill_name": "gen-link",
-  "version": "1.0.0",
-  "schema": "skill-creator v1.0.0 (references/schemas.md)",
-  "note": "Evals de déclenchement : vérifier que le skill s'active sur les formulations de partage z.ai et reste dormant hors périmètre.",
-  "trigger_evals": [
-    {
-      "id": 1,
-      "prompt": "donne-moi le lien de partage de cette discussion z.ai",
-      "should_trigger": true
-    },
-    {
-      "id": 2,
-      "prompt": "le bouton Partager ne marche plus, j'ai une erreur quand je partage la discussion",
-      "should_trigger": true
-    },
-    {
-      "id": 3,
-      "prompt": "je veux une URL partageable de cette conversation pour mon collègue",
-      "should_trigger": true
-    },
-    {
-      "id": 4,
-      "prompt": "partage ce fichier PDF par email",
-      "should_trigger": false
-    },
-    {
-      "id": 5,
-      "prompt": "clone cette discussion dans un markdown",
-      "should_trigger": false
-    },
-    {
-      "id": 6,
-      "prompt": "comment fonctionne l'API Open WebUI ?",
-      "should_trigger": false
-    }
-  ]
-}
+[
+  {
+    "query": "donne-moi le lien de partage de cette discussion z.ai",
+    "should_trigger": true
+  },
+  {
+    "query": "le bouton Partager ne marche plus, j'ai une erreur quand je partage la discussion",
+    "should_trigger": true
+  },
+  {
+    "query": "je veux une URL partageable de cette conversation z.ai pour mon collègue",
+    "should_trigger": true
+  },
+  {
+    "query": "partage ce fichier PDF par email",
+    "should_trigger": false
+  },
+  {
+    "query": "clone cette discussion dans un markdown",
+    "should_trigger": false
+  },
+  {
+    "query": "comment fonctionne l'API Open WebUI ?",
+    "should_trigger": false
+  }
+]

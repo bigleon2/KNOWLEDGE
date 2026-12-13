@@ -139,7 +139,8 @@ ECO_SKILLS = {
     # générer $FACON un écosystème $FACON2 ») : création — portabilité universelle
     # (PM éphémères auto-portants depuis les SKILL.md vivants, usage IA externe ;
     # couche ADDITIVE, corpus intact — KO-L004 continue pour les 4 familles).
-    "pm-skill": "1.0.3",  # KO-L004 (Task 67 G4, session web-c30e6506 2026-11-07 — résorption F-67-2 directive bloc n°3 : dependencies += vue-upload [livraison PM éphémère, direction sémantique corrigée]) ; Task 61 G3 (F2 résorbé : dependencies += correct-work — certification post-intégration, v1.0.1)
+        "gen-link": "1.0.0",  # KO-L004 (Task 59 / suite 224, 2026-12-13, trace 1a26e184193f8c15 — test fonctionnel complet du skill : défaut réel résorbé — gen-link absent du registre KB (défaut F14 batterie 18/18) corrigé par inscription "## gen-link v1.0.0" à la version courante [R2 jamais rétrograder, précédents vue-upload Task 36 / fullstack-dev Task 8 / inter-scripts Task 55] + trigger_evals.json recalibré au format validateur verify-cross [liste racine champ query + should_trigger, 6 cas] — 59ᵉ entrée versionnée ; création v1.0.0 suite 223 (trace 1a26e05e3a0d85b9)
+"pm-skill": "1.0.3",  # KO-L004 (Task 67 G4, session web-c30e6506 2026-11-07 — résorption F-67-2 directive bloc n°3 : dependencies += vue-upload [livraison PM éphémère, direction sémantique corrigée]) ; Task 61 G3 (F2 résorbé : dependencies += correct-work — certification post-intégration, v1.0.1)
 }
 # Convention KB_ONLY_VERSION levée (corrige-ecosysteme G-bis) : skill-creator
 # porte désormais sa version dans le frontmatter (v1.0.0) comme les autres.

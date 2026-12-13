@@ -1,15 +1,15 @@
 {
- "date_iso": "2026-12-13T06:37:01Z",
- "verdict": "CERTIFICATION INCOMPLÈTE : 4 arbitre(s) en échec",
- "certification_verte": false,
+ "date_iso": "2026-12-13T06:41:01Z",
+ "verdict": "CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (3 avertissement(s), 0 échec)",
+ "certification_verte": true,
  "arbitres": [
   {
    "nom": "verify-cross (axes 1-6)",
-   "verdict": "FAIL"
+   "verdict": "ALL PASS"
   },
   {
    "nom": "verify-cross (mode correct-work)",
-   "verdict": "FAIL"
+   "verdict": "ALL PASS"
   },
   {
    "nom": "verify-correct-work v2.5.1",
@@ -17,11 +17,11 @@
   },
   {
    "nom": "check-ecosysteme-integrity",
-   "verdict": "FAIL"
+   "verdict": "ALL PASS"
   },
   {
    "nom": "test-coherence-interactions (§11b)",
-   "verdict": "FAIL — corriger puis re-vérifier (boucle E12-E13)"
+   "verdict": "COHÉRENCE DES INTERACTIONS : PASS AVEC RÉSERVES"
   },
   {
    "nom": "check-tool-routing (Task 22, D006)",

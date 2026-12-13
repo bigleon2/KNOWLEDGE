@@ -1,8 +1,8 @@
 {
   "tache": "task121-tests-genplan-redondances-perf",
   "directive": "trace 1a24a88856c78885 — item 1 : performances optimales + zéro redondance",
-  "verdict": "FAIL",
-  "controles": "16/19",
+  "verdict": "PASS",
+  "controles": "19/19",
   "tests": [
     {
       "nom": "F1_garde_check",
@@ -16,8 +16,8 @@
     },
     {
       "nom": "F3_garde_marqueur",
-      "verdict": "FAIL",
-      "detail": "{\"verdict\": \"MARQUEUR-DIVERGENT\"}"
+      "verdict": "PASS",
+      "detail": "{\"verdict\": \"MARQUEUR-CONCORDANT\", \"date_iso\": \"2026-12-13T06:40:51Z\", \"head_mir"
     },
     {
       "nom": "F4_fastpath_tete",
@@ -37,7 +37,7 @@
     {
       "nom": "R2_reinstall_noop",
       "verdict": "PASS",
-      "detail": "Déjà installé (HEAD 7b27b315) — no-op (idempotence D006)."
+      "detail": "Déjà installé (HEAD a6587ffc) — no-op (idempotence D006)."
     },
     {
       "nom": "R3_quiet_isole_minimal",
@@ -77,7 +77,7 @@
     {
       "nom": "M2_reprise_tokens",
       "verdict": "PASS",
-      "detail": "quiet 6 + marqueur 8 + verdict 161 = 176 tokens (plafond P5 800)"
+      "detail": "quiet 6 + marqueur 23 + verdict 170 = 199 tokens (plafond P5 800)"
     },
     {
       "nom": "M3_fastpath_tokens",
@@ -87,30 +87,30 @@
     {
       "nom": "P1_latences_garde",
       "verdict": "PASS",
-      "detail": "médianes {'check': 38.0, 'quiet': 37.8, 'marqueur': 37.8} ms (seuil 51.6 — §1.17 < 1000 ms)"
+      "detail": "médianes {'check': 39.9, 'quiet': 39.6, 'marqueur': 39.8} ms (seuil 51.6 — §1.17 < 1000 ms)"
     },
     {
       "nom": "P2_arbitres_verts",
-      "verdict": "FAIL",
-      "detail": "P2-P8 FAIL / verify-cw-canonique ALL PASS / marqueur rouge"
+      "verdict": "PASS",
+      "detail": "P2-P8 ALL PASS / verify-cw-canonique ALL PASS / marqueur vert"
     },
     {
       "nom": "R2g_certification_x2_identique",
-      "verdict": "FAIL",
-      "detail": "  VERDICT : CERTIFICATION INCOMPLÈTE : 4 arbitre(s) en échec (2/6)"
+      "verdict": "PASS",
+      "detail": "  VERDICT : CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (3 avertissement(s), 0 échec) (6/6"
     }
   ],
   "perfs_ms": {
     "garde_medianes": {
-      "check": 38.0,
-      "quiet": 37.8,
-      "marqueur": 37.8
+      "check": 39.9,
+      "quiet": 39.6,
+      "marqueur": 39.8
     },
     "seuil_task120_ms": 51.6
   },
   "mesures_tokens": {
     "skill": 7653,
-    "reprise": 176,
+    "reprise": 199,
     "fastpath": 570
   },
   "golden_master": "scripts/golden-master-task121/avant-sha.txt"

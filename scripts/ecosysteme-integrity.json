@@ -97,6 +97,10 @@
       "sha256": "34f55d4b03abab4a70a3e12adf16d227936e36f60e95925881d9301bc88d307c",
       "version": "1.0.0"
     },
+    "gen-link": {
+      "sha256": "10846672aec9cc6296a5b12a45d894a620bf02d593c23df83e3c86ca93744cd8",
+      "version": "1.0.0"
+    },
     "gen-plan": {
       "sha256": "e067ba7a43a0dc7004c0036a59f3159948cbfdeabe598d2b0b2105e4cc273ad2",
       "version": "3.50.0"
