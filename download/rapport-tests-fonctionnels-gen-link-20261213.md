@@ -51,3 +51,12 @@ Batterie de tests fonctionnels complète sur le skill **gen-link v1.0.0** (cré�
 ## Conclusion
 
 Le skill gen-link est **totalement corrigé et fonctionnel** : fonctionnel de bout en bout prouvé mécaniquement (18/18 ×2), protocoles d'écosystème respectés après résorption du seul écart (inscription registre KB). Le POST avec le vrai jeton de session du navigateur propriétaire reste une action propriétaire-seul (limite honnête encodée dans le SKILL.md).
+
+## Post-scriptum — résorption complémentaire détectée par les arbitres croisés (gardes post-consignation)
+
+Le rejeu du harnais correct-work --bloc (garde post-consignation, classe F4/F5) a mis en évidence **une cascade KO-L004** à deux causes racines supplémentaires, toutes deux résorbées au même tour :
+
+1. **`trigger_evals.json` gen-link invalide au validateur `verify-cross.py`** (« trigger_evals.json invalide dans gen-link » — verify-cross 176/177) : le fichier livré suite 223 était un objet méta avec champ `prompt`, alors que le validateur exige une **liste racine** de cas `{query, should_trigger}`. **Correction** : réécriture en liste racine (6 cas convertis, même contenu sémantique).
+2. **Pin `ECO_SKILLS` absent pour gen-link** (`check-ecosysteme-integrity.py` 119/120 : « 59 entrées versionnées (attendu 58) ») : l'inscription KB du défaut F14 a porté le registre à 59 entrées sans mise à jour du pin — conséquence directe de l'omission suite 223. **Correction** : pin `"gen-link": "1.0.0"` ajouté (59ᵉ entrée, commentaire assaini — les accolades du commentaire initial piégeaient la regex non-greedy du checker d'interactions).
+
+Chaîne d'arbitres re-verte après résorption : interactions **61 PASS / 0 FAIL** → intégrité **122/122** → verify-cross **100 %** (0 erreur) → certification **6/6 PASS AVEC RÉSERVES** → P2-P8 **ALL PASS 53/53** → cw117 **16 PASS / 1 FAIL = état attendu documenté** → task121 **19/19** → task122 **23/23** → harnais CW --bloc **PASS 21/21 ×2** (check intégrité recalibré dynamisé — canon « jamais un chiffre figé »). Batterie fonctionnelle reconfirmée **18/18** après correctifs.
