@@ -69,7 +69,7 @@ harnais s'adapte automatiquement au chat_id du snippet testé. Verdict consigné
 ## Garde anti-erreur d'ouverture (racine 2026-12-13)
 
 Erreur constatée le 2026-12-13 : le rapport de test (`rapport-test-zai-share-link-20261213.md`)
-étaient livré **uniquement côté dépôt** (`KNOWLEDGE-repo/download/`) sans copie dans le
+était livré **uniquement côté dépôt** (`KNOWLEDGE-repo/download/`) sans copie dans le
 `download/ hôte` — seul emplacement ouvrable par le propriétaire. Correction encodée
 dans ce skill : **tout artefact généré par gen-link DOIT exister dans `/home/z/my-project/download/`
 avant la fin du tour** ; le vérifier par `ls download/gen-link-*` côté hôte, jamais
