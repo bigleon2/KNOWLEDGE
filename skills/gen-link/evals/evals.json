@@ -1,0 +1,44 @@
+{
+  "skill_name": "gen-link",
+  "version": "1.0.0",
+  "schema": "skill-creator v1.0.0 (references/schemas.md)",
+  "note": "Créé via le flux gen-plan trace 1a26e05e3a0d85b9 (Task 58 / suite 223). 6 evals couvrant : génération standard, chat_id personnalisé, idempotence, harnais 8/8 obligatoire, garde anti-erreur d'ouverture (racine 2026-12-13), dépannage 401/403.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "GL-génération-standard — snippet + procédure avec chat_id session",
+      "prompt": "Fournis-moi rapidement le lien de partage de cette discussion Z.ai",
+      "expected_output": "Exécution du script generer-lien-partage.py avec le chat_id de session ; 2 artefacts écrits dans download/ hôte (gen-link-snippet-<chat8>.js + gen-link-procedure-<chat8>.md) ; selftest 6/6 PASS ; harnais 8/8 PASS ×2 ; lien final attendu https://chat.z.ai/s/<share_id> expliqué."
+    },
+    {
+      "id": 2,
+      "name": "GL-chat-id-personnalisé — autre discussion",
+      "prompt": "Je veux le lien de partage de la discussion dont l'URL est chat.z.ai/c/abcd1234-0000-0000-0000-000000000000",
+      "expected_output": "generer-lien-partage.py --chat-id abcd1234-0000-0000-0000-000000000000 ; le snippet généré porte ce chat_id en repli (2 occurrences : commentaire + garde id court) ; artefacts nommés gen-link-snippet-abcd1234.js et gen-link-procedure-abcd1234.md."
+    },
+    {
+      "id": 3,
+      "name": "GL-idempotence — rejeu ×2 à octets identiques",
+      "prompt": "Régénère le lien de partage une seconde fois",
+      "expected_output": "Deux exécutions consécutives du générateur produisent des octets identiques (check C5 du selftest et vérification sha256 des 2 artefacts) — 0 duplication, 0 dérive."
+    },
+    {
+      "id": 4,
+      "name": "GL-harnais-obligatoire — validation avant livraison",
+      "prompt": "Génère le lien de partage et assure-toi qu'il fonctionne",
+      "expected_output": "Harnais test-gen-link-harnais.js exécuté sur le snippet généré AVANT livraison : 8/8 PASS ×2 (T1 nominal, T2 repli JWT, T3 jeton absent, T4 camelCase, T5 403, T6 id court, T7 imbriqué, T8 syntaxe) ; verdict consigné dans download/gen-link-harnais-<chat8>.txt ; aucune livraison sans harnais PASS."
+    },
+    {
+      "id": 5,
+      "name": "GL-garde-anti-erreur-ouverture — artefacts visibles côté hôte",
+      "prompt": "Pourquoi le rapport de test du lien de partage donnait une erreur à l'ouverture ?",
+      "expected_output": "Cause racine 2026-12-13 : artefact livré uniquement côté dépôt (KNOWLEDGE-repo/download/) sans copie dans download/ hôte — non ouvrable par le propriétaire. Le skill encode le garde : chaque artefact doit exister dans /home/z/my-project/download/ avant fin de tour, vérifié par ls download/gen-link-*."
+    },
+    {
+      "id": 6,
+      "name": "GL-dépannage-401-403 — session expirée",
+      "prompt": "Le snippet m'affiche Échec API 401 quand je le colle dans la console",
+      "expected_output": "Diagnostic = jeton de session expiré ; instruction = recharger la page chat.z.ai (F5), se reconnecter si besoin, réexécuter le bloc complet ; rappel que P3 des sondes live (suite 222) reproduit exactement ce cas avec un jeton invalide."
+    }
+  ]
+}
