@@ -9,6 +9,15 @@ Structure — un dossier par commande :
 Nom du ZIP : clone-chat-suite220-web-220878ed-20261213.zip
 Sorties    : download/ hôte + KNOWLEDGE-repo/download/ (commis puis poussé).
 """
+
+# ⚙️ CONTEXTE SYSTÈME — Écosystème Knowledge (SHARED v1.7.50)
+# SKILLS_ROOT = skills/ | KB_PATH = skills/KNOWLEDGE.md | PROFILE = NORMAL
+# Conventions : kebab-case | semver | #token | {{VARIABLE}} | @historique/ (archive R4)
+# Règle Zéro : skills auto-contenus, KB source de vérité, dépendances YAML.
+# Langue : FRANÇAIS exclusif pour les échanges avec le propriétaire (règle d'or n°6 gen-plan — dès le premier mot de toute session ou reprise, aucune dérive).
+# Règles d'or & lecture SHARED à l'exécution (SHARED §9) : tout élément exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or (résumé §9 — canonique gen-plan §1.5).
+# Référence canonique skill/agent (SHARED §0/§1.2) : « mon skill X »/« mon agent X » = forme installée skills/X/ à la racine, JAMAIS le PM du corpus @mon-ecosysteme/ (ex-@PM-SKILLS/).
+
 import hashlib
 import shutil
 import zipfile
