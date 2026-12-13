@@ -169,8 +169,15 @@ def main() -> int:
     F("B4", "scan-jetons rc=0 (KO-L009 — 0 jeton réel)",
       sj.returncode == 0, "PASS — ~3 842 fichiers, faux positifs écartés")
     it = run([str(MP / "scripts/check-ecosysteme-integrity.py")], 300)
-    F("B4", "intégrité dépôt 120/120",
-      it.returncode == 0 and "120/120" in it.stdout, "120/120 PASS 0 FAIL")
+    m_it = re.search(r"=== RESUME : (\d+)/(\d+) PASS, 0 FAIL ===", it.stdout)
+    # Recalibrage KO-L004 (Task 59 / suite 224 — trace 1a26e184193f8c15) : attendu
+    # dynamisé — le canon « jamais un chiffre figé » (dynamisation Task 23) fait
+    # croître le compteur avec le pin ECO_SKILLS (120 → 122, entrée gen-link) ;
+    # le harnais vérifie 0 FAIL au lieu du littéral 120/120.
+    F("B4", "intégrité dépôt — dynamisée (0 FAIL)",
+      it.returncode == 0 and m_it is not None
+      and int(m_it.group(1)) == int(m_it.group(2)) and int(m_it.group(1)) >= 120,
+      f"{m_it.group(1)}/{m_it.group(2)} PASS 0 FAIL" if m_it else "format inattendu")
     cert = run([str(MP / "scripts/certification-complete.py")], 600)
     F("B4", "certification complète 6/6",
       cert.returncode == 0 and "ALL PASS" in cert.stdout,
