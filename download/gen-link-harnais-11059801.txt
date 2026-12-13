@@ -1,0 +1,13 @@
+snippet testé : /home/z/my-project/download/gen-link-snippet-11059801.js
+chat_id de repli détecté : 11059801-f545-4b90-993f-ee8388b25b2b
+
+[PASS] T1 chemin nominal — POST POST /api/v1/chats/11059801-f545-4b90-993f-ee8388b25b2b/share
+[PASS] T2 repli JWT localStorage — jeton trouvé par balayage eyJ*
+[PASS] T3 jeton absent — erreur explicite, 0 fetch
+[PASS] T4 token non-JWT -> repli + champ shareId camelCase — balayage puis extraction camelCase
+[PASS] T5 échec API 403 — branche erreur + conseil session expirée
+[PASS] T6 id court -> repli id discussion — POST sur 11059801-f545-4b90-993f-ee8388b25b2b
+[PASS] T7 réponse imbriquée chat.share_id — extraction imbriquée
+[PASS] T8 syntaxe node --check — parse Node OK
+
+VERDICT GLOBAL : PASS (8/8)
