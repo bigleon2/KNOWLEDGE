@@ -1,0 +1,56 @@
+snippet testé      : /home/z/my-project/download/gen-link-snippet-v4-11059801.js
+bookmarklet testé  : /home/z/my-project/download/gen-link-bookmarklet-v4-11059801.url.txt
+chat_id de repli détecté : 11059801-f545-4b90-993f-ee8388b25b2b
+
+[PASS] T1 chemin nominal — POST POST /api/v1/chats/11059801-f545-4b90-993f-ee8388b25b2b/share
+[PASS] T2 repli JWT localStorage — jeton trouvé par balayage eyJ*
+[PASS] T3 jeton absent — erreur console + boîte alert, 0 fetch
+[PASS] T4 token non-JWT -> repli + champ shareId camelCase — balayage puis extraction camelCase
+[PASS] T5 échec API 403 — branche erreur + conseil session expirée + boîte
+[PASS] T6 id court -> repli id discussion — POST sur 11059801-f545-4b90-993f-ee8388b25b2b
+[PASS] T7 réponse imbriquée chat.share_id — extraction imbriquée
+[PASS] T8 syntaxe node --check — parse Node OK
+[PASS] T9 boîte copiable prompt() — URL présélectionnée + id affiché
+[PASS] T10 auto-copie presse-papiers — writeText(https://chat.z.ai/s/cp1) + boîte « déjà copié »
+[PASS] T11 presse-papiers refusé -> repli — échec toléré : boîte Ctrl+C classique, aucun blocage
+[PASS] T12 délai 15 s dépassé -> relances -> alerte — 3 POST tentés (1 + 2 relances), signal d'abort transmis, boîte échec visible
+[PASS] T13 garde d origine — alerte + 0 fetch hors chat.z.ai
+[PASS] T14 priorité UUID du pathname — POST sur l'id du chemin, UUID de query écarté
+[PASS] B1 bookmarklet préfixe javascript: — 4639 caractères
+[PASS] B2 bookmarklet décodage -> syntaxe Node — decodeURIComponent + node --check
+[PASS] B3 bookmarklet repli chat_id — repli 11059801-f545-4b90-993f-ee8388b25b2b présent dans le coeur décodé
+[PASS] B4 bookmarklet route POST share — POST /api/v1/chats/{id}/share présent
+[PASS] B5 bookmarklet boîte copiable prompt( — affichage prompt() copiable présent
+[PASS] B6 bookmarklet robustesse v2.1.0 — délai 15 s (AbortController) + auto-copie câblés dans le coeur
+[PASS] B7 bookmarklet messages v2.1.0 — message « déjà copié » + transparence id discussion
+
+VERDICT GLOBAL : PASS (21/21)
+rc1=0
+snippet testé      : /home/z/my-project/download/gen-link-snippet-v4-11059801.js
+bookmarklet testé  : /home/z/my-project/download/gen-link-bookmarklet-v4-11059801.url.txt
+chat_id de repli détecté : 11059801-f545-4b90-993f-ee8388b25b2b
+
+[PASS] T1 chemin nominal — POST POST /api/v1/chats/11059801-f545-4b90-993f-ee8388b25b2b/share
+[PASS] T2 repli JWT localStorage — jeton trouvé par balayage eyJ*
+[PASS] T3 jeton absent — erreur console + boîte alert, 0 fetch
+[PASS] T4 token non-JWT -> repli + champ shareId camelCase — balayage puis extraction camelCase
+[PASS] T5 échec API 403 — branche erreur + conseil session expirée + boîte
+[PASS] T6 id court -> repli id discussion — POST sur 11059801-f545-4b90-993f-ee8388b25b2b
+[PASS] T7 réponse imbriquée chat.share_id — extraction imbriquée
+[PASS] T8 syntaxe node --check — parse Node OK
+[PASS] T9 boîte copiable prompt() — URL présélectionnée + id affiché
+[PASS] T10 auto-copie presse-papiers — writeText(https://chat.z.ai/s/cp1) + boîte « déjà copié »
+[PASS] T11 presse-papiers refusé -> repli — échec toléré : boîte Ctrl+C classique, aucun blocage
+[PASS] T12 délai 15 s dépassé -> relances -> alerte — 3 POST tentés (1 + 2 relances), signal d'abort transmis, boîte échec visible
+[PASS] T13 garde d origine — alerte + 0 fetch hors chat.z.ai
+[PASS] T14 priorité UUID du pathname — POST sur l'id du chemin, UUID de query écarté
+[PASS] B1 bookmarklet préfixe javascript: — 4639 caractères
+[PASS] B2 bookmarklet décodage -> syntaxe Node — decodeURIComponent + node --check
+[PASS] B3 bookmarklet repli chat_id — repli 11059801-f545-4b90-993f-ee8388b25b2b présent dans le coeur décodé
+[PASS] B4 bookmarklet route POST share — POST /api/v1/chats/{id}/share présent
+[PASS] B5 bookmarklet boîte copiable prompt( — affichage prompt() copiable présent
+[PASS] B6 bookmarklet robustesse v2.1.0 — délai 15 s (AbortController) + auto-copie câblés dans le coeur
+[PASS] B7 bookmarklet messages v2.1.0 — message « déjà copié » + transparence id discussion
+
+VERDICT GLOBAL : PASS (21/21)
+rc2=0
