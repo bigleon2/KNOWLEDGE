@@ -172,7 +172,7 @@ def main() -> int:
     if a.selftest:
         return selftest()
     out = pathlib.Path(a.out_dir) if a.out_dir else pathlib.Path(
-        __file__).resolve().parents[4] / "download"
+        __file__).resolve().parents[3] / "download"
     paths = generer(out, a.chat_id, a.session_id, a.trace)
     for p in paths:
         print(f"écrit : {p} ({p.stat().st_size} octets)")

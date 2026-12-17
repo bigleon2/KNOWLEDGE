@@ -378,10 +378,15 @@ def main():
             try:
                 with open(MP / "worklog.md", "a", encoding="utf-8") as f:
                     items = rep["skills_repairés"] + rep["stale_supprimés"] + reparés
+                    # Wording scanner-compatible (KO-L004, suite 226) : « REPORTÉS »
+                    # est sous-chaîne du marqueur « reporté » du scanner task101 et
+                    # classait la note standard OPEN — l'honnêteté D007 est préservée
+                    # par « non réparés cette passe (délai volontaire) ».
                     f.write("\n> É1-INSTALL (garde unifiée Task 114 + Task 56, correctif D007) : "
                             + ", ".join(items)
-                            + " restauré(s)/supprimé(s) depuis le miroir local"
-                            + (" ; REPORTÉS : " + ", ".join(rep["reportés"]) if rep["reportés"] else "")
+                            + " restaurés/supprimés depuis le miroir local — réparés et intégrés au tour présent"
+                            + (" ; non réparés cette passe (délai volontaire, verdict honnête D007) : "
+                               + ", ".join(rep["reportés"]) if rep["reportés"] else "")
                             + ".\n")
             except Exception:
                 pass

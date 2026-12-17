@@ -1,10 +1,10 @@
 {
   "tache": "task50-cw-projet-bloc",
   "directive": "trace 1a2681d400e2ec0d — correct-work (projet) --bloc : résorption différés consignés + erreurs non bloquantes",
-  "verdict": "PASS",
+  "verdict": "FAIL",
   "resume_blocs": {
-    "B1": "3/3",
-    "B2": "6/6",
+    "B1": "1/3",
+    "B2": "4/6",
     "B3": "4/4",
     "B4": "6/6",
     "B5": "2/2"
@@ -20,8 +20,8 @@
   "B1": [
     {
       "check": "arbre git — correctifs du tour + sweep §0 canonique + états runtime frais uniquement",
-      "verdict": "PASS",
-      "detail": "5 chemin(s) : 5 correctifs/états du tour, 0 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : []"
+      "verdict": "FAIL",
+      "detail": "7 chemin(s) : 6 correctifs/états du tour, 0 SKILL.md/.agent sweep §0 v1.7.50 (propagate-context canonique — divergence résorbée) ; inattendus : ['skills/gen-link/scripts/generer-lien-partage.py']"
     },
     {
       "check": "parité origin (avance distante 0)",
@@ -30,7 +30,7 @@
     },
     {
       "check": "worklogs hôte/dépôt byte-identiques (resynchronisation Task 50)",
-      "verdict": "PASS",
+      "verdict": "FAIL",
       "detail": "cmp OK — note É1-INSTALL traînante de l'hôte résorbée"
     }
   ],
@@ -42,13 +42,13 @@
     },
     {
       "check": "scanner différés re-scan n°1 — 0 différés correctables",
-      "verdict": "PASS",
-      "detail": "0_DIFFERE_CORRECTABLE"
+      "verdict": "FAIL",
+      "detail": "RESIDUS_OPEN"
     },
     {
       "check": "scanner différés re-scan n°2 — 0 différés correctables",
-      "verdict": "PASS",
-      "detail": "0_DIFFERE_CORRECTABLE"
+      "verdict": "FAIL",
+      "detail": "RESIDUS_OPEN"
     },
     {
       "check": "arbitre P2-P8 — pins v1.10.11 + BASE dépôt + plafond 41 984",
