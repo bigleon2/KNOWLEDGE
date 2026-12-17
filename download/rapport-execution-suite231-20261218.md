@@ -41,7 +41,7 @@ Aucun fichier antérieur modifié hors périmètre gen-plan (famille) + recalibr
 - Skill : gen-plan v3.51.0 (2 arbres hôte/dépôt, cmp identiques) + PM v3.51.0 + PM v3.50.0 archivé + KB + pins + archive d'intégrité rescellée.
 - Plan d'exécution : `download/plan-suite231-20261218-garde-entree-step-genplan.md` (E8 PASS) ; rapport : `download/rapport-execution-suite231-20261218.md` (le présent fichier).
 - Worklog : suite 231 (2 côtés, parité cmp OK, marqueur PLAN-AFFICHE).
-- Push GitHub MCP bigleon2/KNOWLEDGE : fichiers ci-dessus + propagation §0 v1.7.51 ; ligne commits sha-agnostique (miroir local et dépôt distant divergent en SHA par construction ; worklog distant conventionnellement maintenu au point suite 224).
+- Push GitHub MCP bigleon2/KNOWLEDGE **commit 39a6c86d** : SKILL.md v3.51.0 + trigger_evals.json + le présent rapport ; protocoles-detailles.md / regles-or.md / journal-versions.md + corpus (PM v3.51.0, SHARED v1.7.51, PM-INSTALL v1.10.12, KB, README, historiques) + pins arbitres + archive d'intégrité + propagation §0 v1.7.51 (124 SKILL.md) = **pendance push** (budget contexte de session), intégralement consignées au **commit local 5a1e3eb1** du miroir (re-jeu exact à la suite suivante) ; ligne commits sha-agnostique ; worklog distant conventionnellement maintenu au point suite 224.
 - Scripts de la suite (idempotents) : `scripts/suite231-{worklog,parite-worklog,correction,ajustement-p2,cascade,pins,lignes-vives}.py` + `scripts/delta-genplan-v3510.json`.
 
 ## Pendance constatée (honnêteté, règle d'or n°5)
