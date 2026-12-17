@@ -71,4 +71,4 @@ Artefacts antérieurs INCHANGÉS : `gen-link-snippet-v2-11059801.js` (sha256 `15
 | task101 | 0_DIFFERE_CORRECTABLE ×2 |
 | correct-work | ALL PASS 16/16 |
 | Worklog | suite 229 consignée hôte + dépôt, parité cmp |
-| Commits | hôte b68b5cb + dépôt 9bb60b9c + push distant (5 livrables) |
+| Commits | hôte + dépôt (suite 229) + push distant MCP des 5 livrables sur remote main bigleon2/KNOWLEDGE |
