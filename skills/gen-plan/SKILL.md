@@ -1,6 +1,6 @@
 ---
 name: gen-plan
-version: 3.50.0
+version: 3.51.0
 category: ecosystem
 language: fr
 tags:
@@ -42,7 +42,7 @@ description: >
   É1-PROMPT-GATEWAY avec by-pass « déjà-normalisé » (v3.50.0), routage É5-ROUTAGE (v3.47.0)
   + porte agents COMPLEXE >= 2/5 (§1.17), hook É5-DISCIPLINES (v3.49.0),
   P2-P8 économie tokens (v3.50.0 : --quiet, contingences grille, PM-INSTALL < 40 Kio,
-  marqueur certification, installation-via-garde normative) — détails de lignage :
+  marqueur certification, installation-via-garde normative) ; garde d'entrée mode step (v3.51.0 — sans plan courant : E1-E8 + affichage E7-DISP intégral AVANT tout enchaînement ; variante « gen-plan (step) » espace reconnue) — détails de lignage :
   references/journal-versions.md.
 dependencies:
   - skill: correct-work
@@ -62,7 +62,7 @@ dependencies:
     version: ">=1.0.0"
 read_when:
   - Déclencher quand la demande concerne : skill de planification de tâches pour assistant IA
-  - Déclencher si la demande mentionne : plan d'actions, planification, adaptation, answer, intègre dans le plan d'actions, met à jour (le plan d'actions), gen-plan(step), gen-plan(step-ok), orchestre
+  - Déclencher si la demande mentionne : plan d'actions, planification, adaptation, answer, intègre dans le plan d'actions, met à jour (le plan d'actions), gen-plan(step), gen-plan (step) (variante espace — v3.51.0), gen-plan(step-ok), orchestre
   - Ne pas déclencher hors de ce périmètre (convention protocole, Task 28).
 ---
 
@@ -76,13 +76,13 @@ read_when:
 - `plan d'actions` — demande explicite de planification
 - « intègre dans le plan d'actions » — intégration d'une nouvelle demande dans le plan courant (E13, règle d'or n°3 — extension, jamais réécriture destructrice R2 ; déclencheur verbatim v3.17.2, directive propriétaire)
 - « met à jour (le plan d'actions) » — re-génération $FACON d'un NOUVEAU plan d'actions $FACON2 : consolidation de l'état vérifiable du plan courant (groupes terminés reportés avec preuves — statuts dérivés du disque : worklog, verdicts d'arbitres, livrables ; règle d'or n°5 — KO-L003) + restes-à-faire re-planifiés + nouvelles demandes (E13 intégrées à la consolidation) + re-estimation #token + answer key re-numérotée ; le NOUVEAU plan (fichier horodaté dans `download/`) devient la référence d'exécution, l'ancien est conservé (R2) ; chaîne E7-DISP complète (answer key, E8 horodatages couplés, R5, PLAN-AFFICHE) — VOIE DISTINCTE de « intègre dans le plan d'actions » (extension E13 du plan courant EN PLACE) (règle d'or n°3 — déclencheur verbatim v3.37.0, directive propriétaire 2026-11-07)
-- `gen-plan(step) : <instructions>` — enchaînement autonome des groupes séquentiels du plan d'actions, correct-work(groupe) après chaque groupe (max 2 rounds de correction), correct-work(projet) en fin de chaîne (v3.22.0) ; à l'ouverture de chaque groupe : vue d'évolution PLAN-AFFICHE (E7-DISP v3.36.0 — tous modes) ; **JAMAIS de validation du propriétaire pour passer aux étapes/groupes suivants (v3.45.0 — aucune porte, aucune pause : l'exécution enchaîne intégralement jusqu'à la clôture de la chaîne, seuls les verdicts mécaniques correct-work(groupe)/(projet) jalonnent la progression ; les portes de validation sont l'EXCLUSIVITÉ du mode step-ok)**
+- `gen-plan(step) : <instructions>` (variante espace « gen-plan (step) » reconnue — v3.51.0) — **garde d'entrée (v3.51.0) : sans plan courant valide ⇒ E1-E8 complet D'ABORD — plan E7 écrit `download/` + E7-DISP intégral AFFICHÉ (bloc récapitulatif au chat + fenêtre native + PLAN-AFFICHE au worklog + verdict E8) AVANT l'ouverture du premier groupe ; AUCUN groupe ne s'exécute tant que le plan n'a pas été affiché dans la session courante** ; puis enchaînement autonome des groupes séquentiels du plan d'actions, correct-work(groupe) après chaque groupe (max 2 rounds de correction), correct-work(projet) en fin de chaîne (v3.22.0) ; à l'ouverture de chaque groupe : vue d'évolution PLAN-AFFICHE (E7-DISP v3.36.0 — tous modes) ; **JAMAIS de validation du propriétaire pour passer aux étapes/groupes suivants (v3.45.0 — aucune porte, aucune pause : l'exécution enchaîne intégralement jusqu'à la clôture de la chaîne, seuls les verdicts mécaniques correct-work(groupe)/(projet) jalonnent la progression ; les portes de validation sont l'EXCLUSIVITÉ du mode step-ok)**
 - `gen-plan(step-ok) : <instructions>` — identique au mode step avec demande de confirmation du propriétaire avant chaque groupe — **SEUL mode à portes de validation (v3.45.0 : les modes step et NULL n'en demandent JAMAIS — hors step-ok, aucune validation n'est requise pour passer aux étapes suivantes)** (nom canonique v3.22.1) ; alias `step-confirm` (v3.22.0) et `step-confim` normalisés en `step-ok` (R4) ; **clause mode NULL** — toute invocation sans `<mode>` explicite (`gen-plan : <instructions>`, ex. « gen-plan : continue ») conserve le comportement antérieur à l'introduction des modes step/step-ok (v3.21.0) : intégration E13 ou exécution classique, sans portes de confirmation (directive propriétaire 2026-10-11) ; **chaîne de vérification par étape terminée (v3.44.0)** : chaque étape du plan d'actions terminée est vérifiée par `correct-work(livrables de l'étape, mode=CIBLE)` AVANT l'étape suivante — le statut `verified` de l'answer key est subordonné au verdict CIBLE (KO-L003) ; tout autre mode → clarification demandée, jamais d'invention de mode (R2)
 - `orchestre` — orchestration multi-agents
 - Toute demande impliquant plusieurs étapes séquentielles avec des livrables
 - `gen-plan:generate(<description>)` — génération d'un plan auto-exécutable
 
-## §0 — Contexte Système (SHARED v1.7.50)
+## §0 — Contexte Système (SHARED v1.7.51)
 
 > Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL
 > Conventions : kebab-case (dossiers/fichiers) | semver (versions) | #token (tags) | {{VARIABLE}} (variables) | @mon-ecosysteme/ (PMs) | @historique/ (archive documentaire des versions — R4 git mv byte-identité, R2 jamais éditer, jamais source d'installation KO-L003)
@@ -215,7 +215,7 @@ skills/gen-plan/
 │   # observation-patterns · regles-or · disciplines-mobilisation · protocoles-detailles · journal-versions
 └── evals/
     ├── evals.json                    # 9 evals
-    └── trigger_evals.json            # 15 cas
+    └── trigger_evals.json            # 16 cas
 ```
 
 ### §2.3 Auto-calibration E15
@@ -283,8 +283,7 @@ Tous les scripts générés en Python — aucun script shell, portabilité cross
 
 ### §5.5 Mode step — structure hiérarchique et état d'avancement (résumé — intégral : `references/protocoles-detailles.md`)
 
-**Couche d'organisation transverse (v3.25.0, tous modes — portes de confirmation EXCLUSIVES au mode step-ok, v3.45.0 : step et NULL n'en demandent JAMAIS)** : **groupe `G<k>`** (correct-work(groupe)) → **sous-groupes `SG<k>.<j>`** (lot 2-5 tâches) → **tâches `T<k>.<j>.<i>`** (tag #token) ; statuts dérivés du disque (KO-L003) : `[À FAIRE]`/`[EN COURS]`/`[TERMINÉ]`/`[BLOQUÉ]`/`[REPORTÉ]`, compteurs n/m ; cadence : fenêtre native au début, PLAN-AFFICHE + tableau à l'ouverture de groupe, mise à jour à chaque fin de groupe, tableau final + verdict à la clôture ; couche de LECTURE orthogonale, Graph Diamond dès preuve d'indépendance, groupes plats normalisés à l'ouverture (R6/R2).
+**Couche d'organisation transverse (v3.25.0, tous modes — portes de confirmation EXCLUSIVES au mode step-ok, v3.45.0 : step et NULL n'en demandent JAMAIS)** : **groupe `G<k>`** (correct-work(groupe)) → **sous-groupes `SG<k>.<j>`** (lot 2-5 tâches) → **tâches `T<k>.<j>.<i>`** (tag #token) ; statuts dérivés du disque (KO-L003) : `[À FAIRE]`/`[EN COURS]`/`[TERMINÉ]`/`[BLOQUÉ]`/`[REPORTÉ]`, compteurs n/m ; **garde d'entrée v3.51.0 : sans plan courant valide, E1-E8 complet + E7-DISP intégral AVANT l'ouverture du premier groupe — jamais d'exécution d'un plan non affiché dans la session courante (intégral : protocoles-detailles.md Extension v3.51.0)** ; cadence : fenêtre native au début, PLAN-AFFICHE + tableau à l'ouverture de groupe, mise à jour à chaque fin de groupe, tableau final + verdict à la clôture ; couche de LECTURE orthogonale, Graph Diamond dès preuve d'indépendance, groupes plats normalisés à l'ouverture (R6/R2).
 ### §5.6 Journal des versions (entrée courante — archive intégrale et mécanique de migration : `references/journal-versions.md`)
 
-- **v3.50.0 (2026-12-05, web-543e5547 — validation propriétaire P2-P8 : « je valide les prompts optimisés, puis applique P2–P8 aux formes installées (avec cascade KO-L004) »)** : **P2** SKILL.md < 30 Kio (entrée v3.49.0 migrée R4 `references/journal-versions.md` ; §1.16/§1.18/frontmatter condensés ; fusions R6 §1.2-§5 — 0 section supprimée ; table §1.2bis déplacée R1/R4 `references/protocoles-detailles.md` §hooks-patterns ; `used_at` retiré — usage §3 + KB) ; **P3** `--check --quiet` (rc + verdict ~30 tokens) ; **P4** by-pass « déjà-normalisé » (grammaire §A → C-D by-passées) ; **P5** contingences grille-token (reprise 300-800 / réinstallation ≈ 50 000) ; **P6** PM-INSTALL v1.11.0 < 40 Kio (doublons fusionnés, fast-path P1, lignage → §7, CORPUS_ATTENDU recalibré KO-L003) ; **P7** marqueur `verdict-installation.json` (certification écrit, garde `--marqueur` lit — preuve = certification ×2) ; **P8** normative installation-via-garde (SHARED §1.2/§3.2 + PM-INSTALL + §1.16). MINOR (additions + R6 — déclencheurs §A inchangés). Cascade KO-L004 : PM v3.50.0 généré mécaniquement + KB + PM v3.49.0 archivé @historique + ECO_SKILLS recalibré + ULTRA régénéré + sweep §0 + archive rescellée + certification ×2.
-- **v3.49.0 (résumé — intégrale migrée R4 : `references/journal-versions.md`)** : É1-INSTALL garde à TOUTE invocation + point d'entrée AMORÇABLE + réinstallation INDISPENSABLES ADAPTÉS (fermeture MINIMALE, INSTALLE-POUR-PLAN) + SEEDS-FIRST ; hook É5-DISCIPLINES (orchestration-disciplines v1.0.0) ; MINOR additions pures.
+- **v3.51.0 (2026-12-18, web-220878ed — suite 231, trace 1a2858844aba21c1 : « gen-plan (step) ne génère ou n'affiche pas son plan d'actions, trouve pourquoi et corrige ce problème »)** : **garde d'entrée du mode step** — sans plan courant valide ⇒ E1-E8 complet D'ABORD + E7-DISP intégral AFFICHÉ AVANT l'ouverture du premier groupe (jamais d'exécution d'un plan non affiché) ; variante espace « gen-plan (step) » reconnue (§A + §5.5 + description + read_when + Extension v3.51.0 + regles-or + evals 16 cas ; constat/RC1-RC2 : intégral protocoles-detailles.md ; v3.50.0 migrée R4 byte-identité references/journal-versions.md, résumé v3.49.0 retiré (alignement « entrée courante »). MINOR, additions pures (P2 respecté). Cascade KO-L004 : PM v3.51.0 + KB + @historique.
