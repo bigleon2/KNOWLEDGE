@@ -114,6 +114,26 @@
 **Anti-régression** : le sondage borné ne réduit JAMAIS la preuve mécanique (les vérifications comptent les MATCHES, pas les octets affichés — `-l` + `rg -c` suffisent aux comptages) ; il ne retarde pas non plus une lecture exigée par un verdict (l'exception 4 prime). Sa non-application reproduit le symptôme SG2.2 : plafond de sortie atteint, diagnostic perdu puis repris manuellement.
 
 
+### Extension v3.51.0 — garde d'entrée du mode step : génération et affichage du plan AVANT tout enchaînement
+
+**Directive propriétaire (2026-12-18, session web-220878ed, suite 231, trace 1a2858844aba21c1)** : « je viens de m'apercevoir que "gen-plan (step)" ne génère ou n'affiche pas son plan d'actions, trouve pourquoi et corrige ce problème ».
+
+**Constat mécanique (dérivation disque — KO-L003, règle d'or n°5)** : dernier fichier plan de `download/` daté du 2026-11-29 (`plan-task32-pendences-differes.md`) ; dernier marqueur PLAN-AFFICHE au worklog : Task 52 (2026-12-12) ; les suites 226 et 230, pourtant invoquées en mode step, n'ont produit NI plan NI affichage (aucun fichier plan, aucun bloc récapitulatif, aucune fenêtre native, aucun marqueur) — le symptôme déclaré est confirmé mécaniquement.
+
+**Causes racines (analyse RC)** :
+- **RC1 — faille de spécification** : le déclencheur §A step (« enchaînement autonome des groupes séquentiels du plan d'actions ») PRÉSUPPOSE un plan existant — aucune clause n'exigeait la génération E1-E8 préalable quand les `<instructions>` arrivent sans plan courant ; l'affichage E7-DISP n'était exigé qu'à la finalisation d'un plan créé (E7/E8/E13/re-génération/reprise), jamais comme condition d'ENTRÉE du mode step.
+- **RC2 — activation/routage** : dans les sessions fraîches (reprise par résumé de continuation), gen-plan n'est pas exposé par le routeur de skills de la plateforme (fichier présent sur disque, absent de la liste des skills invocables — constaté aussi pour gen-link et correct-work) : le protocole ne s'exécute que si l'agent lit `skills/gen-plan/SKILL.md` — ce que rien ne garantissait.
+
+**Correctif normatif (v3.51.0 — garde d'entrée, mode step et toute exécution à plan manquant)** :
+1. **Sans plan courant valide** (aucun fichier plan frais dans `download/`, ou plan périmé — fraîcheur L005/D012) : une invocation `gen-plan(step)` / `gen-plan (step)` (variante espace reconnue au même rang) portant des `<instructions>` exécute **E1-E8 complet D'ABORD** — plan E7 ÉCRIT dans `download/` (structure hiérarchique §5.5, answer key, horodatage) — puis **E7-DISP intégral AFFICHÉ** : bloc récapitulatif au chat (point 5) + fenêtre native ouverte (point 6) + marqueur PLAN-AFFICHE au worklog (R5) + verdict E8 aux horodatages couplés — **AVANT l'ouverture du premier groupe** ; l'enchaînement step démarre ensuite (correct-work(groupe) par groupe, correct-work(projet) en fin de chaîne — v3.22.0, inchangé).
+2. **Avec plan courant valide** : le plan est (re-)AFFICHÉ (E7-DISP intégral, affichage REJOUABLE v3.27.0 — jamais présumé) avant l'ouverture du premier groupe, puis enchaînement.
+3. **Invariant** : **AUCUN groupe du plan ne s'exécute tant que le plan n'a pas été affiché dans la session courante** — un plan non affiché ne s'exécute pas (extension mécanique de « un plan n'est réputé livré que si le propriétaire a PU le voir » — E7-DISP point 5 — à l'entrée du mode step).
+4. **Garde anti-dérive d'activation (RC2)** : toute invocation dont le texte porte `gen-plan` (mode explicite ou NULL) engage l'agent à LIRE la forme installée `skills/gen-plan/SKILL.md` AVANT d'exécuter — le protocole vit dans le fichier, jamais dans la seule mémoire de session (règle d'or n°7 : relire les clones/sauvegardes ; règle d'or n°5 : l'état du disque fait foi) ; l'arbitre `scripts/check_plan_protocol.py` (P1-P5) reste la garde bloquante de finalisation, et l'absence de fichier plan sur une exécution enchaînée est un FAIL de protocole (jamais un état normal).
+
+**Non-régression (R2)** : la garde d'entrée est ADDITIVE — les portes de validation restent l'EXCLUSIVITÉ du mode step-ok (v3.45.0), le mode step n'en demande JAMAIS, la chaîne correct-work(CIBLE)/(groupe)/(projet) est inchangée (v3.44.0/v3.22.0) ; les blocs R4 byte-identité de ce fichier ne sont pas modifiés (la présente extension s'ajoute hors blocs).
+
+---
+
 ### §hooks-patterns — Table intégrale des hooks patterns avancés (§1.2bis — déplacée R1/R4 byte-identité v3.50.0)
 
 > **Provenance (R4 byte-identité — re-curation R1 v3.50.0, validation propriétaire P2-P8 2026-12-05)** : table des 9 hooks + paragraphes E1-RES/E7-DISP déplacés VERBATIM depuis le SKILL.md gen-plan §1.2bis — jamais réédités, jamais dupliqués (le SKILL.md conserve un résumé opérationnel + le présent pointeur — progressive disclosure, précédent v3.39.0 contingences). SHA-256 du bloc déplacé : `b08ed3558cb82fe7f338b662b2ea233f33b0101e4595b8a027e48a53f00229db`.

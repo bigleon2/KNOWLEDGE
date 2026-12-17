@@ -20,6 +20,10 @@
     "should_trigger": true
   },
   {
+    "query": "gen-plan (step) : analyse ce skill et corrige ses failles (variante espace, instructions fraîches, aucun plan courant en cours).",
+    "should_trigger": true
+  },
+  {
     "query": "gen-plan(step-ok) : re-génère le plan d'actions puis enchaîne les groupes en demandant ma confirmation avant chacun.",
     "should_trigger": true
   },

@@ -1,6 +1,6 @@
 # PROMPT MAÎTRE — Pipeline d'installation de l'écosystème personnel
 
-Version : 1.10.11
+Version : 1.10.12
 Date : 2026-12-12
 Fusionne : INSTALL-ECOSYSTEME.md v1.0.0 (périmètre §A — supprimé, directive utilisateur « source d'installation unique »)
 Répare : le bloc CONTEXTE SYSTÈME embarqué, corrompu depuis le sync b13-r7-c (table dupliquée cassée, résolu par git @1519bbe)
@@ -12,7 +12,7 @@ Fonction héritée (SHARED §7) : ce pipeline applique la méthode prompt-engine
 > **FAST-PATH (P1 + P8 — validation propriétaire P2-P8, 2026-12-05)** : toute exécution de ce pipeline commence OBLIGATOIREMENT par `ensure-installed.py --check` — rc=0 → NO-OP immédiat : ne pas relire ce fichier au-delà de cet avertissement, répondre « écosystème prêt » (sortie courte `--quiet` ~30 tokens ; « à jour ? » en une lecture : `--marqueur`, P7) ; **P8** : pipeline JAMAIS exécuté en direct sans verdict de garde rc≠0 (SHARED §1.2/§3.2, gen-plan §1.16) — seuls un rc≠0 authentique ou une directive explicite (/R) ouvrent la voie complète (fermeture MINIMALE sinon — règle d'or n°9, trace 1a21e38435b96641).
 
 ---
-## ⚙️ CONTEXTE SYSTÈME (Extrait SHARED v1.7.50)
+## ⚙️ CONTEXTE SYSTÈME (Extrait SHARED v1.7.51)
 > **INSTRUCTION** : Ce bloc remplace la dépendance de lecture externe.
 
 ## §0 — Règle zéro (Contexte commun)
@@ -112,11 +112,11 @@ Note (recalibrage v1.1.0) : comptes et versions d'époque remplacés par des inv
 
 **Objet** : instantané explicite des PMs sources mobilisés aux étapes 3-6 (gen-plan, correct-work, clone-chat, refactor-guard — D009) et des fichiers de socle indispensables ; complète sans les remplacer les mécanismes dynamiques (dérivation « PM le plus récent » KO-L003 = mécanique de référence, garde R2) ; rafraîchi à chaque révision.
 
-### PMs sources des étapes 3-6 (dernières versions au 2026-12-05)
+### PMs sources des étapes 3-6 (dernières versions au 2026-12-18)
 
 | Famille | PM source explicite (dernière version du corpus) | Version skill cible | Étape |
 |---------|--------------------------------------------------|---------------------|-------|
-| gen-plan | `PROMPT-MAITRE-GEN-PLAN-v3.50.0.md` | gen-plan v3.50.0 | 3 |
+| gen-plan | `PROMPT-MAITRE-GEN-PLAN-v3.51.0.md` | gen-plan v3.51.0 | 3 |
 | correct-work | `PROMPT-MAITRE-CORRECT-WORK-v2.12.2.md` | correct-work v2.12.2 | 4 |
 | clone-chat | `PROMPT-MAITRE-CLONE-CHAT-v2.3.2.md` | clone-chat v2.3.2 | 5 |
 | refactor-guard | `PROMPT-MAITRE-REFACTOR-GUARD-v1.8.2.md` | refactor-guard v1.8.2 | 6 |
@@ -216,6 +216,7 @@ Contrôle mécanique (v1.9.0, Task 49) : (a) 0 `PROMPT-MAITRE-*` sous `skills/<s
 
 | Version | Date | Changements |
 |---------|------|-------------|
+| v1.10.12 | 2026-12-18 | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : gen-plan v3.50.0→v3.51.0 ; recalibrage croisé : SHARED v1.7.51 (§6.1), §2ter, §A.3 |
 | v1.10.11 | 2026-12-12 | Résorption S4 PMI9 (Task 47 / suite 210, directive trace 1a266174098631f1) : les 3 références à l'outil d'installation minimale au chemin vivant de `scripts/` (§2bis outillage, §2bis Propriétés, §2ter socle) pointent désormais `scripts/_archive/task23-install-minimale.py` (outil archivé — manifeste `scripts/install-profile.json` inchangé, 0 référence morte) ; harnais Task 46 recalé et re-passé 17/17 PASS ×2 ; §A.3 instantané courant recalé |
 | v1.10.10 | 2026-12-05 | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : gen-plan v3.49.0→v3.50.0 ; recalibrage croisé : SHARED v1.7.50 (§6.1), §2ter, §A.3 |
 | v1.10.9 | 2026-11-29 | KO-L004 mécanique : clone-chat v2.0.2→v2.3.2 ; SHARED v1.7.48 (§6.1), §2ter, §A.3 |
@@ -297,7 +298,7 @@ Note P4 (recalibrée v1.7.0) : les SKILL.md + références des 4 familles (gen-p
 ### §A.3 Registre KB cible (14 entrées d'époque + 6 extensions v1.7.0)
 Règle de version (v1.1.0, anti-drift) : la version de chaque entrée est celle du PM le plus récent du corpus au moment de l'installation (dérivation dynamique — KO-L003) ; les versions figées d'époque ci-dessous sont des instantanés historiques.
 
-Instantané courant (v1.10.11, 2026-12-12) : gen-plan v3.50.0 · correct-work v2.12.2 · clone-chat v2.3.2 · refactor-guard v1.8.2 — cf. §2ter.
+Instantané courant (v1.10.12, 2026-12-18) : gen-plan v3.51.0 · correct-work v2.12.2 · clone-chat v2.3.2 · refactor-guard v1.8.2 — cf. §2ter.
 
 | Entrée KNOWLEDGE.md | Version d'époque |
 |---------------------|------------------|
