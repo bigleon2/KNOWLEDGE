@@ -1,0 +1,67 @@
+=== PASS 1 (artefacts générés, date 2026-12-18) ===
+snippet testé      : /home/z/my-project/download/gen-link-snippet-v3-11059801.js
+bookmarklet testé  : /home/z/my-project/download/gen-link-bookmarklet-v3-11059801.url.txt
+chat_id de repli détecté : 11059801-f545-4b90-993f-ee8388b25b2b
+
+[PASS] T1 chemin nominal — POST POST /api/v1/chats/11059801-f545-4b90-993f-ee8388b25b2b/share
+[PASS] T2 repli JWT localStorage — jeton trouvé par balayage eyJ*
+[PASS] T3 jeton absent — erreur console + boîte alert, 0 fetch
+[PASS] T4 token non-JWT -> repli + champ shareId camelCase — balayage puis extraction camelCase
+[PASS] T5 échec API 403 — branche erreur + conseil session expirée + boîte
+[PASS] T6 id court -> repli id discussion — POST sur 11059801-f545-4b90-993f-ee8388b25b2b
+[PASS] T7 réponse imbriquée chat.share_id — extraction imbriquée
+[PASS] T8 syntaxe node --check — parse Node OK
+[PASS] T9 boîte copiable prompt() — URL présélectionnée + id affiché
+[PASS] B1 bookmarklet préfixe javascript: — 3881 caractères
+[PASS] B2 bookmarklet décodage -> syntaxe Node — decodeURIComponent + node --check
+[PASS] B3 bookmarklet repli chat_id — repli 11059801-f545-4b90-993f-ee8388b25b2b présent dans le coeur décodé
+[PASS] B4 bookmarklet route POST share — POST /api/v1/chats/{id}/share présent
+[PASS] B5 bookmarklet boîte copiable prompt( — affichage prompt() copiable présent
+
+VERDICT GLOBAL : PASS (14/14)
+
+=== PASS 2 (idempotence) ===
+snippet testé      : /home/z/my-project/download/gen-link-snippet-v3-11059801.js
+bookmarklet testé  : /home/z/my-project/download/gen-link-bookmarklet-v3-11059801.url.txt
+chat_id de repli détecté : 11059801-f545-4b90-993f-ee8388b25b2b
+
+[PASS] T1 chemin nominal — POST POST /api/v1/chats/11059801-f545-4b90-993f-ee8388b25b2b/share
+[PASS] T2 repli JWT localStorage — jeton trouvé par balayage eyJ*
+[PASS] T3 jeton absent — erreur console + boîte alert, 0 fetch
+[PASS] T4 token non-JWT -> repli + champ shareId camelCase — balayage puis extraction camelCase
+[PASS] T5 échec API 403 — branche erreur + conseil session expirée + boîte
+[PASS] T6 id court -> repli id discussion — POST sur 11059801-f545-4b90-993f-ee8388b25b2b
+[PASS] T7 réponse imbriquée chat.share_id — extraction imbriquée
+[PASS] T8 syntaxe node --check — parse Node OK
+[PASS] T9 boîte copiable prompt() — URL présélectionnée + id affiché
+[PASS] B1 bookmarklet préfixe javascript: — 3881 caractères
+[PASS] B2 bookmarklet décodage -> syntaxe Node — decodeURIComponent + node --check
+[PASS] B3 bookmarklet repli chat_id — repli 11059801-f545-4b90-993f-ee8388b25b2b présent dans le coeur décodé
+[PASS] B4 bookmarklet route POST share — POST /api/v1/chats/{id}/share présent
+[PASS] B5 bookmarklet boîte copiable prompt( — affichage prompt() copiable présent
+
+VERDICT GLOBAL : PASS (14/14)
+
+=== PASS 3 (références du skill, défauts) ===
+snippet testé      : /home/z/my-project/skills/gen-link/references/zai-share-snippet.js
+bookmarklet testé  : /home/z/my-project/skills/gen-link/references/zai-share-bookmarklet.txt
+chat_id de repli détecté : 11059801-f545-4b90-993f-ee8388b25b2b
+
+[PASS] T1 chemin nominal — POST POST /api/v1/chats/11059801-f545-4b90-993f-ee8388b25b2b/share
+[PASS] T2 repli JWT localStorage — jeton trouvé par balayage eyJ*
+[PASS] T3 jeton absent — erreur console + boîte alert, 0 fetch
+[PASS] T4 token non-JWT -> repli + champ shareId camelCase — balayage puis extraction camelCase
+[PASS] T5 échec API 403 — branche erreur + conseil session expirée + boîte
+[PASS] T6 id court -> repli id discussion — POST sur 11059801-f545-4b90-993f-ee8388b25b2b
+[PASS] T7 réponse imbriquée chat.share_id — extraction imbriquée
+[PASS] T8 syntaxe node --check — parse Node OK
+[PASS] T9 boîte copiable prompt() — URL présélectionnée + id affiché
+[PASS] B1 bookmarklet préfixe javascript: — 3881 caractères
+[PASS] B2 bookmarklet décodage -> syntaxe Node — decodeURIComponent + node --check
+[PASS] B3 bookmarklet repli chat_id — repli 11059801-f545-4b90-993f-ee8388b25b2b présent dans le coeur décodé
+[PASS] B4 bookmarklet route POST share — POST /api/v1/chats/{id}/share présent
+[PASS] B5 bookmarklet boîte copiable prompt( — affichage prompt() copiable présent
+
+VERDICT GLOBAL : PASS (14/14)
+
+RC pass1=0 pass2=0 pass3=0
