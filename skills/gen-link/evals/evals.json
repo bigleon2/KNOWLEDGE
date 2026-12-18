@@ -1,44 +1,68 @@
 {
   "skill_name": "gen-link",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "schema": "skill-creator v1.0.0 (references/schemas.md)",
-  "note": "Créé via le flux gen-plan trace 1a26e05e3a0d85b9 (Task 58 / suite 223). 6 evals couvrant : génération standard, chat_id personnalisé, idempotence, harnais 8/8 obligatoire, garde anti-erreur d'ouverture (racine 2026-12-13), dépannage 401/403.",
+  "note": "v2.1.0 via le flux gen-plan trace 1a2857b404f1e5f1 (suite 230, 2026-12-18) : preuve réelle du favori (capture n°4 — share_id 3af38d5c-019a-472a-bce1-ec6d7030fd09) + tests fonctionnels étendus → corrections auto-copie presse-papiers + délai d'attente 15 s. 10 evals couvrant : génération 3 artefacts v4, chat_id personnalisé, idempotence, harnais 21/21 obligatoire, garde anti-erreur d'ouverture, dépannage 401/403, installation bookmarklet unique, capture SyntaxError phrase, auto-copie, délai dépassé.",
   "evals": [
     {
       "id": 1,
-      "name": "GL-génération-standard — snippet + procédure avec chat_id session",
-      "prompt": "Fournis-moi rapidement le lien de partage de cette discussion Z.ai",
-      "expected_output": "Exécution du script generer-lien-partage.py avec le chat_id de session ; 2 artefacts écrits dans download/ hôte (gen-link-snippet-<chat8>.js + gen-link-procedure-<chat8>.md) ; selftest 6/6 PASS ; harnais 8/8 PASS ×2 ; lien final attendu https://chat.z.ai/s/<share_id> expliqué."
+      "name": "GL-génération-standard — kit 3 artefacts avec chat_id de session",
+      "prompt": "gen-link : donne-moi le lien de partage de cette discussion",
+      "expected_output": "Exécution de generer-lien-partage.py avec le chat_id gateway ; 3 artefacts écrits dans download/ hôte (gen-link-bookmarklet-v4-<chat8>.url.txt + gen-link-snippet-v4-<chat8>.js + gen-link-installation-v4-<chat8>.md) ; selftest 8/8 PASS ; harnais 21/21 PASS ×2 ; réponse = installation unique du favori puis 1 clic par discussion, boîte copiable + auto-copie."
     },
     {
       "id": 2,
       "name": "GL-chat-id-personnalisé — autre discussion",
       "prompt": "Je veux le lien de partage de la discussion dont l'URL est chat.z.ai/c/abcd1234-0000-0000-0000-000000000000",
-      "expected_output": "generer-lien-partage.py --chat-id abcd1234-0000-0000-0000-000000000000 ; le snippet généré porte ce chat_id en repli (2 occurrences : commentaire + garde id court) ; artefacts nommés gen-link-snippet-abcd1234.js et gen-link-procedure-abcd1234.md."
+      "expected_output": "generer-lien-partage.py --chat-id abcd1234-0000-0000-0000-000000000000 ; le snippet et le bookmarklet générés portent ce chat_id en repli ; artefacts nommés gen-link-*-abcd1234.* ; l'id de repli est AFFICHÉ dans la boîte prompt (transparence, jamais silencieux)."
     },
     {
       "id": 3,
       "name": "GL-idempotence — rejeu ×2 à octets identiques",
-      "prompt": "Régénère le lien de partage une seconde fois",
-      "expected_output": "Deux exécutions consécutives du générateur produisent des octets identiques (check C5 du selftest et vérification sha256 des 2 artefacts) — 0 duplication, 0 dérive."
+      "prompt": "Régénère le kit de partage une seconde fois",
+      "expected_output": "Deux exécutions consécutives du générateur produisent des octets identiques sur les 3 artefacts (check C5 du selftest + sha256) — 0 duplication, 0 dérive."
     },
     {
       "id": 4,
       "name": "GL-harnais-obligatoire — validation avant livraison",
-      "prompt": "Génère le lien de partage et assure-toi qu'il fonctionne",
-      "expected_output": "Harnais test-gen-link-harnais.js exécuté sur le snippet généré AVANT livraison : 8/8 PASS ×2 (T1 nominal, T2 repli JWT, T3 jeton absent, T4 camelCase, T5 403, T6 id court, T7 imbriqué, T8 syntaxe) ; verdict consigné dans download/gen-link-harnais-<chat8>.txt ; aucune livraison sans harnais PASS."
+      "prompt": "Génère le kit de partage et assure-toi qu'il fonctionne",
+      "expected_output": "Harnais v3 exécuté AVANT livraison sur le snippet ET le bookmarklet générés : 21/21 PASS ×2 (T1-T14 snippet + B1-B7 bookmarklet, auto-copie, délai 15 s et boîte copiable compris) ; verdict consigné dans download/gen-link-harnais-v4-<chat8>.txt ; aucune livraison sans harnais PASS."
     },
     {
       "id": 5,
       "name": "GL-garde-anti-erreur-ouverture — artefacts visibles côté hôte",
-      "prompt": "Pourquoi le rapport de test du lien de partage donnait une erreur à l'ouverture ?",
-      "expected_output": "Cause racine 2026-12-13 : artefact livré uniquement côté dépôt (KNOWLEDGE-repo/download/) sans copie dans download/ hôte — non ouvrable par le propriétaire. Le skill encode le garde : chaque artefact doit exister dans /home/z/my-project/download/ avant fin de tour, vérifié par ls download/gen-link-*."
+      "prompt": "Pourquoi le rapport du lien de partage donnait une erreur à l'ouverture ?",
+      "expected_output": "Cause racine 2026-12-13 : artefact livré uniquement côté dépôt sans copie dans download/ hôte — non ouvrable par le propriétaire. Le skill encode le garde : chaque artefact doit exister dans /home/z/my-project/download/ avant fin de tour, vérifié par ls download/gen-link-*."
     },
     {
       "id": 6,
       "name": "GL-dépannage-401-403 — session expirée",
-      "prompt": "Le snippet m'affiche Échec API 401 quand je le colle dans la console",
-      "expected_output": "Diagnostic = jeton de session expiré ; instruction = recharger la page chat.z.ai (F5), se reconnecter si besoin, réexécuter le bloc complet ; rappel que P3 des sondes live (suite 222) reproduit exactement ce cas avec un jeton invalide."
+      "prompt": "Le favori gen-link m'affiche échec API 401 quand je clique",
+      "expected_output": "Diagnostic = jeton de session expiré ; instruction = recharger la page chat.z.ai (F5), se reconnecter si besoin, re-cliquer le favori ; rappel que P3 des sondes live (suite 222) reproduit ce cas avec un jeton invalide (401/403)."
+    },
+    {
+      "id": 7,
+      "name": "GL-installation-bookmarklet — installation unique puis 1 clic",
+      "prompt": "Comment j'utilise gen-link au quotidien ?",
+      "expected_output": "Installation UNE fois (30 s) : copier la ligne javascript: du fichier gen-link-bookmarklet-v4-<chat8>.url.txt → Ctrl+Maj+B → clic droit barre de favoris → Ajouter un favori → nom gen-link → coller l'URL → Enregistrer. Ensuite, par discussion : ouvrir la discussion sur chat.z.ai → 1 clic sur le favori → boîte LIEN DE PARTAGE avec URL présélectionnée → lien déjà copié dans le presse-papiers quand l'auto-copie a réussi, Ctrl+C sinon. Preuve réelle : capture n°4 (suite 230)."
+    },
+    {
+      "id": 8,
+      "name": "GL-capture-syntaxerror — diagnostic phrase anti-collage",
+      "prompt": "J'ai tapé autoriser le collage dans la console et j'ai encore SyntaxError Unexpected identifier",
+      "expected_output": "Diagnostic = garde self-XSS Edge non fiable (phrase FR refusée comme la phrase EN, exécutée comme JS — 3 échecs suites 225/227/228) ; instruction = ne plus utiliser la console : voies du skill v2.1.0 (favori gen-link 1 clic, ou Extraits DevTools) qui ne passent jamais par le collage en console."
+    },
+    {
+      "id": 9,
+      "name": "GL-auto-copie — lien déjà dans le presse-papiers",
+      "prompt": "Le favori m'affiche déjà copié au lieu de Ctrl+C pour copier, c'est normal ?",
+      "expected_output": "Oui : v2.1.0 auto-copie le lien dans le presse-papiers quand le navigateur l'autorise (writeText meilleur effort) — la boîte reste affichée comme confirmation (URL présélectionnée, Ctrl+C si besoin, Annuler ferme). Si le navigateur refuse (rare), le message classique Ctrl+C s'affiche : aucun impact fonctionnel."
+    },
+    {
+      "id": 10,
+      "name": "GL-délai-dépassé — serveur muet, pas de blocage",
+      "prompt": "J'ai cliqué le favori gen-link et rien ne se passe depuis longtemps",
+      "expected_output": "Diagnostic = serveur muet ou connexion coupée ; comportement v2.1.0 : délai d'attente 15 s par essai (AbortController), 2 relances automatiques, puis boîte visible « échec API 0 » — jamais de blocage indéfini silencieux. Instruction : vérifier la connexion, réessayer plus tard (tableau de dépannage du guide, ligne « échec API 0 »)."
     }
   ]
 }

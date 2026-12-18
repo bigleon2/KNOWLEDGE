@@ -1,6 +1,18 @@
 [
   {
+    "query": "gen-link",
+    "should_trigger": true
+  },
+  {
     "query": "donne-moi le lien de partage de cette discussion z.ai",
+    "should_trigger": true
+  },
+  {
+    "query": "génère le lien de partage de la discussion en cours",
+    "should_trigger": true
+  },
+  {
+    "query": "je veux une URL partageable de cette conversation z.ai pour mon collègue",
     "should_trigger": true
   },
   {
@@ -8,7 +20,7 @@
     "should_trigger": true
   },
   {
-    "query": "je veux une URL partageable de cette conversation z.ai pour mon collègue",
+    "query": "installe-moi le favori gen-link pour partager en un clic",
     "should_trigger": true
   },
   {

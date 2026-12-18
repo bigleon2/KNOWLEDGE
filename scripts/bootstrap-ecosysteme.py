@@ -22,6 +22,17 @@ SKILL.md installés sur le SHARED vivant, extinction de la classe récidive
 « §0 STALE » réinjectée par la plateforme, Tasks 11-12 : asr/llm/tts/vlm/
 mise-en-page → FAIL certification 59/60).
 
+v1.10.8 (suite 233, session web-220878ed — correctifs structurels
+FL-1+FL-2) : étape 0 SEEDS-FIRST (`etape0_seeds()` — exécuteurs du bootstrap
+eux-mêmes, 3 seeds KB/gen-plan/correct-work et corpus @mon-ecosysteme
+matérialisés repo→hôte AVANT dry-run/sweep/certification : fermeture de
+l'œuf-poule documenté suite 232 « l'exécuteur exige le corpus déjà présent » ;
+copie conditionnelle sha256 — no-op si identique, idempotent ×2, union sans
+suppression R2/R4) + préflight NON destructif (git stash --include-untracked
+remplace reset --hard : le travail non committé du dépôt reste récupérable au
+stash au lieu d'être détruit — FL-2 suite 233, destruction réelle de la sync
+gen-link v2.1.0 constatée et journalisée).
+
 Orchestration R4 : exécute les EXÉCUTANTS CANONIQUES existants par
 sous-processus et agrège leurs verdicts — ne duplique aucune logique de
 verdict, n'écrit aucune correction propre, ne modifie ni le pipeline ni les
@@ -54,6 +65,7 @@ seulement côté hôte est écrasé par le sync union à l'étape installation.
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -120,6 +132,69 @@ def _verdict(etapes):
     return "ECHEC"
 
 
+# ÉTAPE 0 — SEEDS-FIRST (v1.10.8, FL-1 suite 233) : exécuteurs du bootstrap
+# eux-mêmes + 3 seeds + corpus matérialisés repo→hôte AVANT dry-run/sweep/
+# certification — fermeture de l'œuf-poule documenté suite 232 (l'exécuteur
+# exige le corpus déjà présent). Copie conditionnelle sha256 (no-op si
+# identique — idempotent ×2), union sans suppression (R2/R4 : formes
+# certifiées du dépôt, jamais rétrogradées).
+SEEDS = (
+    "scripts/ensure-installed.py",
+    "scripts/sweep-entetes-shared.py",
+    "scripts/certification-complete.py",
+    "skills/KNOWLEDGE.md",
+    "skills/gen-plan/SKILL.md",
+    "skills/gen-plan/scripts/ensure-installed.py",
+    "skills/gen-plan/scripts/check_plan_protocol.py",
+    "skills/gen-plan/scripts/routage-skills-agents.py",
+    "skills/correct-work/SKILL.md",
+    "skills/correct-work/scripts/verify-correct-work.py",
+)
+
+
+def _sha256_fichier(chemin):
+    import hashlib
+    h = hashlib.sha256()
+    with open(chemin, "rb") as f:
+        for bloc in iter(lambda: f.read(65536), b""):
+            h.update(bloc)
+    return h.hexdigest()
+
+
+def etape0_seeds():
+    """Étape 0 seeds-first — matérialise exécuteurs + seeds + corpus repo→hôte.
+
+    Retourne (statut, detail) : OK si 0 copie (hôte déjà conforme), RÉPARÉ si
+    N fichiers matérialisés, ECHEC si le dépôt ne porte pas les seeds."""
+    copies = []
+    manquants_depot = [s for s in SEEDS if not (REPO / s).is_file()]
+    if manquants_depot:
+        return "ECHEC", "seeds absents du dépôt : %s" % manquants_depot[:3]
+    for s in SEEDS:
+        src, dst = REPO / s, HOST / s
+        if dst.is_file() and _sha256_fichier(src) == _sha256_fichier(dst):
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        copies.append(s)
+    corpus_src = REPO / "skills" / "@mon-ecosysteme"
+    if corpus_src.is_dir():
+        for src in sorted(corpus_src.rglob("*")):
+            if not src.is_file():
+                continue
+            rel = src.relative_to(REPO)
+            dst = HOST / rel
+            if dst.is_file() and _sha256_fichier(src) == _sha256_fichier(dst):
+                continue
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            copies.append(str(rel))
+    if copies:
+        return "RÉPARÉ", "%d fichier(s) matérialisés repo→hôte (ex. %s)" % (
+            len(copies), copies[0])
+    return "OK", "0 copie — exécuteurs, seeds et corpus déjà présents (idempotent)"
+
+
 def bootstrap():
     """Séquence canonique consolidée — 1 commande, 1 tour agent."""
     etapes = []
@@ -127,6 +202,12 @@ def bootstrap():
 
     def _etape(nom, statut, detail=""):
         etapes.append({"etape": nom, "statut": statut, "detail": str(detail)[:300]})
+
+    # 0 — SEEDS-FIRST (v1.10.8, FL-1 : œuf-poule fermé — exécuteurs du
+    #     bootstrap, 3 seeds et corpus matérialisés repo→hôte AVANT les
+    #     étapes qui les exigent)
+    st0, det0 = etape0_seeds()
+    _etape("0-seeds-first", st0, det0)
 
     # 1 — Préflight git dépôt (réparation dérive contenu si besoin — reset --hard
     #     LOCAL uniquement, fetch ANONYME : 0 exposition de jeton ; v1.10.7 C3 :
@@ -155,9 +236,14 @@ def bootstrap():
         _etape("preflight-git", "ECHEC", st["stderr"])
     elif st["stdout"].strip():
         nb = len(st["stdout"].splitlines())
-        rr = _run(["git", "reset", "--hard", "HEAD"], cwd=REPO)
+        # v1.10.8 (FL-2, suite 233) : réparation NON destructrice — git
+        #     stash au lieu de reset --hard (le travail non committé du dépôt
+        #     reste récupérable ; le reset --hard a détruit la sync gen-link
+        #     v2.1.0 en conditions réelles — journal-fails suite 233)
+        rr = _run(["git", "stash", "push", "--include-untracked",
+                   "-m", f"bootstrap-preflight {_maintenant()}"], cwd=REPO)
         _etape("preflight-git", "RÉPARÉ" if rr["rc"] == 0 else "ECHEC",
-               f"dérive {nb} fichiers — reset --hard LOCAL{divergence}")
+               f"dérive {nb} fichiers — stash LOCAL (récupérable){divergence}")
     else:
         _etape("preflight-git", "PROPRE", f"0 porcelain{divergence}")
 
@@ -236,7 +322,8 @@ def bootstrap():
         "commandes": 1,
         "tours": 1,
         "etapes": etapes,
-        "garanties_couvertes": ["préflight git dépôt (core.fileMode false + divergence v1.10.7)",
+        "garanties_couvertes": ["étape 0 seeds-first (v1.10.8 — exécuteurs+seeds+corpus repo→hôte)",
+                                "préflight git dépôt (core.fileMode false + divergence v1.10.7, stash non destructif)",
                                 "dry-run lecture seule",
                                 "installation canonique + rescellement v2.3",
                                 "sweep §0 alignement SHARED vivant (v1.10.7)",
@@ -291,6 +378,9 @@ def selftest() -> int:
                    json.dumps({"verdict_global": "INSTALLE", "etapes": []},
                               ensure_ascii=False) is not None))
 
+    # T6 : seeds-first (v1.10.8) — 10 seeds déclarés et présents côté dépôt
+    checks.append((f"seeds-first : {len(SEEDS)} seeds présents dans le dépôt",
+                   len(SEEDS) == 10 and all((REPO / s).is_file() for s in SEEDS)))
     ok = all(o for _, o in checks)
     for nom, ok_c in checks:
         print(f"  [{'PASS' if ok_c else 'FAIL'}] {nom}")
