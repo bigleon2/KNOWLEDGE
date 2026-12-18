@@ -1,6 +1,6 @@
 ---
 name: gen-plan
-version: 3.51.0
+version: 3.52.0
 category: ecosystem
 language: fr
 tags:
@@ -10,26 +10,6 @@ tags:
   - auto-calibration
   - ecosystem
 description: >
-  Skill de planification de tâches pour assistant IA — 4 modes (M1-M4), 15 étapes (E1-E15),
-  classification Type 1-4, tagging #token, Python uniquement (N3), progressive disclosure R1,
-  glossaire alias-eco inline $FACON/$FACON2 (§A), déclencheurs verbatim
-  « intègre dans le plan d'actions » (E13) et « met à jour » (re-génération), mode step
-  SANS AUCUNE validation du propriétaire (seul step-ok en demande), correct-work(CIBLE)
-  par étape terminée (v3.44.0), règle FAIL-CLOSE §1.18 (v3.48.0), garde É1-INSTALL à
-  TOUTE invocation (v3.49.0 — fermeture MINIMALE, INSTALLE-POUR-PLAN), É1-PROMPT-GATEWAY
-  by-pass « déjà-normalisé » (v3.50.0), É5-ROUTAGE + porte agents COMPLEXE >= 2/5 (§1.17),
-  É5-DISCIPLINES (v3.49.0), P2-P8 (v3.50.0) — lignage : references/journal-versions.md.
-  Skill de planification de tâches pour assistant IA — 4 modes (M1-M4), 15 étapes (E1-E15),
-  classification Type 1-4, tagging #token, scripts Python uniquement (N3),
-  progressive disclosure R1 (résumés inline, intégral en references/), glossaire alias-eco
-  inline $FACON/$FACON2 (§A), déclencheurs verbatim « intègre dans le plan d'actions » (E13)
-  et « met à jour » (re-génération), mode step SANS AUCUNE validation du propriétaire
-  (seul step-ok en demande), correct-work(CIBLE) par étape terminée (v3.44.0),
-  règle FAIL-CLOSE §1.18 (v3.48.0), garde É1-INSTALL à TOUTE invocation (v3.49.0 —
-  réinstallation INDISPENSABLES ADAPTÉS au plan, fermeture MINIMALE, INSTALLE-POUR-PLAN),
-  É1-PROMPT-GATEWAY by-pass « déjà-normalisé » (v3.50.0), É5-ROUTAGE + porte agents
-  COMPLEXE >= 2/5 (§1.17), É5-DISCIPLINES (v3.49.0), P2-P8 économie tokens (v3.50.0) —
-  lignage : references/journal-versions.md.
   Skill de planification de tâches pour assistant IA — 4 modes (M1-M4), 15 étapes (E1-E15),
   classification Type 1-4, tagging #token, scripts Python uniquement (N3),
   progressive disclosure R1 (résumés inline, intégraux en references/ à la demande),
@@ -44,6 +24,7 @@ description: >
   P2-P8 économie tokens (v3.50.0 : --quiet, contingences grille, PM-INSTALL < 40 Kio,
   marqueur certification, installation-via-garde normative) ; garde d'entrée mode step (v3.51.0 — sans plan courant : E1-E8 + affichage E7-DISP intégral AVANT tout enchaînement ; variante « gen-plan (step) » espace reconnue) — détails de lignage :
   references/journal-versions.md.
+
 dependencies:
   - skill: correct-work
     version: ">=2.4.0"
@@ -286,4 +267,5 @@ Tous les scripts générés en Python — aucun script shell, portabilité cross
 **Couche d'organisation transverse (v3.25.0, tous modes — portes de confirmation EXCLUSIVES au mode step-ok, v3.45.0 : step et NULL n'en demandent JAMAIS)** : **groupe `G<k>`** (correct-work(groupe)) → **sous-groupes `SG<k>.<j>`** (lot 2-5 tâches) → **tâches `T<k>.<j>.<i>`** (tag #token) ; statuts dérivés du disque (KO-L003) : `[À FAIRE]`/`[EN COURS]`/`[TERMINÉ]`/`[BLOQUÉ]`/`[REPORTÉ]`, compteurs n/m ; **garde d'entrée v3.51.0 : sans plan courant valide, E1-E8 complet + E7-DISP intégral AVANT l'ouverture du premier groupe — jamais d'exécution d'un plan non affiché dans la session courante (intégral : protocoles-detailles.md Extension v3.51.0)** ; cadence : fenêtre native au début, PLAN-AFFICHE + tableau à l'ouverture de groupe, mise à jour à chaque fin de groupe, tableau final + verdict à la clôture ; couche de LECTURE orthogonale, Graph Diamond dès preuve d'indépendance, groupes plats normalisés à l'ouverture (R6/R2).
 ### §5.6 Journal des versions (entrée courante — archive intégrale et mécanique de migration : `references/journal-versions.md`)
 
-- **v3.51.0 (2026-12-18, web-220878ed — suite 231, trace 1a2858844aba21c1 : « gen-plan (step) ne génère ou n'affiche pas son plan d'actions, trouve pourquoi et corrige ce problème »)** : **garde d'entrée du mode step** — sans plan courant valide ⇒ E1-E8 complet D'ABORD + E7-DISP intégral AFFICHÉ AVANT l'ouverture du premier groupe (jamais d'exécution d'un plan non affiché) ; variante espace « gen-plan (step) » reconnue (§A + §5.5 + description + read_when + Extension v3.51.0 + regles-or + evals 16 cas ; constat/RC1-RC2 : intégral protocoles-detailles.md ; v3.50.0 migrée R4 byte-identité references/journal-versions.md, résumé v3.49.0 retiré (alignement « entrée courante »). MINOR, additions pures (P2 respecté). Cascade KO-L004 : PM v3.51.0 + KB + @historique.
+- **v3.52.0 (2026-12-18, web-220878ed — suite 232, trace 1a2899f709bbce45 : tests fonctionnels « gen-plan (step) » + optimisation des performances)** : **déduplication perf de la description frontmatter** — 3 copies historiques de la phrase d'ouverture (v3.48+/v3.49+/v3.50+, 1 765 octets dupliqués lus à chaque exposition du skill par le routeur) remplacées par la copie canonique v3.51.0 unique ; SKILL.md 30 695 → 28 930 octets (−5,8 %, marge P2 25 → 1 790 octets) ; premier test in vivo de la garde d'entrée v3.51.0 exécuté en réel ce tour (plan généré download/ + E7-DISP affiché AVANT l'ouverture du premier groupe — E8 PASS P1-P5) ; faille FL-1 documentée (amnésie profil hôte gen-plan/correct-work/KB absents → réinstallation PM INSTALL voie directe miroir ; chaîne bootstrap consolidé ÉCHEC quand le corpus est absent — œuf-poule, correctif structurel proposé). MINOR (P2) — addition pure par déduplication, aucune sémantique modifiée, déclencheurs §A inchangés (non-régression) ; lignage intégral : references/journal-versions.md.
+
