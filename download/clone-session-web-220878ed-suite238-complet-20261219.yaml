@@ -1,0 +1,68 @@
+meta:
+  session_id: web-220878ed-c362-40f9-b12a-5aa08335c14d
+  chat_id: 11059801-f545-4b90-993f-ee8388b25b2b
+  channel: zai-web
+  trace: 1a28d278f6ab62d9
+  owner: bigleon2
+  source_md: clone-session-web-220878ed-suite238-complet-20261219.md
+  mode: ALL
+  date: 2026-12-19
+rule_zero:
+  langue: FRANÇAIS exclusif (règle d'or n°6)
+  reference_canonique: skills/X/SKILL.md installé, jamais le PM @mon-ecosysteme/
+  facon2: (cohérent, optimisé et fonctionnel)
+  lecon_suite_237: le mode ALL ne doit jamais perdre la table héritée des thèmes
+chronologie:
+  cache: suites 233-236 byte-stables depuis le complet suite 236 (§1.13)
+  sessions_delta:
+    - suite: 237
+      trace: 1a28d21629ccab5d
+      objet: verdict couverture (ALL) suite 236 (3 fautes) + delta 221-232 + index 10 thèmes + hérités commis + push 699e0abb
+    - suite: 238
+      trace: 1a28d278f6ab62d9
+      objet: clone-chat (ALL) avec leçon héritage — complet 19ᵉ + 4 deltas + index + YAML + vérificateur S1-S8
+artefacts:
+  principaux:
+    - clone-session-web-220878ed-suite238-complet-20261219.md (complet 19ᵉ)
+    - clone-session-web-220878ed-suite238-themes-index-20261219.md (index 10 thèmes)
+    - 4 deltas thématiques 20261219 (installation, gen-plan, chaine-push-pat, clone-chat-archivage)
+    - clone-session-web-220878ed-suite237-delta-suites221-232-20261219.md
+    - scripts/verifier-clones-suite238.py
+    - download/mon-ecosysteme_archive.zip (v2.5 scellée)
+decisions:
+  - regle_pat: pushes uniquement, jamais stockés ni affichés, re-jeu exact -X ours
+  - regle_all: un clone par thème de la table héritée — sans delta = écrasement à l'identique (SHA ×2)
+  - regle_cache: §1-§3 byte-stables pour sessions couvertes, delta worklog re-analysé, cache ne valide jamais
+  - regle_chemin: tout livrable propriétaire existe hôte ET dépôt (copies byte-identiques)
+  - differes: 0_DIFFERE_CORRECTABLE — propriétaire-seul n°3 Flowith, n°5 GIF
+drifts:
+  - avant: héritage KPS invisible dans l'index suite 236
+    apres: table 10 thèmes préservée (suites 237/238)
+  - avant: trou de couverture 221-232
+    apres: delta suite 237 (union ≡ 1-238)
+  - avant: pas de vérificateur dédié set ALL
+    apres: verifier-clones-suite238.py S1-S8 ×2
+instructions:
+  reprise_suite_238:
+    - garde É1-INSTALL + bootstrap --quiet (INSTALLE-REPARÉ/INSTALLE rc=0)
+    - arbitres fresh verify-correct-work 16/16 + task101 0_DIFFERE + integrity 122/122 + coherence PASS STRICT
+    - clonage selon index suite 238 (10 thèmes, carte de couverture)
+    - push PAT n°2 masqué + HEAD == origin/main
+    - différés propriétaire-seul listés honnêtement (n°3, n°5, pendance n°1)
+autoclone:
+  mode: ALL
+  themes:
+    - kps-conversion
+    - ecosysteme-gif-photo
+    - caches-semantiques
+    - installation-ecosysteme
+    - gen-plan-optimisation
+    - git-pendances
+    - clone-chat-archivage
+    - gen-plan-suite236
+    - chaine-push-pat
+    - gen-link-optimisation
+  index: clone-session-web-220878ed-suite238-themes-index-20261219.md
+chain:
+  precedent: clone-session-web-220878ed-suite236-complet-20261218.md
+  suivant: null
