@@ -1,0 +1,64 @@
+meta:
+  session_id: web-220878ed-c362-40f9-b12a-5aa08335c14d
+  chat_id: 11059801-f545-4b90-993f-ee8388b25b2b
+  channel: zai-web
+  trace: 1a28d0b1049e1f3d
+  owner: bigleon2
+  source_md: clone-session-web-220878ed-suite236-complet-20261218.md
+  mode: ALL
+  date: 2026-12-18
+rule_zero:
+  langue: FRANÇAIS exclusif (règle d'or n°6)
+  reference_canonique: skills/X/SKILL.md installé, jamais le PM @mon-ecosysteme/
+  facon2: (cohérent, optimisé et fonctionnel)
+chronologie:
+  sessions:
+    - suite: 233
+      trace: 1a289bc1c0924be5
+      objet: tests $FACON2 gen-plan v3.53.0 100% + gen-link 99% + FL-1/FL-2 bootstrap + PAT n°1 rejeté
+    - suite: 234
+      trace: 1a289d95849f9255
+      objet: re-test PAT n°1 401 sous 4 formes (jeton mort confirmé) — commit 70d0ee68
+    - suite: 235
+      trace: 1a28cff9b6b75a09
+      objet: PAT n°2 valide + push 20 commits + rescellement archive + arbitres verts — commit e3d2b310
+    - suite: 236
+      trace: 1a28d0683553b4d5
+      objet: PMs (no-op ×2 déterministe) + WARNs résorbés (0 WARN) + archive à re-sceller — G3-G5 restants
+artefacts:
+  principaux:
+    - skills/gen-plan/SKILL.md (v3.53.0)
+    - skills/gen-link/SKILL.md (v2.1.0, kit v4)
+    - skills/correct-work/SKILL.md (v2.12.2)
+    - skills/clone-chat/SKILL.md (v2.3.2)
+    - download/plan-suite236-20261218-pms-correctwork-warns.md
+    - download/mon-ecosysteme_archive.zip (à re-sceller)
+    - PMs corpus 4/4 COHERENT (SHARED v1.7.52, PM-INSTALL v1.10.13)
+decisions:
+  - regle_pat: pushes uniquement, jamais stockés ni affichés, re-jeu exact -X ours
+  - regle_archive: toute édition piliers -> rescellement v2.5 + re-verdicts
+  - warn_coherence: auto-références c==a ignorées par l'arbitre (patch suite 236)
+  - pms: régénération no-op par design quand SKILL.md v == PM v (preuve --check 4/4)
+  - differes: 0_DIFFERE_CORRECTABLE (Task 101/115) — propriétaire-seul n°3 Flowith, n°5 GIF
+drifts:
+  - avant: PAT n°1 mort / push bloqué
+    apres: PAT n°2 valide / main==origin/main=e3d2b310
+  - avant: 3 WARN coherence (suites 233-235)
+    apres: 0 WARN (1 FAIL archive temporaire en correction suite 236)
+instructions:
+  reprise_suite_236:
+    - python3 scripts/task-f5-seal-archive-v25.py (rc=0)
+    - re-verdicts ×2 coherence/integrity/cross/tool-routing
+    - python3 scripts/task101-scan-differes.py (0_DIFFERE_CORRECTABLE)
+    - python3 scripts/verify-correct-work.py (16/16)
+    - worklog suite 236 + commits atomiques + push PAT n°2 + main==origin/main
+autoclone:
+  mode: ALL
+  themes:
+    - gen-plan-suite236
+    - chaine-push-pat
+    - gen-link-optimisation
+  index: clone-session-web-220878ed-suite236-themes-index-20261218.md
+chain:
+  precedent: clone-session-web-220878ed-clone-theme-gen-plan-optimisation-20261213.md
+  suivant: null
