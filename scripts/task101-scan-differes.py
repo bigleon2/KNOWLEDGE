@@ -57,7 +57,8 @@ CODE_CORR_RX = re.compile(r"à corriger", re.IGNORECASE)
 
 RESORBE_RX = re.compile(
     r"ÉTEINT|ÉTEINTE|RÉSORBÉ|résorbé|fermé|FERMÉE|done|DONE|branché|éteinte|éteints"
-    r"|retiré|réparé|corrigé|régularisé|liquidé|clôturé|clôturés|clôturée",
+    r"|retiré|réparé|corrigé|régularisé|liquidé|clôturé|clôturés|clôturée|clôturées|FERMÉS|fermées"
+    r"|supplanté|supplantée|supplantation|ferme la pendance|FERMÉES",
     re.IGNORECASE,
 )
 
@@ -154,15 +155,30 @@ def scan_zone(path: Path, zone: str, only_tail: bool = False) -> list[dict]:
         return hits
     if only_tail:
         text = last_suites(text, 3)
-    for lineno, line in enumerate(text.splitlines(), 1):
+    lines = text.splitlines()
+    for lineno, line in enumerate(lines, 1):
         if MARKERS.search(line):
-            hits.append({
+            item = {
                 "zone": zone,
                 "fichier": path.name,
                 "ligne": lineno,
                 "extrait": line.strip()[:400],
                 "classe": classify(line, zone),
-            })
+            }
+            if item["classe"] == "OPEN" and zone == "VIVANTE" and path.name == "worklog.md":
+                # Re-croisement de clôture (suite 236) : une pendance consignée dans
+                # une entrée ANTÉRIEURE du worklog dont la clôture est attestée par
+                # une entrée ULTÉRIEURE (même clé + vocabulaire de clôture sur la
+                # même ligne) n'est pas un différé ouvert — classe RESORBE.
+                rest = "\n".join(lines[lineno:])
+                cles = re.findall(r"FL-\d+|PM v\d+\.\d+\.\d+|seeds-first|v\d+\.\d+\.\d+", line)
+                for cle in cles:
+                    later = [l for l in rest.splitlines() if cle in l and RESORBE_RX.search(l)]
+                    if later:
+                        item["cloture_later"] = True
+                        item["preuve_cloture"] = later[0].strip()[:200]
+                        break
+            hits.append(item)
     return hits
 
 
@@ -173,6 +189,12 @@ def adjudiquer(item: dict) -> str:
     if fichier.startswith("skills/"):
         fichier = fichier[len("skills/"):]
     parent = fichier.split("/")[0]
+    if item.get("cloture_later"):
+        return "RESORBE"             # clôture attestée par une entrée ultérieure du
+                                     # même worklog (re-croisement mécanique — suite 236 ;
+                                     # ex. « seeds-first proposé en pendance » [suite 232]
+                                     # fermé par « FL-1/FL-2 corrigées, journalisées
+                                     # fermées » [suite 233])
     if "PROMPT-MAITRE" in fichier:
         return "ARCHIVE_R4"          # corpus prompts-maîtres versionné — R4, jamais édité
     if "references" in fichier.split("/"):

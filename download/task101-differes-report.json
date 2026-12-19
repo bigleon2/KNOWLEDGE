@@ -1,15 +1,15 @@
 {
   "task": "101-verif-differes",
   "verdict": "0_DIFFERE_CORRECTABLE",
-  "nb_total_marqueurs": 159,
+  "nb_total_marqueurs": 150,
   "comptages_par_classe": {
-    "PROPRIETAIRE": 21,
-    "DOC_METHODE": 20,
-    "RESORBE": 5,
-    "HISTORIQUE": 27,
+    "PROPRIETAIRE": 26,
+    "RESORBE": 6,
+    "HISTORIQUE": 13,
     "METHODE": 4,
-    "METHODE_ARBITRE": 9,
-    "ARCHIVE_R4": 67,
+    "METHODE_ARBITRE": 11,
+    "ARCHIVE_R4": 70,
+    "DOC_METHODE": 14,
     "TEMPLATE_CONCU": 1,
     "PLATEFORME_NON_KB": 5
   },
@@ -18,72 +18,51 @@
     {
       "zone": "VIVANTE",
       "fichier": "worklog.md",
-      "ligne": 1,
-      "extrait": "## 2026-11-29 (Task 30, session web-220878ed, suite 185 — régularisée) — correct-work (projet) --bloc post-suite 184 (trace 1a226508d60e0bb5, consignation différée régularisée à la Task 31 — précédent Task 28/29) : plan d'actions gen-plan v3.49.0 6 blocs B1-B6 ; ancrage KO-L003 HEAD=origin/main=abc6b808 parité 0/0 arbre propre ; B1 dépôt PASS (commits 578d4ce0 Task 28 + abc6b808 Task 29) ; B2 work",
+      "ligne": 4,
+      "extrait": "- état du dépôt au moment du re-test : branche main 19 commits devant origin/main (dernier commit ba0b5d7f suite 233, restauration post-fusion parité cmp 21 fichiers) — le push reste prêt en re-jeu exact (contenu local autoritatif, -X ours) dès qu'une clé valide est fournie ; pendance n°1 CRITIQUE CONFIRMÉE : révocation/rotation immédiate des PATs à faire par le propriétaire (ce jeton est mort, ne",
       "classe": "PROPRIETAIRE"
     },
     {
       "zone": "VIVANTE",
       "fichier": "worklog.md",
-      "ligne": 5,
-      "extrait": "## 2026-11-29 (Task 31, session web-220878ed, suite 187) — intégration recommandation n°2 + re-exécution directive 1a2261864690fd21, partie 2 (trace 1a226547e6492c71) : PM INSTALL épinglé pin 7fee8b22 (= HEAD certifié après commits 32478ebe cascade v2.3.2 + 7fee8b22 correctif ; le pin 673382bc d'origine est remplacé par le HEAD courant — R2 anti-rétrogradation : installer 673382bc aurait rétrograd",
-      "classe": "PROPRIETAIRE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 1,
-      "extrait": "# Plan Task 32 — Pendences restantes + différés consignés + erreurs non bloquantes",
-      "classe": "DOC_METHODE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 3,
-      "extrait": "- **Directive** (trace 1a2266133142ee65, 27ᵉ fenêtre) : « gen-plan : exécutes les pendences restantes et corriges les différés consignés et les erreurs non bloquantes restantes. »",
-      "classe": "DOC_METHODE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
       "ligne": 9,
-      "extrait": "| D001 | PM corpus clone-chat v2.0.2 en retrait (SKILL v2.3.2 — R2) | différé réel | G1 : cascade KO-L004 (`generer-pm-skill.py --generate clone-chat --delta`) |",
-      "classe": "DOC_METHODE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 10,
-      "extrait": "| D002 | @historique par-skill clone-chat en retard (table s'arrête v2.0.2 ; 5 versions v2.1.0→v2.3.2 non documentées) | différé réel | G1 : table + en-tête + README @historique |",
-      "classe": "DOC_METHODE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 11,
-      "extrait": "| D003 | Scanner task101 : 7 faux positifs OPEN (5 littéraux TODO/XXX dans des arbitres qui les détectent + 2 mentions « régularisée » dans rapport CW clos) — verdict RESIDUS_OPEN mensonger | erreur non bloquante | G2 : règles d'adjudication + selftest + re-scan ×2 |",
+      "extrait": "- PUSH RÉUSSI (pendance n°1 push FERMÉE) : fetch origin → avance pure 20 commits / 0 divergence → push fast-forward `7e69a1c2..70d0ee68 main -> main` rc=0 — les suites 233/234 (gen-plan v3.53.0 100 %, gen-link v2.1.0 99 %, re-test PAT mort) sont désormais sur GitHub bigleon2/KNOWLEDGE en re-jeu exact depuis les commits locaux.",
       "classe": "RESORBE"
     },
     {
       "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 12,
-      "extrait": "| D004 | Pendances n°1 (révocation PATs) / n°4 (lien de partage) / n°5 (GIF) | PROPRIETAIRE | non exécutables par l'agent — consignées |",
+      "fichier": "worklog.md",
+      "ligne": 14,
+      "extrait": "## [2026-12-18] suite 236 — directive propriétaire trace 1a28d0683553b4d5 : régénération PMs + correct-work + résorption WARNs / différés / erreurs non bloquantes",
       "classe": "PROPRIETAIRE"
     },
     {
       "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 13,
-      "extrait": "| D005 | ASR/LLM/TTS/VLM « REPORTÉS » (garde É1-INSTALL) | PLATEFORME_NON_KB | §0 vérifiés à jour v1.7.47 — report structurel honnête, rien à corriger |",
-      "classe": "DOC_METHODE"
+      "fichier": "worklog.md",
+      "ligne": 20,
+      "extrait": "- G3 différés : scanner canonique task101-scan-differes.py re-jeu → 3 faux OPEN détectés (pendances FERMÉES non reconnues : « supplantée », « ferme la pendance », clôture reportée à une entrée ultérieure [seeds-first suite 232 → fermée suite 233]) → CORRECTIF ARBITRE suite 236 (RESORBE_RX étendu : supplantation/ferme la pendance/fermées/fermés/clôturées + re-croisement de clôture ultérieure worklo",
+      "classe": "PROPRIETAIRE"
     },
     {
       "zone": "VIVANTE",
-      "fichier": "plan-task32-pendences-differes.md",
-      "ligne": 20,
-      "extrait": "- **G4** Consignation worklog ×2 (hôte + dépôt, suite 188) + commit + push plugin GitHub + parité (ls-remote + fetch) + rapport `download/rapport-task32-pendances-differes.md`.",
-      "classe": "DOC_METHODE"
+      "fichier": "plan-suite233-20261218-step-genplan-tests-facon2.md",
+      "ligne": 10,
+      "extrait": "2. État de la suite 232 (trace 1a2899f709bbce45) : correctif v3.52.0 perf LIVRÉ et vérifié (VERIFY 23/23 ; SKILL.md 29 223 octets, marge P2 1 497) ; harnais gen-link 21/21 ×2 confirmé ; **pendances documentées à clôturer ce tour** : (a) correctif structurel FL-1 « seeds-first » du bootstrap (œuf-poule : exécuteurs hôte + corpus exigés présents AVANT sweep §0/certification) — éditer DANS le dépôt (",
+      "classe": "PROPRIETAIRE"
+    },
+    {
+      "zone": "VIVANTE",
+      "fichier": "plan-suite233-20261218-step-genplan-tests-facon2.md",
+      "ligne": 37,
+      "extrait": "**SG5.3** T7 génération mécanique du PM gen-plan (generer-pm-skill.py --generate gen-plan --delta) → PROMPT-MAITRE-GEN-PLAN-v3.53.0.md dans le corpus (hôte + dépôt, parité) — ferme la pendance PM v3.52.0 par supplantation documentée · T8 recalibrage croisé du générateur (SHARED/PM-INSTALL références — porté par le script, rapport de couverture consigné).",
+      "classe": "RESORBE"
+    },
+    {
+      "zone": "VIVANTE",
+      "fichier": "plan-suite233-20261218-step-genplan-tests-facon2.md",
+      "ligne": 41,
+      "extrait": "T1 correct-work(projet) : scripts/verify-correct-work.py (16 checks) → verdict consigné · T2 rapport download/rapport-execution-suite233-20261218.md (sections : garde/plan, gen-link re-exécuté, tests fonctionnels, tests performance, correctif FL-1 + v3.53.0 + PM, correct-work, non-régression, pendances honnêtes) · T3 worklog suite 233 (ouverture+clôture, même entrée R5) · T4 journal-fails.md : ent",
+      "classe": "PROPRIETAIRE"
     },
     {
       "zone": "VIVANTE",
@@ -115,191 +94,93 @@
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
-      "ligne": 21,
-      "extrait": "- Le jeton GitHub du propriétaire a servi aux pushs (fenêtres 12, 18 et 15-ci) ; il n'est JAMAIS imprimé en clair (mention tronquée scellée : `github_pat_…`), et sa révocation reste la pendance n°1 CRITIQUE propriétaire-seul (voir §3.1).",
+      "fichier": "clone-chat-session-web-f492e049-20261122-task114-routage.md",
+      "ligne": 41,
+      "extrait": "## §4 — État des pendances (Étape 4)",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
-      "ligne": 82,
-      "extrait": "| 13 | 2026-11-28 | Task 13 (suite 169) | 22/22 PASS, différés D010, clone 8ᵉ, journal-fails 6/6 fermées |",
+      "fichier": "clone-chat-session-web-f492e049-20261122-task114-routage.md",
+      "ligne": 43,
+      "extrait": "| Pendance | État |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
-      "ligne": 93,
-      "extrait": "| 24 | 2026-11-29 | Task 24 (suite 179) | Continuation cron 553419 : ancrage ls-remote parité réelle 0/0 (origin/main locale resynchronisée), aucune pendance exécutable (commit 673382bc) |",
+      "fichier": "clone-chat-session-web-f492e049-20261122-task113-suite-plateforme.md",
+      "ligne": 13,
+      "extrait": "| 161 | 2026-11-22 | G26 état 0 commit en pendance (origin/main == ca75b379) + re-audit 56/72 · G27 mécanique import (archives R4 ×16 + renommages kebab ×4, repli os.rename corrigé en séance, idempotence ×2) · G28 réécritures ×16 selon skill-creator (template agent-browser : frontmatter complet + §0 SHARED + §0 RÈGLE ZÉRO provenance + corps FR code verbatim + historique ; 3 résidus de langue corri",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
-      "ligne": 210,
-      "extrait": "ouverte, pendances exécutables AUCUNE. Commit 673382bc.",
+      "fichier": "clone-chat-session-web-f492e049-20261122-task113-suite-plateforme.md",
+      "ligne": 41,
+      "extrait": "## §4 — État des pendances (Étape 4)",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
-      "ligne": 245,
-      "extrait": "| 5 | Git/partage/push et pendances | `git-pendances` | fenêtres 10-15 + suites 178-181 | commits 711c39c7→6453546d, cron 553419, scans rc=0 | suites 179-181 + job 553419 actif | ACTIF (n°1 révocation PATs CRITIQUE ouverte) |",
+      "fichier": "clone-chat-session-web-f492e049-20261122-task113-suite-plateforme.md",
+      "ligne": 43,
+      "extrait": "| Pendance | État |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-20261129-task27-tests-clone-chat.md",
-      "ligne": 373,
-      "extrait": "| 3 | (reconduite) n°1 révocation du PAT GitHub CRITIQUE ; n°4 lien partage ; n°5 GIF | pendances propriétaire-seul | la clé a de nouveau servi (push de clôture suite 175) — révocation recommandée immédiatement après usage |",
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "ligne": 10,
+      "extrait": "| 2 | Optimisation GIF et photo de l'écosystème | `ecosysteme-gif-photo` | CLÔTURÉ (pendance n°5 propriétaire-seul) | `…clone-theme-ecosysteme-gif-photo-20261129.md` (byte-stable, 9/9) |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261129.md",
-      "ligne": 17,
-      "extrait": "| 5 | Git/partage/push et pendances propriétaires (cron, lien partage, PATs) | `git-pendances` | fenêtres 10-15 + suites 178-181 (2026-11-28→29) | ACTIF (n°1 révocation PATs CRITIQUE ouverte) |",
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "ligne": 13,
+      "extrait": "| 5 | Git/partage/push et pendances propriétaires | `git-pendances` | ACTIF (pendance depuis 217 résorbée, parité 0/0 cc98d81f ; n°1 révocation PATs ×6 traces CRITIQUE ; solution lien de partage z.ai) | `…clone-theme-git-pendances-20261213.md` (delta, 9/9) |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261129.md",
-      "ligne": 29,
-      "extrait": "| `download/clone-session-web-220878ed-clone-theme-git-pendances-20261129.md` | 10 726 octets | 9/9 PASS |",
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "ligne": 24,
+      "extrait": "| `clone-session-web-220878ed-clone-theme-git-pendances-20261213.md` | delta | 9/9 PASS |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261129.md",
-      "ligne": 39,
-      "extrait": "- **suites 179-181** — suites worklog transverses (continuations cron 553419 et clôtures) — la formulation canonique plurielle « suites 179-181 » n'apparaît qu'au §1bis du clone complet (ligne thème git-pendances) ; les clones thématiques portent la forme singulière « suite 179 ». Preuves (≥2, R4) : clone complet §1bis + worklog suites 179-181.",
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "ligne": 27,
+      "extrait": "| `download/zai-share-link.js` | livrable hors clone (thème git-pendances §1-§2) | vérifié syntaxiquement |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-caches-semantiques-20261129.md",
-      "ligne": 35,
-      "extrait": "| 5 | thème « git-pendances » (hors périmètre caches-semantiques) | clone thématique dédié `…clone-theme-git-pendances-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-caches-semantiques-20261129.md",
-      "ligne": 151,
-      "extrait": "par les constats des suites 178-181 (aucune pendance résiduelle sur ce thème).",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-clone-chat-archivage-20261129.md",
-      "ligne": 35,
-      "extrait": "| 5 | thème « git-pendances » (hors périmètre clone-chat-archivage) | clone thématique dédié `…clone-theme-git-pendances-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 1,
-      "extrait": "# CLONE THÉMATIQUE — git-pendances — SESSION WEB-220878ED (THEME : GIT/PARTAGE/PUSH ET PENDANCES PROPRIÉTAIRES (CRON, LIEN PARTAGE, PATS))",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 5,
-      "extrait": "> **Thème** : Git/partage/push et pendances propriétaires (cron, lien partage, PATs) (slug : `git-pendances`)",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 22,
-      "extrait": "**Auto-suffisance périmétrique** : ce clone se suffit AU PÉRIMÈTRE du thème `git-pendances`",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 31,
-      "extrait": "| 1 | thème « kps-conversion » (hors périmètre git-pendances) | clone thématique dédié `…clone-theme-kps-conversion-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 32,
-      "extrait": "| 2 | thème « ecosysteme-gif-photo » (hors périmètre git-pendances) | clone thématique dédié `…clone-theme-ecosysteme-gif-photo-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 33,
-      "extrait": "| 3 | thème « installation-ecosysteme » (hors périmètre git-pendances) | clone thématique dédié `…clone-theme-installation-ecosysteme-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 34,
-      "extrait": "| 4 | thème « gen-plan-optimisation » (hors périmètre git-pendances) | clone thématique dédié `…clone-theme-gen-plan-optimisation-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 35,
-      "extrait": "| 5 | thème « clone-chat-archivage » (hors périmètre git-pendances) | clone thématique dédié `…clone-theme-clone-chat-archivage-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
       "ligne": 36,
-      "extrait": "| 6 | thème « caches-semantiques » (hors périmètre git-pendances) | clone thématique dédié `…clone-theme-caches-semantiques-20261129.md` ou clone complet canonique `clone-session-web-220878ed-20261129-task27-tests-clone-chat.md` |",
+      "extrait": "- **suite 219 (Task 55)** — PUSH one-shot ×2 avec PAT (trace 1a26dd35f8d65fa5 — 6ᵉ trace) : pendance push depuis la suite 217 RÉSORBÉE (6 commits : `bceb7011..cc98d81f`), parité 0/0, KO-L009 respecté (0 persistance vérifiée) ; garde É1-INSTALL sans réinstallation ; CW final 21/21 ×2, re-scan 0_DIFFERE_CORRECTABLE (167). Preuves (≥2, R4) : worklog suite 219 + historique git (commits 9b4c4453, cc98d",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 45,
-      "extrait": "Le sous-projet git/périphéries tient la ligne push-dépôt et le registre des pendances propriétaires. Historique : PUSH final 711c39c7 (fusion -s ours Task 14, KO-L009 éteinte), convergence c0ee1213 (suite 172, parité 0/0), recréation cron 553419 liée au chat courant (3×/jour :52 Europe/Paris, plafond plateforme 3/jour), constat de clôture Task 17, PUSH de clôture 5ed9a36b (suite 175, 7 commits cac",
+      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "ligne": 37,
+      "extrait": "- **PATs partagés en clair — total 6 traces** (1a265f58ddeed79d, 1a26620bedce4841, 1a26626e90230e6d, 1a268364de13a7f1, 1a2686448713da55, 1a26dd35f8d65fa5) — pendance n°1 CRITIQUE propriétaire-seul reconduite : révocation/rotation immédiate ; KO-L009 respecté à chaque usage. Preuves (≥2, R4) : worklog suites 212/214/216/219 + §0 du clone 18ᵉ.",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 53,
-      "extrait": "| 3 | 2026-11-28 | Task 17 (suite 173) | constat clôture : pendances n°1/n°4/n°5 reconduites propriétaire-seul |",
+      "fichier": "clone-session-web-220878ed-clone-theme-clone-chat-archivage-20261213.md",
+      "ligne": 13,
+      "extrait": "- Thème `git-pendances` → clone thématique `git-pendances` 2026-12-13 + clone complet 18ᵉ §1bis.",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 116,
-      "extrait": "| 7 | 2026-11-29 | Task 24 (suite 179) | Continuation automatique cron 553419 (trace 1a22180f31f0d481-cron-agent-loop-202611290252) : ancrage ls-remote — parité RÉELLE 0/0 (la référence locale origin/main était périmée après push URL directe : faux « ahead 1 ») ; aucune directive ouverte, pendances exécutables AUCUNE — commit 673382bc |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 131,
-      "extrait": "| 2 | Pendance | n°1 CRITIQUE | Révocation des PATs servis aux pushs (fenêtres 12/18/15) — propriétaire-seul, reconduite suites 178-181 ; n°4 lien partage (bloquée plateforme) ; n°5 GIF ; n°2/n°3 ÉTEINTES |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 135,
-      "extrait": "HEAD = origin/main = 6453546d, parité réelle 0/0 (ls-remote), arbre propre. Cron 553419 actif (0 52 9,14,19 * * ? Europe/Paris, lié au chat courant). Pendances propriétaire-seul : n°1 (CRITIQUE), n°4, n°5 — aucune pendance exécutable par l'agent.",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-git-pendances-20261129.md",
-      "ligne": 163,
-      "extrait": "2. À la clôture du sous-projet : ré-exécuter `clone-chat (git-pendances)` — le clone",
+      "fichier": "clone-session-web-220878ed-clone-theme-installation-ecosysteme-20261213.md",
+      "ligne": 13,
+      "extrait": "- Thème `git-pendances` → clone thématique `git-pendances` 2026-12-13 + clone complet 18ᵉ §1bis.",
       "classe": "HISTORIQUE"
     },
     {
@@ -318,10 +199,24 @@
     },
     {
       "zone": "CODE",
+      "fichier": "scripts/p2-application-genplan.py",
+      "ligne": 112,
+      "extrait": "\"**RAPPEL PERMANENT — LANGUE DU DIALOGUE (règle d'or n°6 durcie, v3.47.0 — directive propriétaire trace 1a2025ce4a6ed095, rappel à CHAQUE exécution AVANT tout autre)** : dialogue en FRANÇAIS exclusif — JAMAIS de chinois ni d'anglais, dès le PREMIER mot de tout message, TODO, fenêtre de tâches, résumé de continuation ou livrable ; toute dérive est CORRIGÉE IMMÉDIATEMENT dans le même message et jour",
+      "classe": "PROPRIETAIRE"
+    },
+    {
+      "zone": "CODE",
       "fichier": "scripts/t114-genplan-v3470.py",
       "ligne": 76,
       "extrait": "\"tout message, TODO/fenêtre de tâches, résumé de continuation ou livrable ; toute \"",
       "classe": "METHODE"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "scripts/task121-clone-all.py",
+      "ligne": 37,
+      "extrait": "INTERDITS = [\"TODO\", \"XXX\", \"【\", \"undefined\", \"NaN\", \"____\"]",
+      "classe": "METHODE_ARBITRE"
     },
     {
       "zone": "CODE",
@@ -353,15 +248,22 @@
     },
     {
       "zone": "CODE",
+      "fichier": "scripts/verifier-cw-task117.py",
+      "ligne": 111,
+      "extrait": "check(\"B5 langue française exclusive\", all(c not in complet for c in (\"TODO\", \"XXX\", \"【\")))",
+      "classe": "METHODE_ARBITRE"
+    },
+    {
+      "zone": "CODE",
       "fichier": "scripts/verifier-task18-clone.py",
-      "ligne": 88,
+      "ligne": 95,
       "extrait": "[\"TODO\", \"XXX\", \"【\", \"à compléter\"]))",
       "classe": "METHODE_ARBITRE"
     },
     {
       "zone": "CODE",
       "fichier": "scripts/verifier-task19-clone.py",
-      "ligne": 45,
+      "ligne": 54,
       "extrait": "check(\"aucun placeholder résiduel\", not re.search(r\"\\{\\{[A-Z_]+\\}\\}|TODO|XXX|待补充\", t))",
       "classe": "METHODE_ARBITRE"
     },
@@ -948,6 +850,48 @@
     },
     {
       "zone": "CODE",
+      "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
+      "ligne": 849,
+      "extrait": "- TODO list ordonnée",
+      "classe": "ARCHIVE_R4"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
+      "ligne": 1557,
+      "extrait": "**Règle d'or n°7 — Mémoire complète de la discussion avant et pendant la planification (relire les clones et sauvegardes)** (directive propriétaire 2026-11-04, session web-6058b3ba — « je précise que tu dois te rappeler précisément de tous les éléments de la discussion que tu dois traiter dans tes taches du plan d'actions et pour cela si tu as oublié quelque chose à cause d'une coupure alors tu do",
+      "classe": "PROPRIETAIRE"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.50.0.md",
+      "ligne": 850,
+      "extrait": "- TODO list ordonnée",
+      "classe": "ARCHIVE_R4"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.50.0.md",
+      "ligne": 1558,
+      "extrait": "**Règle d'or n°7 — Mémoire complète de la discussion avant et pendant la planification (relire les clones et sauvegardes)** (directive propriétaire 2026-11-04, session web-6058b3ba — « je précise que tu dois te rappeler précisément de tous les éléments de la discussion que tu dois traiter dans tes taches du plan d'actions et pour cela si tu as oublié quelque chose à cause d'une coupure alors tu do",
+      "classe": "PROPRIETAIRE"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.51.0.md",
+      "ligne": 851,
+      "extrait": "- TODO list ordonnée",
+      "classe": "ARCHIVE_R4"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.51.0.md",
+      "ligne": 1559,
+      "extrait": "**Règle d'or n°7 — Mémoire complète de la discussion avant et pendant la planification (relire les clones et sauvegardes)** (directive propriétaire 2026-11-04, session web-6058b3ba — « je précise que tu dois te rappeler précisément de tous les éléments de la discussion que tu dois traiter dans tes taches du plan d'actions et pour cela si tu as oublié quelque chose à cause d'une coupure alors tu do",
+      "classe": "PROPRIETAIRE"
+    },
+    {
+      "zone": "CODE",
       "fichier": "skills/@historique/prompts-maitres/gen-plan/PROMPT-MAITRE-GEN-PLAN-v3.6.1.md",
       "ligne": 503,
       "extrait": "- TODO list ordonnée",
@@ -983,22 +927,22 @@
     },
     {
       "zone": "CODE",
-      "fichier": "skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
-      "ligne": 849,
+      "fichier": "skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.53.0.md",
+      "ligne": 852,
       "extrait": "- TODO list ordonnée",
       "classe": "ARCHIVE_R4"
     },
     {
       "zone": "CODE",
-      "fichier": "skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
-      "ligne": 1557,
+      "fichier": "skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.53.0.md",
+      "ligne": 1560,
       "extrait": "**Règle d'or n°7 — Mémoire complète de la discussion avant et pendant la planification (relire les clones et sauvegardes)** (directive propriétaire 2026-11-04, session web-6058b3ba — « je précise que tu dois te rappeler précisément de tous les éléments de la discussion que tu dois traiter dans tes taches du plan d'actions et pour cela si tu as oublié quelque chose à cause d'une coupure alors tu do",
       "classe": "PROPRIETAIRE"
     },
     {
       "zone": "CODE",
       "fichier": "skills/KNOWLEDGE.md",
-      "ligne": 621,
+      "ligne": 622,
       "extrait": "- **Dernière calibration** : création v1.0.0 (2026-11-21, Task ID 12, session web-93a4f011 — directive 1a1fa816474a35ad volet « intègre $FACON REA à mon écosystème (choisis comment : fais le meilleur choix entre skill, agent ou agent autonome) », exécutée sous la trace 1a1faad3d26c524d [prochain groupe G3 du plan Task 11, mode step v3.45.0 — aucune validation demandée] : intégration $FACON par pat",
       "classe": "RESORBE"
     },
@@ -1096,15 +1040,8 @@
     {
       "zone": "CODE",
       "fichier": "skills/gen-plan/SKILL.md",
-      "ligne": 91,
-      "extrait": "**RAPPEL PERMANENT — LANGUE DU DIALOGUE (règle d'or n°6 durcie, v3.47.0 — directive propriétaire trace 1a2025ce4a6ed095, rappel à CHAQUE exécution de gen-plan, AVANT tout autre rappel)** : le dialogue avec le propriétaire est en FRANÇAIS exclusif — JAMAIS de chinois, jamais d'anglais, dès le PREMIER mot de tout message, TODO/fenêtre de tâches, résumé de continuation ou livrable ; toute dérive cons",
-      "classe": "PROPRIETAIRE"
-    },
-    {
-      "zone": "CODE",
-      "fichier": "skills/gen-plan/SKILL.md",
-      "ligne": 243,
-      "extrait": "### §1.18 Règle FAIL-CLOSE — correction obligatoire des FAILS à la fermeture d'étape (v3.48.0 — règle créée v3.41.0 session web-f68de5ac, directive propriétaire 2026-11-08 trace 1a1bb8a4a78f2bfd : « ajoute une règle qui t'obliges à corriger les FAILS (même les non bloquantes) directement après la fermeture de l'étape du plan d'actions où elles ont été découvertes (journalise leur découverte dans u",
+      "ligne": 75,
+      "extrait": "**RAPPEL PERMANENT — LANGUE DU DIALOGUE (règle d'or n°6 durcie, v3.47.0 — directive propriétaire trace 1a2025ce4a6ed095, rappel à CHAQUE exécution AVANT tout autre)** : dialogue en FRANÇAIS exclusif — JAMAIS de chinois ni d'anglais, dès le PREMIER mot de tout message, TODO, fenêtre de tâches, résumé de continuation ou livrable ; toute dérive est CORRIGÉE IMMÉDIATEMENT dans le même message et journ",
       "classe": "PROPRIETAIRE"
     },
     {

@@ -30,6 +30,9 @@ dependencies:
   - skill: gen-plan
     version: ">=3.20.0"
     used_at: "Étape 0 (garde É1-INSTALL avant toute action)"
+  - skill: gen-link
+    version: ">=2.1.0"
+    used_at: "Fenêtre d'accès d'un livrable de partage gen-link (hold)"
 read_when:
   - Déclencher quand la demande concerne : livrer UN livrable précis avec GARANTIE que le propriétaire télécharge le BON fichier
   - Déclencher si la demande mentionne : livraison garantie, livraison-garantie, delivery-warden, boucle fermée, vérifier que le bon fichier a été téléchargé, mauvais fichier, mauvais fichier téléchargé

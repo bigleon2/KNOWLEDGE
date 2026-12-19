@@ -51,6 +51,10 @@ dependencies:
   - skill: skill-creator
     version: ">=1.0.0"
     used_at: "Conventions structurelles (§5, §9)"
+  - skill: gen-link
+    version: ">=2.1.0"
+    used_at: "Contexte de partage d'archivage des clones (optionnel)"
+    optional: true
 read_when:
   - Déclencher quand la demande concerne : clone l'intégralité d'une discussion (contexte, décisions, artefacts, worklog) dans un fichier Markdown auto-s…
   - Déclencher si la demande mentionne : markdown, auto, session

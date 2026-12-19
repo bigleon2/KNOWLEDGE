@@ -251,6 +251,8 @@ for a, info in entries.items():
             external.append(f"{a} → {b} (hors registre : skill plateforme)")
 for a, info in entries.items():
     for c in info["users"]:
+        if c == a:
+            continue  # auto-référence ignorée (suite 236) : un skill n'est pas son propre utilisateur — le nom d'un skill dans une parenthèse de sa propre ligne « Utilisé par » KB est de la prose, pas une dépendance
         if c in entries:
             if a not in dict(entries[c]["deps"]):
                 if a in BY_DESIGN_AUTOTRIGGER:

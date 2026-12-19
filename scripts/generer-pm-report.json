@@ -1,10 +1,10 @@
 {
   "mode": "check",
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "familles": {
     "gen-plan": {
-      "skill": "3.50.0",
-      "pm": "PROMPT-MAITRE-GEN-PLAN-v3.50.0.md",
+      "skill": "3.53.0",
+      "pm": "PROMPT-MAITRE-GEN-PLAN-v3.53.0.md",
       "etat": "COHERENT"
     },
     "correct-work": {
