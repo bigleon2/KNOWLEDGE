@@ -221,6 +221,11 @@ def adjudiquer(item: dict) -> str:
     if fichier == "worklog.md" and extrait.startswith("## "):
         return "METHODE"             # en-tête d'entrée de consignation — titre de tâche, la
                                      # résolution et le statut sont portés par le corps (Task 38)
+    if fichier == "worklog.md" and extrait.startswith("> É1-INSTALL"):
+        return "METHODE"             # ligne de garde É1-INSTALL (correctif D007) — constat
+                                     # mécanique de la garde : réparations DÉJÀ appliquées au
+                                     # passage courant, reportés plateforme consignés au verdict
+                                     # honnête — jamais un item ouvert (Task 40, suite 203)
     if fichier.startswith("rapport-cw-") and (
         extrait.startswith("|") or "Périmètre vérifié" in extrait
     ):

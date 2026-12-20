@@ -1,0 +1,44 @@
+meta:
+  sujet: 'Reproduction KPS, tests photo, conversion identique parente (web-92d3e6e0)'
+  date: '2026-12-20'
+  session_id: 'web-92d3e6e0'
+  trace_id: '1a2939f8f797f4b9'
+  generation: 'clone-chat v2.3.2 mode (ALL) — jumeau dérivé non canonique'
+  source_md: 'clone-chat-session-web-92d3e6e0-20261220-comparatif-kps-parente.md'
+  sha256_source: '05bf31309744322f8e88233e3217d947640056f50eb045b471a22a8516fb0a59'
+rule_zero:
+  regle: 'Les fichiers des sessions précédentes n''existent pas dans cette nouvelle session : tout est à reconstruire à partir de ce document ; état dérivé du disque, jamais de mémoire supposée (KO-L003).'
+  langue: 'FRANÇAIS exclusif (règle d''or n°6 gen-plan)'
+chronologie:
+  - date: '2026-12-19 07:50'
+    session: 'Task 39 / suite 199 — ouverture'
+    livrables: 'Plan E8 scellé · sources canoniques identifiées (clones parent)'
+  - date: '2026-12-19 08:15'
+    session: 'Task 39 / suite 200 — clôture'
+    livrables: 'Comparatif 28 dimensions + miroir · CW projet 7/7'
+artefacts:
+  - fichier: 'download/comparatif-kps-parent-vs-fullstack.md'
+    description: 'LE comparatif (28 dimensions, §2 raffinements, §3 écarts, §4 synthèse)'
+  - fichier: 'download/plan-task39-comparatif-kps-fullstack.md'
+    description: 'Plan E8 D001-D006'
+  - fichier: 'download/rapport-cw-task39-projet.md'
+    description: 'Rapport CW projet 7/7'
+decisions:
+  decisions_proprietaire:
+    - decision: 'Extraire du convertisseur parent toutes ses informations + tableau comparatif'
+      consequence: 'Comparatif depuis les clones scellés du dépôt'
+  bugs_corriges:
+    - bug: 'Re-scan FAIL RESIDUS_OPEN (T3.1.1)'
+      fix: 'Reformulation + re-miroir + re-scan rc=0'
+      resultat: 'journal-fails #7 fermé'
+drifts:
+  - type: 'CORRECTION'
+    avant: '« 58 fichiers » (checklist initiale)'
+    apres: '47 fichiers + 11 répertoires = 58 entrées listées'
+    session: 'suite 200'
+    raison: 'Relevé mécanique unzip'
+instructions:
+  - 'Coller le clone dans une session neuve et dire : « Exécute le clone de discussion »'
+  - 'État dérivé du disque (KO-L003) : worklog, verdicts, livrables — jamais la mémoire supposée'
+autoclone: 'Clone auto-référentiel : ré-exécuter clone-chat à la clôture — §1-§3 enrichis, §0/§4-§5 régénérés ; le Markdown demeure l''instantané canonique (le jumeau est une vue dérivée).'
+chain: 'Lignée : clones parent web-220878ed (13 générations, dernier : clone-session-web-220878ed-20261128-task12-optimisation-gen-plan.md) → présent set web-92d3e6e0 (première génération de ce chat).'

@@ -1,14 +1,14 @@
 {
   "task": "101-verif-differes",
   "verdict": "0_DIFFERE_CORRECTABLE",
-  "nb_total_marqueurs": 150,
+  "nb_total_marqueurs": 138,
   "comptages_par_classe": {
-    "PROPRIETAIRE": 26,
-    "RESORBE": 6,
-    "HISTORIQUE": 13,
-    "METHODE": 4,
+    "RESORBE": 3,
+    "PROPRIETAIRE": 23,
+    "METHODE": 6,
+    "HISTORIQUE": 4,
     "METHODE_ARBITRE": 11,
-    "ARCHIVE_R4": 70,
+    "ARCHIVE_R4": 71,
     "DOC_METHODE": 14,
     "TEMPLATE_CONCU": 1,
     "PLATEFORME_NON_KB": 5
@@ -19,168 +19,70 @@
       "zone": "VIVANTE",
       "fichier": "worklog.md",
       "ligne": 4,
-      "extrait": "- état du dépôt au moment du re-test : branche main 19 commits devant origin/main (dernier commit ba0b5d7f suite 233, restauration post-fusion parité cmp 21 fichiers) — le push reste prêt en re-jeu exact (contenu local autoritatif, -X ours) dès qu'une clé valide est fournie ; pendance n°1 CRITIQUE CONFIRMÉE : révocation/rotation immédiate des PATs à faire par le propriétaire (ce jeton est mort, ne",
-      "classe": "PROPRIETAIRE"
+      "extrait": "- É1-INSTALL : check rc=0 INSTALLE-REPARÉ (version-management réparé au passage courant, items plateforme reportés ASR/LLM/TTS/VLM) — AUCUNE réinstallation (garde respectée).",
+      "classe": "RESORBE"
     },
     {
       "zone": "VIVANTE",
       "fichier": "worklog.md",
       "ligne": 9,
-      "extrait": "- PUSH RÉUSSI (pendance n°1 push FERMÉE) : fetch origin → avance pure 20 commits / 0 divergence → push fast-forward `7e69a1c2..70d0ee68 main -> main` rc=0 — les suites 233/234 (gen-plan v3.53.0 100 %, gen-link v2.1.0 99 %, re-test PAT mort) sont désormais sur GitHub bigleon2/KNOWLEDGE en re-jeu exact depuis les commits locaux.",
-      "classe": "RESORBE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "worklog.md",
-      "ligne": 14,
-      "extrait": "## [2026-12-18] suite 236 — directive propriétaire trace 1a28d0683553b4d5 : régénération PMs + correct-work + résorption WARNs / différés / erreurs non bloquantes",
+      "extrait": "- Pendances propriétaire-seul reconduites SANS invention d'action : RÉVOCATION PAT CRITIQUE (KO-L009) · lien de partage discussion (substituts = clones download/) · mouvement GIF (Task 11).",
       "classe": "PROPRIETAIRE"
     },
     {
       "zone": "VIVANTE",
       "fichier": "worklog.md",
-      "ligne": 20,
-      "extrait": "- G3 différés : scanner canonique task101-scan-differes.py re-jeu → 3 faux OPEN détectés (pendances FERMÉES non reconnues : « supplantée », « ferme la pendance », clôture reportée à une entrée ultérieure [seeds-first suite 232 → fermée suite 233]) → CORRECTIF ARBITRE suite 236 (RESORBE_RX étendu : supplantation/ferme la pendance/fermées/fermés/clôturées + re-croisement de clôture ultérieure worklo",
-      "classe": "PROPRIETAIRE"
+      "ligne": 12,
+      "extrait": "> É1-INSTALL (garde unifiée Task 114 + Task 56, correctif D007) : agent-browser, charts, docx, gif-animator, gif-animator-pro, image-edit, image-generation, image-search, pdf, pptx, task-review, video-understand, xlsx restauré(s)/supprimé(s) depuis le miroir local ; REPORTÉS : ASR, LLM, TTS, VLM.",
+      "classe": "METHODE"
     },
     {
       "zone": "VIVANTE",
-      "fichier": "plan-suite233-20261218-step-genplan-tests-facon2.md",
-      "ligne": 10,
-      "extrait": "2. État de la suite 232 (trace 1a2899f709bbce45) : correctif v3.52.0 perf LIVRÉ et vérifié (VERIFY 23/23 ; SKILL.md 29 223 octets, marge P2 1 497) ; harnais gen-link 21/21 ×2 confirmé ; **pendances documentées à clôturer ce tour** : (a) correctif structurel FL-1 « seeds-first » du bootstrap (œuf-poule : exécuteurs hôte + corpus exigés présents AVANT sweep §0/certification) — éditer DANS le dépôt (",
-      "classe": "PROPRIETAIRE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-suite233-20261218-step-genplan-tests-facon2.md",
-      "ligne": 37,
-      "extrait": "**SG5.3** T7 génération mécanique du PM gen-plan (generer-pm-skill.py --generate gen-plan --delta) → PROMPT-MAITRE-GEN-PLAN-v3.53.0.md dans le corpus (hôte + dépôt, parité) — ferme la pendance PM v3.52.0 par supplantation documentée · T8 recalibrage croisé du générateur (SHARED/PM-INSTALL références — porté par le script, rapport de couverture consigné).",
-      "classe": "RESORBE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "plan-suite233-20261218-step-genplan-tests-facon2.md",
-      "ligne": 41,
-      "extrait": "T1 correct-work(projet) : scripts/verify-correct-work.py (16 checks) → verdict consigné · T2 rapport download/rapport-execution-suite233-20261218.md (sections : garde/plan, gen-link re-exécuté, tests fonctionnels, tests performance, correctif FL-1 + v3.53.0 + PM, correct-work, non-régression, pendances honnêtes) · T3 worklog suite 233 (ouverture+clôture, même entrée R5) · T4 journal-fails.md : ent",
-      "classe": "PROPRIETAIRE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "rapport-cw-task30-projet.md",
-      "ligne": 23,
-      "extrait": "| B6 | Pendances propriétaires (n°1/n°4/n°5) + observations (historique par-skill, PM corpus) | worklog + messages de commit |",
-      "classe": "PROPRIETAIRE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "rapport-cw-task30-projet.md",
-      "ligne": 65,
-      "extrait": "| B6 Pendances + observations | 2-5 | n°1 (révocation PATs CRITIQUE), n°4 (lien partage), n°5 (GIF) reconduites propriétaire-seul ; observations consignées (historique par-skill clone-chat en retard 2.1.0→2.3.1, PM corpus v2.0.2 en retrait R2) — aucune action assistant | **PASS** |",
-      "classe": "PROPRIETAIRE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "rapport-cw-task30-projet.md",
-      "ligne": 68,
-      "extrait": "- **Problèmes trouvés** : 1 (S4 — consignation différée Task 28, régularisée)",
-      "classe": "RESORBE"
-    },
-    {
-      "zone": "VIVANTE",
-      "fichier": "rapport-cw-task30-projet.md",
-      "ligne": 84,
-      "extrait": "- Étape 2 : 1 finding S4 (consignation différée Task 28 — régularisée Task 29)",
-      "classe": "RESORBE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-chat-session-web-f492e049-20261122-task114-routage.md",
-      "ligne": 41,
-      "extrait": "## §4 — État des pendances (Étape 4)",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-chat-session-web-f492e049-20261122-task114-routage.md",
-      "ligne": 43,
-      "extrait": "| Pendance | État |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-chat-session-web-f492e049-20261122-task113-suite-plateforme.md",
-      "ligne": 13,
-      "extrait": "| 161 | 2026-11-22 | G26 état 0 commit en pendance (origin/main == ca75b379) + re-audit 56/72 · G27 mécanique import (archives R4 ×16 + renommages kebab ×4, repli os.rename corrigé en séance, idempotence ×2) · G28 réécritures ×16 selon skill-creator (template agent-browser : frontmatter complet + §0 SHARED + §0 RÈGLE ZÉRO provenance + corps FR code verbatim + historique ; 3 résidus de langue corri",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-chat-session-web-f492e049-20261122-task113-suite-plateforme.md",
-      "ligne": 41,
-      "extrait": "## §4 — État des pendances (Étape 4)",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-chat-session-web-f492e049-20261122-task113-suite-plateforme.md",
-      "ligne": 43,
-      "extrait": "| Pendance | État |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
-      "ligne": 10,
-      "extrait": "| 2 | Optimisation GIF et photo de l'écosystème | `ecosysteme-gif-photo` | CLÔTURÉ (pendance n°5 propriétaire-seul) | `…clone-theme-ecosysteme-gif-photo-20261129.md` (byte-stable, 9/9) |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
-      "ligne": 13,
-      "extrait": "| 5 | Git/partage/push et pendances propriétaires | `git-pendances` | ACTIF (pendance depuis 217 résorbée, parité 0/0 cc98d81f ; n°1 révocation PATs ×6 traces CRITIQUE ; solution lien de partage z.ai) | `…clone-theme-git-pendances-20261213.md` (delta, 9/9) |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "fichier": "worklog.md",
       "ligne": 24,
-      "extrait": "| `clone-session-web-220878ed-clone-theme-git-pendances-20261213.md` | delta | 9/9 PASS |",
-      "classe": "HISTORIQUE"
+      "extrait": "> É1-INSTALL (garde unifiée Task 114 + Task 56, correctif D007) : agent-browser, charts, docx, gif-animator, gif-animator-pro, image-edit, image-generation, image-search, pdf, pptx, task-review, video-understand, xlsx restauré(s)/supprimé(s) depuis le miroir local ; REPORTÉS : ASR, LLM, TTS, VLM.",
+      "classe": "METHODE"
+    },
+    {
+      "zone": "VIVANTE",
+      "fichier": "worklog.md",
+      "ligne": 34,
+      "extrait": "- Pendances propriétaire-seul reconduites SANS invention d'action : RÉVOCATION PAT (jeton exposé à 3 reprises dans les directives — rotation recommandée immédiatement) · lien de partage de discussion (substituts = clones download/) · mouvement GIF (Task 11).",
+      "classe": "PROPRIETAIRE"
+    },
+    {
+      "zone": "VIVANTE",
+      "fichier": "rapport-cw-task40-projet.md",
+      "ligne": 30,
+      "extrait": "- Pendances propriétaire-seul reconduites sans invention d'action : révocation PAT critique (KO-L009) · lien de partage de discussion (substituts = clones `download/`) · mouvement GIF (Task 11).",
+      "classe": "PROPRIETAIRE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
-      "ligne": 27,
-      "extrait": "| `download/zai-share-link.js` | livrable hors clone (thème git-pendances §1-§2) | vérifié syntaxiquement |",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
-      "ligne": 36,
-      "extrait": "- **suite 219 (Task 55)** — PUSH one-shot ×2 avec PAT (trace 1a26dd35f8d65fa5 — 6ᵉ trace) : pendance push depuis la suite 217 RÉSORBÉE (6 commits : `bceb7011..cc98d81f`), parité 0/0, KO-L009 respecté (0 persistance vérifiée) ; garde É1-INSTALL sans réinstallation ; CW final 21/21 ×2, re-scan 0_DIFFERE_CORRECTABLE (167). Preuves (≥2, R4) : worklog suite 219 + historique git (commits 9b4c4453, cc98d",
-      "classe": "HISTORIQUE"
-    },
-    {
-      "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-themes-index-20261213.md",
+      "fichier": "clone-chat-session-web-92d3e6e0-20261220-themes-index.md",
       "ligne": 37,
-      "extrait": "- **PATs partagés en clair — total 6 traces** (1a265f58ddeed79d, 1a26620bedce4841, 1a26626e90230e6d, 1a268364de13a7f1, 1a2686448713da55, 1a26dd35f8d65fa5) — pendance n°1 CRITIQUE propriétaire-seul reconduite : révocation/rotation immédiate ; KO-L009 respecté à chaque usage. Preuves (≥2, R4) : worklog suites 212/214/216/219 + §0 du clone 18ᵉ.",
+      "extrait": "| 2 | KO-L009 : PAT propriétaire fourni en clair à 3 reprises (messages PUSH) — JAMAIS persisté ni commis côté assistant (scan-jetons rc=0 exigé pré-commit) ; RÉVOCATION CRITIQUE = pendance propriétaire-seul reconduite à chaque suite | scan-jetons rc=0 (3 608 fichiers, 0 jeton réel) · worklog §sécurité suite 204 |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-clone-chat-archivage-20261213.md",
-      "ligne": 13,
-      "extrait": "- Thème `git-pendances` → clone thématique `git-pendances` 2026-12-13 + clone complet 18ᵉ §1bis.",
+      "fichier": "clone-chat-session-web-92d3e6e0-20261220-themes-index.md",
+      "ligne": 43,
+      "extrait": "| 8 | Pendances propriétaire-seul reconduites SANS invention d'action à chaque suite : RÉVOCATION PAT · lien de partage (substituts = clones) · mouvement GIF (Task 11) | worklog l. 391/414/434/461/… |",
       "classe": "HISTORIQUE"
     },
     {
       "zone": "HISTORIQUE",
-      "fichier": "clone-session-web-220878ed-clone-theme-installation-ecosysteme-20261213.md",
-      "ligne": 13,
-      "extrait": "- Thème `git-pendances` → clone thématique `git-pendances` 2026-12-13 + clone complet 18ᵉ §1bis.",
+      "fichier": "clone-chat-session-web-92d3e6e0-20261220-plan-step-regen-cw-push.md",
+      "ligne": 72,
+      "extrait": "| download/rapport-cw-task38-projet.md | ~4 Ko | Rapport CW 8/8 + pendances reconduites |",
+      "classe": "HISTORIQUE"
+    },
+    {
+      "zone": "HISTORIQUE",
+      "fichier": "clone-chat-session-web-92d3e6e0-20261220-plan-step-regen-cw-push.md",
+      "ligne": 104,
+      "extrait": "| 1 | INVERSION | Brouillon plan « CW différés + PUSH » accepté | Rejeté (FAIL 1/5) → plan régénéré STEP | suite 197 | worklog l. 362 | Directive gen-plan STEP |",
       "classe": "HISTORIQUE"
     },
     {
@@ -924,6 +826,20 @@
       "ligne": 635,
       "extrait": "- TODO list ordonnée",
       "classe": "ARCHIVE_R4"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
+      "ligne": 849,
+      "extrait": "- TODO list ordonnée",
+      "classe": "ARCHIVE_R4"
+    },
+    {
+      "zone": "CODE",
+      "fichier": "skills/@mon-ecosysteme/PROMPT-MAITRE-GEN-PLAN-v3.49.0.md",
+      "ligne": 1557,
+      "extrait": "**Règle d'or n°7 — Mémoire complète de la discussion avant et pendant la planification (relire les clones et sauvegardes)** (directive propriétaire 2026-11-04, session web-6058b3ba — « je précise que tu dois te rappeler précisément de tous les éléments de la discussion que tu dois traiter dans tes taches du plan d'actions et pour cela si tu as oublié quelque chose à cause d'une coupure alors tu do",
+      "classe": "PROPRIETAIRE"
     },
     {
       "zone": "CODE",

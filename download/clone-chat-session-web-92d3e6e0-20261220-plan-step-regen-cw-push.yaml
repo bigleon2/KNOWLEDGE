@@ -1,0 +1,51 @@
+meta:
+  sujet: 'Reproduction KPS, tests photo, conversion identique parente (web-92d3e6e0)'
+  date: '2026-12-20'
+  session_id: 'web-92d3e6e0'
+  trace_id: '1a2939f8f797f4b9'
+  generation: 'clone-chat v2.3.2 mode (ALL) — jumeau dérivé non canonique'
+  source_md: 'clone-chat-session-web-92d3e6e0-20261220-plan-step-regen-cw-push.md'
+  sha256_source: '41245935dbde749c3e8b45af7450487ecf60c9c58d412e2fc08e2d5600b160cb'
+rule_zero:
+  regle: 'Les fichiers des sessions précédentes n''existent pas dans cette nouvelle session : tout est à reconstruire à partir de ce document ; état dérivé du disque, jamais de mémoire supposée (KO-L003).'
+  langue: 'FRANÇAIS exclusif (règle d''or n°6 gen-plan)'
+chronologie:
+  - date: '2026-12-04 19:30'
+    session: 'Task 38 / suite 197 — ouverture'
+    livrables: 'Verdict E8-DISP FAIL 1/5 du brouillon → régénération STEP scellée'
+  - date: '2026-12-04 19:50'
+    session: 'Task 38 / suite 198 — clôture'
+    livrables: 'Chaîne G1-G3 exécutée · CW 8/8 · PUSH parité VIDE'
+artefacts:
+  - fichier: 'download/plan-task38-regeneration-step-cw-differes-push.md'
+    description: 'Plan régénéré E8 PASS 5/5'
+  - fichier: 'download/plan-task38-cw-differes-push.md'
+    description: 'Brouillon FAIL (preuve de la dérive corrigée)'
+  - fichier: 'download/rapport-cw-task38-projet.md'
+    description: 'Rapport CW 8/8 + pendances reconduites'
+  - fichier: 'KNOWLEDGE-repo/journal-fails.md'
+    description: 'Entrée E8 FAIL (NON-BLOQUANT, FAIL-CLOSE)'
+decisions:
+  decisions_proprietaire:
+    - decision: '« Le plan doit être élaboré avec gen-plan mode STEP »'
+      consequence: 'Régénération E8 + leçon journalisée'
+    - decision: 'PUSH avec la clé'
+      consequence: 'Voie plugin, parité VIDE'
+  bugs_corriges:
+    - bug: 'Brouillon plan non exécutable'
+      fix: 'Régénération complète E8 PASS 5/5'
+      resultat: 'Leçon « plan non scellé = brouillon »'
+    - bug: 'Faux positifs scanner'
+      fix: '+1 règle d''''adjudication'
+      resultat: '0_DIFFERE_CORRECTABLE'
+drifts:
+  - type: 'INVERSION'
+    avant: 'Brouillon plan « CW différés + PUSH » accepté'
+    apres: 'Rejeté (FAIL 1/5) → plan régénéré STEP'
+    session: 'suite 197'
+    raison: 'Directive gen-plan STEP'
+instructions:
+  - 'Coller le clone dans une session neuve et dire : « Exécute le clone de discussion »'
+  - 'État dérivé du disque (KO-L003) : worklog, verdicts, livrables — jamais la mémoire supposée'
+autoclone: 'Clone auto-référentiel : ré-exécuter clone-chat à la clôture — §1-§3 enrichis, §0/§4-§5 régénérés ; le Markdown demeure l''instantané canonique (le jumeau est une vue dérivée).'
+chain: 'Lignée : clones parent web-220878ed (13 générations, dernier : clone-session-web-220878ed-20261128-task12-optimisation-gen-plan.md) → présent set web-92d3e6e0 (première génération de ce chat).'
