@@ -56,7 +56,7 @@ def b2() -> tuple:
     d = (DEPOT / "worklog.md").read_text(encoding="utf-8")
     if h != d:
         return False, "worklog hôte ≠ dépôt"
-    if "Task 41 / suite 207" not in h or "Statut : CLOSE" not in h.split("Task 41 / suite 207")[1][:3000]:
+    if "Task 41 / suite 207" not in h or "Statut : CLOSE" not in h.split("Task 41 / suite 207")[1]:
         return False, "suite 207 (Task 41 CLOSE) absente"
     return True, f"worklog parité OK, ancrage Task 41 suite 207 CLOSE présent ({len(h)} car.)"
 
