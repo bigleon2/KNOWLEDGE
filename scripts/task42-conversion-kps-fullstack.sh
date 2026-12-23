@@ -73,7 +73,7 @@ NOMENC ; 5 ; 3S205-0552- ; JOINT PIPE ; 2
 NOMENC ; 6 ; 3J037-3093- ; HOSE ; 1
 NOMENC ; 7 ; 3J099-0000-3 ; SCREW M5 ; 1
 ETAPE ; 1 ; Assembler la VALVE COOLANT avec le BOLT et serrer — couple 12~13,5 Nm, clé dynamométrique
-ETAPE ; 2 ; Assembler le JOINT dans le HOSE et serrer avec le CLAMP — collier à environ 0,5 cm du bord (annotation manuscrite : ④ CLAMP → 3J09900182)
+ETAPE ; 2 ; Assembler le JOINT dans le HOSE et serrer avec le CLAMP — collier à environ 0,5 cm du bord (annotation manuscrite : ④ CLAMP → 3J09900482)
 ETAPE ; 3 ; Insérer le JOINT PIPE assemblé dans la VALVE COOLANT puis mettre en place le clip plastique
 ETAPE ; 4 ; Assembler le JOINT dans le HOSE et serrer avec le CLAMP — ne pas connecter sur la valve coolant avec TA-M-3131-100
 ETAPE ; 5 ; Assembler le SCREW M5 puis serrer — couple 9~11 Nm
@@ -121,7 +121,7 @@ verdict_absent "standard-sans-kaku-minuscule" "$(cat /tmp/c42_fiche.json)" "kaku
 APPROB=$(jq -r .approbateur /tmp/c42_fiche.json 2>/dev/null)
 verdict_contient "fidelite-approbateur" "$APPROB" "Fabien BERNAERT"
 ETAPE2=$(jq -r '.etapes[] | select(.ordre==2) | .pointsAttention' /tmp/c42_fiche.json 2>/dev/null)
-verdict_contient "fidelite-annotation" "$ETAPE2" "④ CLAMP → 3J09900182"
+verdict_contient "fidelite-annotation" "$ETAPE2" "④ CLAMP → 3J09900482"
 LIB2=$(jq -r '.etapes[] | select(.ordre==2) | .texte' /tmp/c42_fiche.json 2>/dev/null)
 verdict_contient "fidelite-libelle-et2" "$LIB2" "⑤ JOINT"
 # règles portées par le standard généré (REGLES_ECRITURE_DOC)

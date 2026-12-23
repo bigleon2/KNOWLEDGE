@@ -62,3 +62,10 @@
 - RÉVOCATION PAT (exposé 3 fois dans les directives — rotation recommandée).
 - Lien de partage de discussion (substituts = clones download/).
 - PUSH : NON demandé par la présente directive — aucun exécuté.
+
+## Itération suite 209 (directive 2026-12-23 : itérer sur la fiche — D/F si documenté par Méthodes — PUSH · correct-work (projet) · clone-chat ALL)
+
+- **Vérification D/F (conditionnelle)** : lecture directe de la photo source MO-MF-013-F (colonnes Équipement et Outil et outil à utiliser) + oracle d'extraction parent + PDFs parent — **la dimension D/F de la clé dynamométrique n'est PAS documentée** par le service Méthodes sur la source : op 1 = Équipement « Visseuse 12V » / Outil « Clé dynamométrique » (sans mention D/F), op 2 et 4 = « Douille ø 7 » porte sur la **visseuse** (outil de contrôle de la visseuse marquage jaune), op 5 = « clé dynamo » (sans mention D/F). **Verdict : 0 invention — segment D/F maintenu omis**, trace de vérification datée 23/12/2026 portée dans le seed (pointsAttention ét. 1 et 5).
+- **Itération fidélité effective** : l'annotation manuscrite op 2 de la photo lit « ④ CLAMP → **3J09900482** » (confirmée au zoom ×2, concordante avec l'oracle d'extraction parent) alors que la fiche portait « 3J09900182 » — erreur de transcription Task 40 corrigée de bout en bout : seed.ts → api.test.ts → chaîne S1-S7 (parse + verdict) → exports régénérés.
+- **Re-jeux** : vitest **34/34 PASS** (1 échec en vol corrigé : la trace D/F contenait « dynamométrique », interdit par la règle d'audit zéro-dynamom — réécrite avec la graphie standard « CLE_DYN ») · chaîne S1-S7 **31/31 verdicts OK ×2 rc=0** · renderer 8/8 PASS · poster_validate 0 erreur · pdf_qa (créative) PASS · trim page blanche 3→2 pages · géométrie 841,92×595,92 pt ×2.
+- Livrables régénérés (mêmes noms canoniques) : fiche v2 PDF + HTML, exports rev-D md/json, parse-photo-non-kps.json, zip full stack v2 (62 entrées, 0 node_modules) — contenu mis à jour, miroirs dépôt re-synchronisés.
