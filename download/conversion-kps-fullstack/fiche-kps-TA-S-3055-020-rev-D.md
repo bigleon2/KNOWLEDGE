@@ -1,12 +1,14 @@
 # TA-S-3055-020 rév. D — Sous assemblage du tank fuel
 
 - Modèle : S/P/H
-- Takt Time : 150 s
+- Takt Time : 75 min (4500 s)
+- CYCLE TOTAL : 38 min (2280 s)
+- Charge Cycle/Takt : 50,7 %
 - SWIP : 1
 - Audit KPS C1-C10 : 100 %
 - Règle d'anomalie : En cas d'anomalie pièce, couple ou outil (visseuses marquage jaune P20 / marquage blanc) : arrêter l'opération, isoler la pièce et alerter le Team Leader.
 - Rédacteur : Maxence DEGROOTE (Floteur qualité) · Approbateur : Fabien BERNAERT (Team leader)
-- Vérificateur 1 : Camille DEBRUGNE (Team Leader FLQ / FLQ multilignes) · Vérificateur 2 : Kazumi D. (Assistant production / Quality control (kaku S))
+- Vérificateur 1 : Camille DEBRUGNE (Team Leader FLQ / FLQ multilignes) · Vérificateur 2 : Kazumi D. (Assistant production / Quality control (KAKU S))
 
 ## Nomenclature
 
@@ -24,9 +26,10 @@
 
 ### Étape 1 — Assembler ① VALVE COOLANT avec ② BOLT (x3) et serrer
 - Temps : 57 s (manuel 38 / machine 15 / marche 4)
-- Point clé : Visseuse 12V puis clé dynamométrique — couple 12~13,5 Nm (cible 13 Nm)
+- Point clé : Visseuse 12V puis CLE_DYN - 13 Nm (11,7 ~ 14,3 Nm)
 - Raison : Garantir le couple de serrage et éviter la défaillance de la pièce
 - Contrôle : Couple de serrage
+- Écriture CLE_DYN : {"coupleNm":13} (couple coloré rgb(71, 94, 248) au rendu fiche)
 - Flag qualité : QG2
 
 ### Étape 2 — Assembler ⑤ JOINT PIPE dans ③ HOSE et serrer avec ④ CLAMP
@@ -52,7 +55,8 @@
 
 ### Étape 5 — Assembler ⑦ SCREW M5 et serrer
 - Temps : 10 s (manuel 9 / machine 0 / marche 1)
-- Point clé : Clé dynamométrique — couple 9~11 Nm (cible 10 Nm)
+- Point clé : CLE_DYN - 10 Nm (9 ~ 11 Nm)
 - Raison : Éviter le desserrage et détecter toute pièce oxydée (rouille / défaut d'aspect)
 - Contrôle : Couple de serrage + contrôle aspect
+- Écriture CLE_DYN : {"coupleNm":10} (couple coloré rgb(71, 94, 248) au rendu fiche)
 - Flag qualité : Aucun
