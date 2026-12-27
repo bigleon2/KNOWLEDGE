@@ -183,7 +183,19 @@ PILIERS_ARCHIVE = {
 # (SHARED, INSTALL, ULTRA, README, SYNC-CONTEXT), re-scellement archive aligné (F2).
 # Recalibrage Task 9 (session web-b4d7dd19, 2026-10-12) : 8 → 9 — PM REFACTOR-GUARD
 # v1.7.0 au corpus (décision D009 — 4e famille, bootstrap canonique).
-CORPUS_ATTENDU = 9
+# Recalibrage KO-L003 (session web-225ce9b3, 2026-12-27, trace 1a2b72eb8ad37399 —
+# validation propriétaire « dynamisation de l'arbitre au dépôt (commit + push) ») :
+# 9 → dérivation dynamique — CORPUS_ATTENDU dérivé du listing du corpus certifié du
+# miroir git local (KNOWLEDGE-repo, source R4) : la comparaison hôte↔dépôt demeure un
+# vrai contrôle croisé (jamais tautologique) ; cause racine du recalibrage : commit
+# c3fa68a3 (suite 233) — ajout PM gen-plan v3.53.0 au corpus sans recalibrage de la
+# constante (état certifié origin/main 8f596347 : 10 fichiers) ; repli : 10 (état
+# certifié) si le miroir est indisponible — dérive visible en sortie.
+CORPUS_MIROIR = os.path.join(BASE_DIR, "KNOWLEDGE-repo", "skills", "@mon-ecosysteme")
+CORPUS_ATTENDU = 10  # repli — état certifié origin/main 8f596347
+if os.path.isdir(CORPUS_MIROIR):
+    CORPUS_ATTENDU = len([n for n in sorted(os.listdir(CORPUS_MIROIR))])
+
 
 results = []
 
@@ -207,7 +219,7 @@ def main():
 
     print("=== 1. Corpus canonique @mon-ecosysteme (SHA-256) ===")
     corpus_files = sorted(os.listdir(CORPUS)) if os.path.isdir(CORPUS) else []
-    check(f"{CORPUS_ATTENDU} fichiers présents (Architecture v2.0 — N27, recalibré Task 16 b36f177: dédup PMs → @historique)", len(corpus_files) == CORPUS_ATTENDU,
+    check(f"{CORPUS_ATTENDU} fichiers présents (Architecture v2.0 — N27, dédup PMs → @historique ; dérivation dynamique miroir — KO-L003, recalibrage 2026-12-27 suite 233 rattrapage)", len(corpus_files) == CORPUS_ATTENDU,
           f"{len(corpus_files)} fichiers")
     for fname in corpus_files:
         digest = sha256(os.path.join(CORPUS, fname))
