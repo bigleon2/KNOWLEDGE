@@ -1,7 +1,7 @@
 {
  "script": "routage-skills-agents",
  "version": "1.0.0",
- "tache": "traduire un pdf chinois en français",
+ "tache": "vérifie et corrige ton travail sur le skill correct-work",
  "verdict_complexite": "SIMPLE",
  "criteres_complexite": {
   "multi_livrables": false,
@@ -13,68 +13,64 @@
  "criteres_remplis": 1,
  "skills_recommandes": [
   {
-   "nom": "traduction-zh-fr",
-   "score": 20,
+   "nom": "refactoring-engineering",
+   "score": 15,
    "extraits": [
-    "Déclencher quand la demande concerne : traduction chinois→français, francisation, traduire un PDF chinois, traduire un fichier .md chinois"
+    "Déclencher si la demande mentionne : refactoring, restructuration, opération de refactoring, migration progressive, zéro-régression, refacto"
    ]
   },
   {
-   "nom": "analyse-doc-s4mk2",
-   "score": 5,
+   "nom": "correct-work",
+   "score": 14,
    "extraits": [
-    "Déclencher quand la demande concerne : analyser un ZIP/dossier de mapping TSI avec TOUS ses fichiers liés (PDF, images, textes, sous-dossier"
+    "Déclencher quand la demande concerne : skill de vérification et correction du travail réalisé (erreurs, omissions, incohérences)"
    ]
   },
   {
-   "nom": "charts",
-   "score": 5,
+   "nom": "knowledge-observer",
+   "score": 9,
    "extraits": [
-    "Ne pas déclencher pour la mise en page PDF (pdf), les diaporamas (pptx), les"
+    "Déclencher quand la demande concerne : skill d'observation automatique des sessions pour détecter les patterns d'erreur et améliorer les ski"
    ]
   },
   {
-   "nom": "docx",
-   "score": 5,
+   "nom": "pm-skill",
+   "score": 9,
    "extraits": [
-    "Ne pas déclencher pour les PDF natifs (pdf), les diaporamas (pptx) ni les"
+    "Déclencher quand la demande concerne : exporter ou utiliser un skill de l'écosystème dans une IA externe (ChatGPT, Claude, Gemini…), générer"
    ]
   },
   {
-   "nom": "midi-doc-expert",
-   "score": 5,
+   "nom": "re-curation",
+   "score": 9,
    "extraits": [
-    "Déclencher quand la demande concerne : documenter un mapping TSI validé, générer un document technique MIDI (tableaux de référence MIDI, éta"
+    "\"re-cure\" / \"re-curer\" / \"re-curation\" — alléger un skill LOURD/CRITIQUE ( progressive disclosure)"
    ]
   },
   {
-   "nom": "mise-en-page",
-   "score": 5,
+   "nom": "autonomous-agent",
+   "score": 8,
+   "extraits": []
+  },
+  {
+   "nom": "refactoring-test",
+   "score": 8,
    "extraits": [
-    "Déclencher quand la demande concerne : mettre en page, optimiser la mise en page, corriger des titres orphelins, améliorer la pagination, la"
+    "Ne pas déclencher pour l'EXÉCUTION d'un refactoring (refactoring-engineering) ni pour une vérification post-hoc générique (correct-work)."
    ]
   },
   {
-   "nom": "pdf",
-   "score": 5,
-   "extraits": [
-    "Déclencher quand la demande concerne : produire un PDF (rapport, affiche,"
-   ]
-  },
-  {
-   "nom": "pdf-llm",
-   "score": 5,
-   "extraits": [
-    "Déclencher quand la demande concerne : extraction documentaire PDF vers Markdown + JSON structuré RAG-ready"
-   ]
+   "nom": "agent-creator",
+   "score": 6,
+   "extraits": []
   }
  ],
  "agents_recommandes": [],
  "portegardes_agents": "verdict SIMPLE — délégation d'agents réservée aux cas complexes (>= 2/5 critères, grille PROMPT-GATEWAY §1.6 ; gen-plan §1.17)",
  "metadonnees": {
-  "skills_scannes": 80,
+  "skills_scannes": 123,
   "agents_scannes": 4,
-  "duree_ms": 15.36,
+  "duree_ms": 21.47,
   "langue": "fr (règle d'or n°6 — rappel permanent gen-plan v3.47.0)"
  }
 }

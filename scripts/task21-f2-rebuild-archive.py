@@ -29,6 +29,13 @@ BAK = ARCHIVE.with_suffix(".zip.bak")
 # pour tout autre extra). Traçabilité : chaque retrait = suppression propriétaire
 # publiée, référencée ici avec son commit et sa décision de calibration.
 RETRAITS_SANCTIONNES = {
+    # cascade R3 (session z.ai 2026-12-30, directive propriétaire « effectue les
+    # directives R2 à R4 » — compaction SKILL.md sans perte de performances) :
+    # montées mécaniques KO-L004 gen-plan v3.53.1 + correct-work v2.12.3 — les PMs
+    # supplantés DÉPLACÉS git mv vers skills/@historique/prompts-maitres/<famille>/
+    # — byte-identité vérifiée ci-dessous par la garde anti-perte.
+    "PROMPT-MAITRE-GEN-PLAN-v3.53.0.md",
+    "PROMPT-MAITRE-CORRECT-WORK-v2.12.2.md",
     # cascade gen-plan v3.41.0 (Task 78/79 G1, session web-ecef7f80 2026-11-08 —
     # règle de sondage borné, directive trace 1a1bbf9f403a2865) — re-scellement
     # Task 78 : PM GEN-PLAN v3.40.0 DÉPLACÉ git mv vers

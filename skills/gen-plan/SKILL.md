@@ -1,6 +1,6 @@
 ---
 name: gen-plan
-version: 3.53.0
+version: 3.53.1
 category: ecosystem
 language: fr
 tags:
@@ -11,20 +11,12 @@ tags:
   - ecosystem
 description: >
   Skill de planification de tâches pour assistant IA — 4 modes (M1-M4), 15 étapes (E1-E15),
-  classification Type 1-4, tagging #token, scripts Python uniquement (N3),
-  progressive disclosure R1 (résumés inline, intégraux en references/ à la demande),
-  glossaire alias-eco inline $FACON/$FACON2 (§A — auto-contenu),
-  déclencheurs verbatim « intègre dans le plan d'actions » (E13) et « met à jour » (re-génération $FACON2),
-  mode step SANS AUCUNE validation du propriétaire (seul step-ok en demande, v3.45.0),
-  chaîne correct-work(CIBLE) par étape terminée (v3.44.0) + règle FAIL-CLOSE §1.18 (v3.48.0),
-  garde É1-INSTALL à TOUTE invocation (v3.49.0 — réinstallation INDISPENSABLES ADAPTÉS au plan via
-  le PM INSTALL, fermeture MINIMALE, INSTALLE-POUR-PLAN + point d'entrée AMORÇABLE + SEEDS-FIRST),
-  É1-PROMPT-GATEWAY avec by-pass « déjà-normalisé » (v3.50.0), routage É5-ROUTAGE (v3.47.0)
-  + porte agents COMPLEXE >= 2/5 (§1.17), hook É5-DISCIPLINES (v3.49.0),
-  P2-P8 économie tokens (v3.50.0 : --quiet, contingences grille, PM-INSTALL < 40 Kio,
-  marqueur certification, installation-via-garde normative) ; garde d'entrée mode step (v3.51.0 — sans plan courant : E1-E8 + affichage E7-DISP intégral AVANT tout enchaînement ; variante « gen-plan (step) » espace reconnue), étape 0 SEEDS-FIRST du bootstrap consolidé et préflight non destructif (v3.53.0) — détails de lignage :
-  references/journal-versions.md.
-
+  classification Type 1-4, tagging #token, scripts Python uniquement (N3), progressive
+  disclosure R1, glossaire alias-eco inline (§A), modes step/step-ok/NULL, chaîne
+  correct-work(CIBLE) par étape terminée, garde É1-INSTALL à toute invocation, routage
+  É5-ROUTAGE, économie de tokens P2-P8. Déclencheurs verbatim : « intègre dans le plan
+  d'actions », « met à jour (le plan d'actions) », gen-plan(step) / gen-plan (step) /
+  gen-plan(step-ok) / gen-plan:generate. Lignage intégral : references/journal-versions.md.
 dependencies:
   - skill: correct-work
     version: ">=2.4.0"
@@ -63,16 +55,14 @@ read_when:
 - Toute demande impliquant plusieurs étapes séquentielles avec des livrables
 - `gen-plan:generate(<description>)` — génération d'un plan auto-exécutable
 
-## §0 — Contexte Système (SHARED v1.7.53)
+## §0 — Contexte Système (SHARED v1.7.54)
 
-> Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL
-> Conventions : kebab-case (dossiers/fichiers) | semver (versions) | #token (tags) | {{VARIABLE}} (variables) | @mon-ecosysteme/ (PMs) | @historique/ (archive documentaire des versions — R4 git mv byte-identité, R2 jamais éditer, jamais source d'installation KO-L003)
-> Règle Zéro : skills auto-contenus, versionnés semver, registre KB source de vérité, dépendances YAML, cross-references bidirectionnelles.
-> Langue : FRANÇAIS exclusif pour tous les échanges avec le propriétaire (règle d'or n°6 gen-plan — directive 2026-10-31, renforcée 2026-11-06) : dès le PREMIER mot de toute session ou reprise, la langue d'un message, d'un résumé de continuation ou d'un canal ne dérive JAMAIS la réponse ; toute dérive est corrigée immédiatement.
-> Règles d'or & lecture SHARED à l'exécution (directive propriétaire 2026-11-06 — SHARED §9) : tout skill/agent/script exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or de l'écosystème (résumé §9 — canonique gen-plan §1.5).
-> Référence canonique skill/agent (directive propriétaire 2026-11-07 — SHARED §0/§1.2) : toute référence à « mon skill X »/« mon agent X » désigne la forme installée à la racine `skills/X/SKILL.md`, JAMAIS le prompt maître du corpus `@mon-ecosysteme/` (ex-nommé `@PM-SKILLS/`) — les PMs sont des spécifications générées mécaniquement (KO-L004), les skills installés sont les formes exécutables.
-
-**RAPPEL PERMANENT — LANGUE DU DIALOGUE (règle d'or n°6 durcie, v3.47.0 — directive propriétaire trace 1a2025ce4a6ed095, rappel à CHAQUE exécution AVANT tout autre)** : dialogue en FRANÇAIS exclusif — JAMAIS de chinois ni d'anglais, dès le PREMIER mot de tout message, TODO, fenêtre de tâches, résumé de continuation ou livrable ; toute dérive est CORRIGÉE IMMÉDIATEMENT dans le même message et journalisée au worklog ; artefacts techniques verbatim exceptés (code, CLI, identifiants d'API).
+> Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL.
+> Conventions : kebab-case (dossiers/fichiers) | semver (versions) | #token (tags) | {{VARIABLE}} (variables) | @mon-ecosysteme/ (PMs — spécifications générées mécaniquement, jamais installés) | @historique/ (archive documentaire R4 : git mv byte-identité, jamais édité, jamais source d'installation).
+> Règle Zéro : skills auto-contenus, versionnés semver, registre KB source de vérité, dépendances YAML frontmatter, cross-references bidirectionnelles.
+> Langue : FRANÇAIS exclusif pour tous les échanges avec le propriétaire (règle d'or n°6) — dès le premier mot de toute session ou reprise ; la langue d'un message utilisateur ou d'un canal ne dérive JAMAIS la réponse ; toute dérive est corrigée immédiatement (rappel à chaque exécution, avant tout autre).
+> Référence canonique skill/agent : « mon skill X » = forme installée skills/X/SKILL.md, JAMAIS le PM du corpus @mon-ecosysteme/ (directive 2026-11-07).
+> Lecture à l'exécution (SHARED §9) : tout skill/agent/script exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or (résumé §9 — canonique gen-plan §1.5). Intégral §0-§1.2 : `PROMPT-MAITRE-SHARED.md` (source unique R4).
 
 ## §1 — Spécification fonctionnelle
 
@@ -88,16 +78,13 @@ read_when:
 
 ### §1.2bis Hooks patterns avancés (v3.13.0, phase N20 — table intégrale déplacée R1 v3.50.0 : `references/protocoles-detailles.md` §hooks-patterns)
 
-<!-- PATTERN:GEN-PLAN-HOOKS-PATTERNS-v1.0.0 -->
 
 **9 hooks normatifs** — intégral (mécanique + arbitres) : `references/protocoles-detailles.md` §hooks-patterns (Answer key E1 · answer-key-checker E7/E8 · E7-DISP · Graph Diamond E9-E14 · Sondage borné · Observer E15 · E5-POIDS · R2-CACHE · É5-DISCIPLINES v3.49.0).
 
 **Hook E1-RES** : 4 vérifications AVANT analyse — intégral : `references/protocoles-detailles.md` (E1-RES).
 **Hook E7-DISP** : affichage obligatoire, 6 points, garde bloquante (fenêtre native v3.39.0) — intégral : `references/protocoles-detailles.md` (point 6).
 
-<!-- FIN-PATTERN:GEN-PLAN-HOOKS-PATTERNS-v1.0.0 -->
 
-<!-- RÉSUMÉ v3.50.0 — table intégrale déplacée R1/R4 byte-identité : references/protocoles-detailles.md (§hooks-patterns) -->
 
 ### §1.3 Normes
 
@@ -168,7 +155,7 @@ R4 ne jamais dupliquer · R5 journaliser · R6 auto-adaptation sans duplication.
 
 La délégation à un agent (contexte plein — coût élevé) est JUSTIFIÉE uniquement en cas COMPLEXE : verdict >= 2/5 critères du script de routage (multi_livrables, multi_domaines >= 3 skills, horizon_long, parallele, integration_externe). En dessous : skills directs, aucun agent (motif journalisé — portegardes_agents). **Matrice DYNAMIQUE** (objectifs .agent lus à l'exécution — R4) : verdict COMPLEXE = PORTE, score = MOTEUR, décision finale E5/E7 avec poids-chargement ; recommandation par `routage-skills-agents.py` (sous-tâches multi-phases d'un cas complexe).
 
-### §1.18 Règle FAIL-CLOSE — correction obligatoire des FAILS à la fermeture d'étape (v3.48.0 — créée v3.41.0, directive propriétaire trace 1a1bb8a4a78f2bfd, citation verbatim archivée @historique/worklog)
+### §1.18 Règle FAIL-CLOSE — correction obligatoire des FAILS à la fermeture d'étape (v3.48.0)
 
 - **Invariant (anti-report)** : une étape (et tout groupe qui la contient) ne peut PAS passer `[TERMINÉ]` avec au moins un FAIL ouvert — y compris NON BLOQUANT ; correction IMMÉDIATE avant fermeture de l'étape, aucun report, aucune liste « connu/non gênant ».
 - **Journal obligatoire** : chaque FAIL journalisé append-only dans `journal-fails.md` (8 champs : découverte → correctif → horodatage de correction) ; entrée FERMÉE à la correction ; une étape ne se ferme que si TOUTES ses entrées sont fermées ; jamais écrasé ni élagué (R4/R5).
@@ -243,7 +230,7 @@ Si activé : consultation de `{{KB_PATH}}` (Protocole de Découverte SHARED §2.
 Résumé des plages clés (grille complète : `references/grille-token.md`) :
 
 - **Plages** : planification 800-1500 · exécution simple 2000-5000 · complexe 10000-20000 #token ; coefficients 0.8x → 1.5x (ECO 0.7x, VIEUX PC 0.5x).
-- **Contingences (preuves : `references/grille-token.md`)** : **profil frais local ×3-4** (v3.28.1) ; **appels API en masse ×2-3** (429/backoff, v3.28.1) ; **récupération externe bloquée ×3-4** (WAF/SPA, v3.28.2) ; **reprise de session (garde rc=0) : 300-800 #token** et **réinstallation dirigée : ≈ 50 000 #token** (v3.50.0 — jamais de réinstallation planifiée sans verdict rc≠0, P8) ; **É5-ROUTAGE** : ~300 #token par plan (R4 + poids sous le seuil CRITIQUE).
+- **Contingences (preuves : `references/grille-token.md`)** : **profil frais local ×3-4** (v3.28.1) ; **appels API en masse ×2-3** (429/backoff, v3.28.1) ; **récupération externe bloquée ×3-4** (WAF/SPA, v3.28.2) ; **reprise de session (garde rc=0) : 300-800 #token** et **réinstallation dirigée : ≈ 50 000 #token** (v3.50.0) ; **É5-ROUTAGE** : ~300 #token par plan (R4 + poids sous le seuil CRITIQUE).
 
 ---
 
@@ -265,7 +252,6 @@ Tous les scripts générés en Python — aucun script shell, portabilité cross
 ### §5.5 Mode step — structure hiérarchique et état d'avancement (résumé — intégral : `references/protocoles-detailles.md`)
 
 **Couche d'organisation transverse (v3.25.0, tous modes — portes de confirmation EXCLUSIVES au mode step-ok, v3.45.0 : step et NULL n'en demandent JAMAIS)** : **groupe `G<k>`** (correct-work(groupe)) → **sous-groupes `SG<k>.<j>`** (lot 2-5 tâches) → **tâches `T<k>.<j>.<i>`** (tag #token) ; statuts dérivés du disque (KO-L003) : `[À FAIRE]`/`[EN COURS]`/`[TERMINÉ]`/`[BLOQUÉ]`/`[REPORTÉ]`, compteurs n/m ; **garde d'entrée v3.51.0 : sans plan courant valide, E1-E8 complet + E7-DISP intégral AVANT l'ouverture du premier groupe — jamais d'exécution d'un plan non affiché dans la session courante (intégral : protocoles-detailles.md Extension v3.51.0)** ; cadence : fenêtre native au début, PLAN-AFFICHE + tableau à l'ouverture de groupe, mise à jour à chaque fin de groupe, tableau final + verdict à la clôture ; couche de LECTURE orthogonale, Graph Diamond dès preuve d'indépendance, groupes plats normalisés à l'ouverture (R6/R2).
-### §5.6 Journal des versions (entrée courante — archive intégrale et mécanique de migration : `references/journal-versions.md`)
+### §5.6 Journal des versions (entrée courante — intégral et mécanique de migration : `references/journal-versions.md`)
 
-- **v3.53.0 (2026-12-18, web-220878ed — suite 233, trace 1a289bc1c0924be5 : tests $FACON2 fonctionnels et de performances « gen-plan (step) » + gen-plan — objectif 100 %)** : correctifs structurels du bootstrap consolidé v1.10.8 — **FL-1** étape 0 SEEDS-FIRST (`etape0_seeds` : exécuteurs du bootstrap, 3 seeds et corpus matérialisés repo→hôte AVANT dry-run/sweep/certification — œuf-poule « l'exécuteur exige le corpus déjà présent » fermé ; reproduit et prouvé en réel : garde R2 gen-link débloquée → installation pipeline 68 étapes, corpus 9 fichiers, archive v2.5 round-trip) ; **FL-2** préflight NON destructif (git stash --include-untracked remplace reset --hard — destruction réelle de la sync gen-link v2.1.0 constatée et journalisée) ; cascade KO-L004 complétée (lag suite 232 résorbé) : pin ECO_SKILLS gen-plan 3.53.0, 5 lignes vives disciplines recalibrées (context/fleet/graph/harness/loop), KB v3.53.0, PM v3.53.0 généré mécaniquement (pendance PM v3.52.0 supplantée), SHARED/PM-INSTALL recalibrés par le générateur, README corpus v2.1.24, historique par skill, gen-link.md créé (rattrapage) ; drift gen-link dépôt 1.0.0→2.1.0 rattrapé (garde R2 débloquée) ; re-exécution requête gen-link 99 % (harnais 21/21 ×2 kit v4 + références, capture n°4 re-consignée). MINOR — additions pures + recalibrage pins, déclencheurs §A inchangés (non-régression) ; lignage intégral : references/journal-versions.md.
-
+> **v3.53.1 (2026-12-30)** — compaction R3/A1-A5 (directive propriétaire « effectue les directives R2 à R4 », rapport RAPPORT-EXECUTION-D1D6) : description frontmatter compactée (mots-clés de routage conservés verbatim), §5.6 borné au présent renvoi, §0 compacté (mêmes conventions, intégral au SHARED vivant — source unique R4), citations de version inline rognées au numéro, commentaires de bookkeeping PATTERN retirés. Zéro coupe fonctionnelle : §A verbatim inchangé, read_when intact, contrats numériques intacts. Lignage intégral : `references/journal-versions.md`.

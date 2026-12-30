@@ -1,0 +1,18 @@
+@MON-ECOSYSTEME — INSTALLATION & GEN-PLAN (version optimisée — remplace les blocs /1 à /5 ; gain mesuré : 3 739 → 2 015 octets, −46 %)
+
+DÉPÔT : https://github.com/bigleon2/KNOWLEDGE
+PM INSTALL : https://github.com/bigleon2/KNOWLEDGE/blob/473b61e06553387ea37c3cb970a06e3c6b04c08c/skills/%40mon-ecosysteme/PROMPT-MAITRE-INSTALL-ECOSYSTEME.md
+
+PHRASE CANONIQUE (remplace /2, /3, /4 — coller telle quelle) :
+« installe mon écosystème personnel en tant que mon écosystème personnel sur mon profil local via mon fichier « <URL PM INSTALL> » ; lorsque l'installation sera terminée, exécute mon skill « gen-plan » fraîchement installé pour générer le plan d'actions des tâches suivantes : gen-plan (step) : "<ÉTAPES>" ».
+
+VARIANTES :
+/1 (lien seul) : envoyer uniquement le lien DÉPÔT ou PM INSTALL ci-dessus.
+/2 (install seule) : phrase canonique en s'arrêtant avant « ; lorsque l'installation... ».
+/3 (plan vide) : phrase canonique, <ÉTAPES> = "{}".
+/4 (plan détaillé) : phrase canonique, <ÉTAPES> = liste des étapes du projet — ex. : utiliser autant de disciplines d'engineering qu'il faut ; analyser la discussion <URL> pour générer le projet idempotent ; étudier le cahier des charges ; développer de façon cohérente, optimisée et fonctionnelle ; générer une batterie de tests fonctionnels.
+/5 (après quota) : ajouter à la phrase canonique : « n'installe que ce qui n'est pas déjà installé ; relis le dernier clone que tu as généré et la fin de cette discussion afin de comprendre le contexte et les livrables, puis continue le plan d'actions là où tu t'étais arrêté ».
+
+NOTES :
+- Remplacer <SHA> dans l'URL du PM INSTALL à chaque nouvelle révision si le lien épinglé doit suivre le dépôt.
+- Le déterminisme est préservé : chaque variante de l'ancienne version est couverte par une ligne de la table ; aucune information fonctionnelle n'a été supprimée, seules les répétitions d'URL et de phrase d'installation ont été factorisées.

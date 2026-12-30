@@ -880,3 +880,16 @@ Task ID: 2 — gen-plan (step) : Task 122 / suite 202 — tests PM-INSTALL + E1-
 - Statut : CLOSE.
 
 ---
+
+## [2026-12-30 23:55 UTC] Directives R2-R4 — compaction SKILL.md gen-plan/correct-work + montées v3.53.1/v2.12.3
+
+- Directive propriétaire (gen-plan mode NULL) : « effectue les directives R2 à R4 (je vais révoquer mon PAT tout à l'heure) » — exécution des directives restantes du programme d'optimisation (rapport RAPPORT-EXECUTION-D1D6).
+- Routage normatif N2 par couche touchée (check-tool-routing, Task 22 D006) : **skills modifiés → skill-creator** (gen-plan + correct-work SKILL.md compactés ; 116+ SKILL.md sweep §0 v1.7.53→v1.7.54) · **PMs corpus → agent-creator** (PM v3.53.1 + v2.12.3 générés mécaniquement, PMs supplantés archivés R4) · **script → script-creator** (scripts/compacter-skills-r3.py, substitutions verrouillées + preuve §A byte-exact) · **infrastructure → script-mon-ecosysteme-infrastructure** (generer-pm-skill.py drift résorbé, check-ecosysteme-integrity.py pins 3.53.1/2.12.3, F2 RETRAITS_SANCTIONNES +2).
+- R3 — compaction SANS perte de performances : gen-plan SKILL.md 30 036 → 27 111 o (−9,7 %) ; correct-work 32 320 → 29 730 o (−8,0 %) — descriptions frontmatter compactées (1 491→641 / 1 211→645 o), §0 compactés (source unique SHARED R4), §5.6/§12/§10.1bis/§2.6 en renvois vers archives existantes, citations inline rognées. PREUVES de non-régression : §A des 2 skills byte-exact IDENTIQUES (diff), read_when IDENTIQUES, verdict de routage + top-8 IDENTIQUES avant/après, correct-work toujours routé (score 14). Drift résorbé : PM correct-work v2.12.2 portait titre/cible « v2.12.1 » ( KO-L003 — journalisé) ; SHARED §6.1 ligne correct-work stale v2.12.1/v2.11.0 → v2.12.3.
+- Montées KO-L004 : gen-plan v3.53.0→v3.53.1, correct-work v2.12.2→v2.12.3 (PATCH — coupes sans changement de contrat) ; PMs régénérés mécaniquement (PM gen-plan 1 416 L compact, PM correct-work 808 L) ; miroirs §4 description alignés sur les formes compactes ; PMs supplantés archivés @historique/prompts-maitres/ (byte-identité anti-perte 2/2) ; SHARED v1.7.54, PM-INSTALL v1.10.15 ; KB + pins recalibrés.
+- R2 : profil local synchronisé sur f028407 (corpus 9 fichiers, garde fichiers_manquants []) — profil COMPLET + git repo = hôte propriétaire (git pull restant).
+- R4 : GITHUB-INSTALL-OPTIMISE.txt publié au dépôt (download/) — adoption du TXT optimisé (−46 %).
+- Précision cascade R3 : 9 lignes vives recalibrées gen-plan v3.53.0→v3.53.1 (context/fleet/graph/harness/loop/memory/refactoring-engineering/refactoring-test/spec-driven — vérifié cohérence 61/61) ; PM correct-work v2.12.2 archivé aux octets certifiés du manifeste (SHA 4481dcd3… — la réparation d'identité v2.12.1→v2.12.2 vit dans la lignée de v2.12.3, l'artefact historique demeure tel que scellé) ; arbitre verify-correct-work recalibré (pin 2.12.3 + PM v2.12.3).
+- Statut : CLOSE.
+
+---

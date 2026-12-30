@@ -1,26 +1,29 @@
 {
-  "mode": "check",
+  "mode": "generate",
   "date": "2026-12-30",
-  "familles": {
-    "gen-plan": {
-      "skill": "3.53.0",
-      "pm": "PROMPT-MAITRE-GEN-PLAN-v3.53.0.md",
-      "etat": "COHERENT"
+  "dry_run": false,
+  "familles": [
+    {
+      "famille": "gen-plan",
+      "old": "3.53.0",
+      "new": "3.53.1",
+      "yaml_subs": 1,
+      "coverage_missing": [
+        "1.15",
+        "1.17",
+        "1.18"
+      ],
+      "skill_sections": 37,
+      "pm_sections": 57
     },
-    "correct-work": {
-      "skill": "2.12.2",
-      "pm": "PROMPT-MAITRE-CORRECT-WORK-v2.12.2.md",
-      "etat": "COHERENT"
-    },
-    "clone-chat": {
-      "skill": "2.3.2",
-      "pm": "PROMPT-MAITRE-CLONE-CHAT-v2.3.2.md",
-      "etat": "COHERENT"
-    },
-    "refactor-guard": {
-      "skill": "1.8.2",
-      "pm": "PROMPT-MAITRE-REFACTOR-GUARD-v1.8.2.md",
-      "etat": "COHERENT"
+    {
+      "famille": "correct-work",
+      "old": "2.12.2",
+      "new": "2.12.3",
+      "yaml_subs": 0,
+      "coverage_missing": [],
+      "skill_sections": 40,
+      "pm_sections": 65
     }
-  }
+  ]
 }

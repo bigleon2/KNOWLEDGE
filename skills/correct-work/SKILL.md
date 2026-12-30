@@ -1,6 +1,6 @@
 ---
 name: correct-work
-version: 2.12.2
+version: 2.12.3
 category: ecosystem
 language: fr
 tags:
@@ -11,17 +11,11 @@ tags:
   - kb-integration
 description: >
   Skill de vérification et correction du travail réalisé (erreurs, omissions, incohérences).
-  5 étapes, 4 modes (PROJET/CIBLE/DIRECT/AVEUGLE),
-  support multi-cibles, couplage gen-plan OBLIGATOIRE (dernière version installée) à l'Étape 1,
-  plan d'actions des CORRECTIFS via gen-plan en mode STEP (contrat §1.5bis — v2.10.0 ré-intégré, v2.11.0),
-  intégration KB (Registre, kb_path, --kb-skill),
-  délégation alias-eco (mode PROJET — tenue du registre des phrases récurrentes, v2.8.0),
-  mode PROJET « bloc par bloc » PAR DÉFAUT (v2.12.0 — ex-option `--bloc` v2.9.0 : correct-work(projet) ≡ correct-work (projet) --bloc, vérification bloc par bloc, verdict par bloc),
-  re-jeux et cache de verdicts (§1.4bis, v2.12.2 : contrôles mécaniques NON-preuve via `scripts/cache-verdicts.py` à entrées inchangées — JAMAIS le verdict final ni le mode AVEUGLE),
-  matrice de décision agent/skill (statique + dynamique KB),
-  matrice de couverture des versions v1.0.0 → v2.12.2 (best-of — chaque avantage durable présent ou supplanté documenté, §12, v2.12.2),
-  métriques de performance.
-  Contrôler la cohérence avant de livrer ce que tu viens de produire.
+  5 étapes, 4 modes (PROJET/CIBLE/DIRECT/AVEUGLE), support multi-cibles, couplage gen-plan
+  OBLIGATOIRE à l'Étape 1, plan des correctifs via gen-plan mode STEP (§1.5bis), intégration
+  KB (kb_path, --kb-skill), mode PROJET « bloc par bloc » PAR DÉFAUT (§1.7), re-jeux et
+  cache de verdicts (§1.4bis), métriques de performance. Contrôler la cohérence avant de
+  livrer ce que tu viens de produire. Lignage : @historique/historiques-par-skill/correct-work.md.
 dependencies:
   - skill: gen-plan
     version: ">=3.22.0"
@@ -41,20 +35,16 @@ read_when:
   - Ne pas déclencher hors de ce périmètre (convention protocole, Task 28).
 ---
 
-## §0 — Contexte Système (SHARED v1.7.53)
+## §0 — Contexte Système (SHARED v1.7.54)
 
-> Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL
-> Conventions : kebab-case (dossiers/fichiers) | semver (versions) | #token (tags) | {{VARIABLE}} (variables) | @mon-ecosysteme/ (PMs) | @historique/ (archive documentaire des versions — R4 git mv byte-identité, R2 jamais éditer, jamais source d'installation KO-L003)
-> Règle Zéro : skills auto-contenus, versionnés semver, registre KB source de vérité, dépendances YAML, cross-references bidirectionnelles.
-> Langue : FRANÇAIS exclusif pour tous les échanges avec le propriétaire (règle d'or n°6 gen-plan — directive 2026-10-31, renforcée 2026-11-06) : dès le PREMIER mot de toute session ou reprise, la langue d'un message, d'un résumé de continuation ou d'un canal ne dérive JAMAIS la réponse ; toute dérive est corrigée immédiatement.
-> Règles d'or & lecture SHARED à l'exécution (directive propriétaire 2026-11-06 — SHARED §9) : tout skill/agent/script exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or de l'écosystème (résumé §9 — canonique gen-plan §1.5).
-> Référence canonique skill/agent (directive propriétaire 2026-11-07 — SHARED §0/§1.2) : toute référence à « mon skill X »/« mon agent X » désigne la forme installée à la racine `skills/X/SKILL.md`, JAMAIS le prompt maître du corpus `@mon-ecosysteme/` (ex-nommé `@PM-SKILLS/`) — les PMs sont des spécifications générées mécaniquement (KO-L004), les skills installés sont les formes exécutables.
+> Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL.
+> Conventions : kebab-case (dossiers/fichiers) | semver (versions) | #token (tags) | {{VARIABLE}} (variables) | @mon-ecosysteme/ (PMs — spécifications générées mécaniquement, jamais installés) | @historique/ (archive documentaire R4 : git mv byte-identité, jamais édité, jamais source d'installation).
+> Règle Zéro : skills auto-contenus, versionnés semver, registre KB source de vérité, dépendances YAML frontmatter, cross-references bidirectionnelles.
+> Langue : FRANÇAIS exclusif pour tous les échanges avec le propriétaire (règle d'or n°6) — dès le premier mot de toute session ou reprise ; toute dérive est corrigée immédiatement.
+> Référence canonique skill/agent : « mon skill X » = forme installée skills/X/SKILL.md, JAMAIS le PM du corpus @mon-ecosysteme/ (directive 2026-11-07).
+> Lecture à l'exécution (SHARED §9) : tout skill/agent/script exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or (résumé §9 — canonique gen-plan §1.5). Intégral §0-§1.2 : `PROMPT-MAITRE-SHARED.md` (source unique R4).
 
-## §0 — RÈGLE ZÉRO (résumé de SHARED §0)
-
-Les fichiers des sessions précédentes n'existent pas dans une nouvelle session : tout est
-à reconstruire à partir des documents de la lignée. Ne jamais utiliser le verbe « conserver ».
-Voir `PROMPT-MAITRE-SHARED.md §0` pour la règle complète.
+Règle zéro (résumé SHARED §0) : les fichiers des sessions précédentes n'existent pas dans une nouvelle session — tout est à reconstruire à partir des documents de la lignée ; ne jamais utiliser le verbe « conserver ». Intégral : `PROMPT-MAITRE-SHARED.md §0`.
 
 ## §A — DÉCLENCHEURS
 
@@ -138,7 +128,7 @@ Si `{{KB_ENABLED}}` est `true`, correct-work utilise le Registre KB :
 - **Matrice dynamique** : construite à l'exécution en scannant `KNOWLEDGE.md` (SHARED §2.3)
 - **verify-cross.py --mode correct-work** : 8 checks KB spécifiques
 
-### §1.7 Mode PROJET « bloc par bloc » — PAR DÉFAUT (v2.12.0 — ex-option `--bloc` v2.9.0)
+### §1.7 Mode PROJET « bloc par bloc » — PAR DÉFAUT (v2.12.0)
 
 Le mode **bloc par bloc** est le comportement PAR DÉFAUT du mode PROJET (v2.12.0) : `correct-work(projet)` ≡ `correct-work (projet) --bloc` — le déclencheur `--bloc` est conservé comme synonyme explicite (R2, jamais de retrait). La vérification complète du projet est menée **bloc par bloc** — le projet est décomposé en BLOCS explicites (groupes et sous-groupes du plan d'actions, ou livrables nommés) et les Étapes 2 à 5 sont appliquées à chaque bloc successivement.
 
@@ -226,26 +216,7 @@ Le mode **bloc par bloc** est le comportement PAR DÉFAUT du mode PROJET (v2.12.
 
 ### §2.6 Logging worklog
 
-Voir SHARED §1.4 pour le format. Spécifiquement pour correct-work :
-
-```markdown
----
-Task ID: [task-id]
-Agent: correct-work v2.11.0
-Task: Vérification [mode] de [cible]
-
-Work Log:
-- Étape 1 : Plan d'actions créé via gen-plan (dernière version installée)
-- Étape 2 : N erreurs détectées
-- Étape 3 : N conflits structurels
-- Étape 4 : N interactions vérifiées
-- Étape 5 : Cohérence vérifiée
-
-Stage Summary:
-- N problèmes trouvés, N corrections appliquées
-- Verdict : [PASS|PASS AVEC RÉSERVES|FAIL]
-```
-
+Format : SHARED §1.4 (référence unique — l'intégral du format canonique y vit, R4). Spécifique correct-work : l'entrée consigne le mode, la cible, les verdicts par étape (E1-E5) et le verdict final avec preuves JSON.
 ### §2.7 Critères de sévérité
 
 | Sévérité | Label | Description | Action requise |
@@ -351,20 +322,9 @@ Ces checklists sont intégrées dans la section §4 du SKILL.md. Elles sont divi
 - [ ] Worklog mis à jour
 ```
 
-### §10.1bis Mode PROJET bloc par bloc (PAR DÉFAUT — v2.12.0 ; ex-option `--bloc` v2.9.0)
+### §10.1bis Mode PROJET bloc par bloc (PAR DÉFAUT — intégral normatif : §1.7)
 
-```markdown
-### Décomposition en blocs
-- [ ] Blocs identifiés et listés explicitement (groupes/sous-groupes du plan ou livrables)
-- [ ] Étapes 2-5 appliquées à chaque bloc successivement
-
-### Verdicts
-- [ ] Verdict assigné par bloc (critères §10.5)
-- [ ] Corrections re-vérifiées bloc par bloc (max 2 rounds par bloc — SHARED §4.4)
-- [ ] Table « Blocs vérifiés » présente dans le rapport
-- [ ] Verdict global = pire des verdicts de blocs (§1.4), consigné avec la table
-```
-
+> Checklist intégrée au contrat §1.7 : blocs identifiés et listés explicitement au rapport · étapes 2-5 appliquées à chaque bloc · verdict par bloc (critères §10.5) · corrections re-vérifiées bloc par bloc (max 2 rounds — SHARED §4.4) · table « Blocs vérifiés » au rapport · verdict global = pire des verdicts de blocs (§1.4).
 ### §10.2 Mode CIBLE
 
 ```markdown
@@ -493,20 +453,6 @@ Ces checklists sont utilisées pendant l'exécution du skill (Étapes 2-5). Elle
 - Planchers directionnels plutôt qu'égalité stricte (leçon E21) pour tout critère couplant
   une valeur à un artefact vivant
 
-## §12 — MATRICE DE COUVERTURE DES VERSIONS (best-of v1.0.0 → v2.12.0 — chaque avantage durable PRÉSENT ou supplanté documenté, jamais de ressuscitation d'un retrait délibéré R2 ; sources : `@historique/historiques-par-skill/correct-work.md` + inventaire Task 60 D601)
+## §12 — MATRICE DE COUVERTURE DES VERSIONS (renvoi — v1.0.0 → v2.12.2)
 
-| Version | Apport durable | Statut v2.12.0 |
-|---|---|---|
-| v1.0.0 | Vérification basique (5 étapes) | ✓ §1.3 |
-| v2.0.0/v2.1.0 | Mode CIBLE + rapport exploitable ; intégration gen-plan Étape 1 | ✓ §1.2/§2.4/§1.5 |
-| v2.2.0 | Registre KB, kb_path, --kb-skill, matrice dynamique | ✓ §1.6 |
-| v2.3.0 | Extraction socle SHARED (R4) | ✓ — décentralisé (renvois §3.2, corrige-ecosysteme v2.0) |
-| v2.4.0 | Multi-cibles, métriques, checklists op., scripts/+evals/, hook E8 | ✓ §1.4/§2.8/§10b/§2.3 |
-| v2.5.0/v2.5.1 | Unification schéma evals skill-creator ; Description Optimization | ✓ §2.3 + description/evals/ |
-| v2.6.0 | Mode AVEUGLE (Second Opinion), max 2 rounds | ✓ §1.2/§1.3/§10.4 |
-| v2.7.0 | Couplage gen-plan OBLIGATOIRE + ARRÊT EXPLICITE | ✓ §1.5 (plancher supplanté → 3.22.0, §1.5bis) |
-| v2.8.0 | Délégation alias-eco (registre phrases récurrentes) | ✓ §10.1 Phase 2 |
-| v2.9.0 | Mode PROJET « bloc par bloc » `--bloc` | ✓ §1.7/§10.1bis (devenu PAR DÉFAUT — v2.12.0) |
-| v2.10.0 | Contrat §1.5bis correctifs mode STEP | ✓ RÉ-INTÉGRÉ (perdue au recyclage 2026-11-06 — contrat reconstitué plan-task59 D591) |
-| v2.12.0 | Mode PROJET « bloc par bloc » PAR DÉFAUT (≡ `--bloc` synonyme conservé R2 ; monolithique supplanté — directive 1a1fa10c71573105 réappliquée Task ID 11 après recyclage) | ✓ §1.7/§A/§1.2/§10.1/§10.4/§12 |
-| v2.12.2 | Re-jeux et cache de verdicts (§1.4bis) — contrôles mécaniques non-preuve via `cache-verdicts.py`, verdict final / mode AVEUGLE / preuves ×2 toujours réels | ✓ §1.4bis |
+> Intégrale : `skills/@historique/historiques-par-skill/correct-work.md` + inventaire Task 60 D601 (sources citées par la matrice historique). Best-of : chaque avantage durable v1.0.0 → v2.12.2 est PRÉSENT au SKILL.md concerné ou supplanté documenté — jamais de ressuscitation d'un retrait délibéré (R2). Points saillants conservés ici : 5 étapes (v1.0.0 §1.3) · mode CIBLE + rapport (v2.0.0 §1.2/§2.4) · KB (v2.2.0 §1.6) · multi-cibles/métriques/checklists (v2.4.0 §1.4/§2.8/§10b) · AVEUGLE (v2.6.0 §1.2) · couplage gen-plan (v2.7.0 §1.5) · alias-eco (v2.8.0 §10.1) · bloc par bloc PAR DÉFAUT (v2.9.0→v2.12.0 §1.7) · correctifs mode STEP (v2.10.0 §1.5bis) · cache de verdicts (v2.12.2 §1.4bis).
