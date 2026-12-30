@@ -893,3 +893,11 @@ Task ID: 2 — gen-plan (step) : Task 122 / suite 202 — tests PM-INSTALL + E1-
 - Statut : CLOSE.
 
 ---
+
+## [2026-12-30 23:59 UTC] PUSH effectif R2-R4 — publication origin/main
+
+- PUSH (clé propriétaire, voie GIT_ASKPASS éphémère — jeton jamais persisté, askpass détruit, scan-jetons pré-push rc=0 sur 145 fichiers) : f028407..8b6d6b5 accepté.
+- RÉVOCATION PAT rappelée (KO-L009) — le propriétaire a annoncé la révocation (« je vais révoquer mon PAT tout à l'heure »).
+- Statut : CLOSE.
+
+---
