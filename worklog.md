@@ -854,3 +854,21 @@ Task ID: 2 — gen-plan (step) : Task 122 / suite 202 — tests PM-INSTALL + E1-
 - D006 — clone-chat (ALL) : set de clones régénéré après PUSH (clones commités au dépôt local pour parité B2/B7 ; aucune seconde poussée non demandée — état tracé honnêtement).
 - Pendances propriétaire-seul reconduites SANS invention d'action : **RÉVOCATION PAT (exposée 4 fois — rotation recommandée immédiatement)** · lien de partage discussion (substituts = clones download/) · mouvement GIF (Task 11).
 - Statut : EN COURS (chaîne D004-D006 à l'exécution).
+
+## [2026-12-30 23:10 UTC] Directives D1-D6 — compaction du corpus @mon-ecosysteme (session z.ai, rapport RAPPORT-OPTIMISATION-TOKENS)
+
+- Directive propriétaire (gen-plan mode NULL, exécution classique sans portes) : « effectue les directives D1 à D6 » — application au dépôt des directives du rapport d'optimisation de tokens (session 2026-12-30).
+- Routage normatif N2 par couche touchée (check-tool-routing, Task 22 D006) : **skills modifiés → skill-creator** (116 SKILL.md propagés par sweep §0 v1.7.53) · **PMs corpus → agent-creator** (4 PMs familles + PM-INSTALL compactés) · **script créé → script-creator** (scripts/compacter-corpus-d1d6.py, stdlib, idempotent ×2) · **infrastructure → script-mon-ecosysteme-infrastructure** (generer-pm-skill.py étendu, check-ecosysteme-integrity.py recalibré 10→9).
+- D1 — PM stale v3.49.0 purgé du corpus (238 304 o) : doublon résiduel d'un git mv historique incomplet — l'archive @historique/prompts-maitres/gen-plan/ détenait déjà le byte-identique (SHA-256 51a07820…) ; résidu supprimé, corpus 10 → 9 fichiers.
+- D2 — §7 des 4 PMs familles borné aux 3 dernières montées (57+12+8+1 lignes migrées, append dédupliqué) ; §8 Provenance du PM gen-plan (106 199 o) migré intégralement à historiques-par-skill/gen-plan.md ; générateur étendu : archiver_ligne + tronquer_histo7 (§7 borné à chaque montée future) — ancre de génération = ligne courante, préservée.
+- D3 — ligne Révision du SHARED (25 714 o de lignage cumulé) bornée par maj_revision : intégral consigné à historiques-par-skill/prompt-maitre-shared.md (ledger append).
+- D4 — bloc CONTEXTE SYSTÈME de PM-INSTALL compact (CTX_COMPACT canonique, ~0,9 Ko) : la copie intégrale §0-§1.2 (5,9 Ko) n'est plus embarquée — source unique SHARED R4 ; extinction à la source via bloc_ctx (montées futures compactes d'office).
+- D5 — §7 PM-INSTALL borné (63 lignes migrées à historiques-par-skill/install-ecosysteme.md) ; v1.10.14 + ligne sémantique D1-D6 (complétion agent sanquinée par le docstring du générateur).
+- D6 — blocs Révision du préambule README (14→2 lignes) et SYNC-CONTEXT (15→2) bornés : 12+13 lignes migrées verbatim à @historique/historique-autres-elements.md §3/§2 (le lieu désigné par son §7) — −33,7 Ko sur les deux fichiers.
+- Sweep §0 (bootstrap 3-bis, extinction « §0 STALE ») : 116 en-têtes SKILL.md v1.7.52 → v1.7.53.
+- Idempotence ×2 : re-exécution compacter-corpus-d1d6.py = no-op intégral (11 no-op).
+- Arbitres : generer-pm-skill --check COHERENT ×4 · verify-cross 12/12 (100 %) · check-ecosysteme-integrity 122/122 PASS + manifeste réécrit · test-coherence-interactions 61/61 PASS STRICT (après sweep) · archive F2 rescellée (round-trip byte-identique).
+- Gain mesuré : corpus @mon-ecosysteme 781 950 → 307 119 octets (−60,7 %) ; PM gen-plan 240 958 → 88 659 (−63 %) ; SHARED −42 % ; PM-INSTALL −31 % ; README −61 % ; SYNC −60 %.
+- Statut : CLOSE (publication = validation propriétaire au connecteur GitHub — K009 : jamais de push sans confirmation).
+
+---

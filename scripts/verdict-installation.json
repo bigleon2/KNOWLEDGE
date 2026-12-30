@@ -1,6 +1,6 @@
 {
- "date_iso": "2026-12-17T18:18:42Z",
- "verdict": "CERTIFICATION COMPLÈTE : PASS AVEC RÉSERVES (3 avertissement(s), 0 échec)",
+ "date_iso": "2026-12-30T15:01:37Z",
+ "verdict": "CERTIFICATION COMPLÈTE : ALL PASS",
  "certification_verte": true,
  "arbitres": [
   {
@@ -21,7 +21,7 @@
   },
   {
    "nom": "test-coherence-interactions (§11b)",
-   "verdict": "COHÉRENCE DES INTERACTIONS : PASS AVEC RÉSERVES"
+   "verdict": "COHÉRENCE DES INTERACTIONS : PASS STRICT"
   },
   {
    "nom": "check-tool-routing (Task 22, D006)",

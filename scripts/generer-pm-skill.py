@@ -141,6 +141,89 @@ def sub_locked(text, motif, remplace, n, label):
     return text.replace(motif, remplace)
 
 
+# --- D2/D3 (2026-12-30, directive propriétaire « effectue les directives D1 à D6 ») :
+# historique vivoté vers l'archive par skill — le PM ne porte que les 3 dernières
+# montées (ancre de génération = ligne courante incluse) ; ligne Révision SHARED
+# bornée (intégral du lignage à l'archive par skill). ---
+
+HISTO_ARCHIVE = os.path.join(SKILLS, "@historique", "historiques-par-skill")
+
+NOTE_D2 = ("> Historique intégral : `skills/@historique/historiques-par-skill/%s.md` — "
+           "§7 borné aux 3 dernières montées (compaction D2, 2026-12-30, directive "
+           "propriétaire « effectue les directives D1 à D6 »).")
+
+
+def archiver_ligne(famille, row):
+    """Append dédupliqué (par version) d'une ligne d'historique à l'archive par skill."""
+    m = re.match(r"\| (v[\d.]+) ", row)
+    if not m:
+        return
+    path = os.path.join(HISTO_ARCHIVE, "%s.md" % famille)
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            if any(l.startswith("| %s " % m.group(1)) for l in f):
+                return  # déjà archivée — idempotence
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(row.rstrip("\n") + "\n")
+
+
+def tronquer_histo7(pm_text, famille, garde=3, note=None):
+    """§7 HISTORIQUE DES VERSIONS borné aux `garde` dernières lignes ; les aînées sont
+    migrées à l'archive par skill (append dédupliqué). Idempotent : rows <= garde et
+    renvoi déjà en place => no-op strict. Retourne (texte, nb_migrées)."""
+    marqueur = "compaction D2, 2026-12-30"
+    m = re.search(r"^## §7 — (HISTORIQUE DES VERSIONS|Historique)[^\n]*\n", pm_text, re.MULTILINE)
+    if not m:
+        abandon("%s : en-tête §7 HISTORIQUE DES VERSIONS/Historique introuvable" % famille)
+    start = m.end()
+    rest = pm_text[start:]
+    m2 = re.search(r"^## ", rest, re.MULTILINE)
+    section = rest[:m2.start()] if m2 else rest
+    lines = section.split("\n")
+    idx_rows = [i for i, l in enumerate(lines) if l.startswith("| v")]
+    if not idx_rows:
+        abandon("%s : aucune ligne d'historique détectée dans §7" % famille)
+    rows = [lines[i] for i in idx_rows]
+    if len(rows) <= garde:
+        if note and marqueur not in section:
+            first = idx_rows[0]
+            kept = lines[:first] + [note] + lines[first:]
+            return pm_text[:start] + "\n".join(kept) + pm_text[start + len(section):], 0
+        return pm_text, 0  # déjà borné — idempotence
+    for row in rows[garde:]:
+        archiver_ligne(famille, row)
+    first, last = idx_rows[0], idx_rows[-1]
+    kept = lines[:first] + rows[:garde] + ([note] if (note and marqueur not in section) else []) + lines[last + 1:]
+    return pm_text[:start] + "\n".join(kept) + pm_text[start + len(section):], len(rows) - garde
+
+
+def maj_revision(shared, nouvelle_entree):
+    """Ligne Révision SHARED BORNÉE (D3, 2026-12-30) : l'entrée courante + renvoi à
+    l'archive ; l'ancienne ligne (sortante) est consignée à l'archive par skill avant
+    réécriture (ledger append — dédupliqué sur la dernière ligne)."""
+    pat = re.compile(r"^> \*\*Révision\*\* : .*$", re.MULTILINE)
+    trouves = pat.findall(shared)
+    if len(trouves) != 1:
+        abandon("SHARED : ligne Révision trouvée %d fois (attendu 1)" % len(trouves))
+    path = os.path.join(HISTO_ARCHIVE, "prompt-maitre-shared.md")
+    ancienne = trouves[0]
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            lignes = [l for l in f.read().split("\n") if l.strip()]
+        if not lignes or lignes[-1] != ancienne.strip():
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(ancienne.strip() + "\n")
+    else:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("# Historique des révisions — PROMPT-MAITRE-SHARED.md (ledger D3, 2026-12-30)\n\n"
+                    "Lignage intégral des révisions (lignes sortantes, append dédupliqué) — "
+                    "source : ligne Révision du SHARED vivant (source unique R4).\n\n" + ancienne.strip() + "\n")
+    return pat.sub("> **Révision** : %s Intégral du lignage des révisions : "
+                   "`skills/@historique/historiques-par-skill/prompt-maitre-shared.md` (D3, 2026-12-30). "
+                   % nouvelle_entree, shared, count=1)
+
+
 # --- Task 95 (S4-2 — finding R3 Task 91 G2, propositions S4 validées propriétaire
 # trace 1a1ded2a59319bb9) : bloc CONTEXTE SYSTÈME de PM-INSTALL DÉRIVÉ du SHARED
 # vivant. L'ancien recalibrage §2ter/§A.3 ne touchait jamais le bloc §0 (v1.9.15
@@ -151,6 +234,27 @@ def sub_locked(text, motif, remplace, n, label):
 # skill » de la ligne PM-INSTALL au §6.1 de SHARED. ---
 CTX_ENTETE = "## ⚙️ CONTEXTE SYSTÈME (Extrait SHARED v"
 CTX_INSTRUCTION = "> **INSTRUCTION** : Ce bloc remplace la dépendance de lecture externe."
+
+# D4 (2026-12-30, directive propriétaire « effectue les directives D1 à D6 ») : forme
+# canonique COMPACTE du bloc dérivé — l'intégral §0-§1.2 vit dans le SHARED vivant
+# (source unique R4) ; le bloc embarqué n'en porte plus une copie (duplication ~5,9 Ko
+# éteinte à la source ; l'essentiel opérationnel — variables, conventions, langue,
+# référence canonique, protocole de lecture — demeure verbatim ci-dessous).
+CTX_COMPACT = (
+    "> Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | "
+    "{{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL.\n"
+    "> Conventions : kebab-case (dossiers/fichiers) | semver | #token (tags) | {{VARIABLE}} | "
+    "@mon-ecosysteme/ (PMs — spécifications) | @historique/ (archive documentaire R4 : git mv "
+    "byte-identité, jamais édité, jamais source d'installation).\n"
+    "> Règle Zéro : skills auto-contenus, versionnés semver, registre KB source de vérité, "
+    "dépendances YAML frontmatter, cross-references bidirectionnelles.\n"
+    "> Langue : FRANÇAIS exclusif pour tous les échanges avec le propriétaire (règle d'or n°6) — "
+    "dès le premier mot de toute session ou reprise ; dérive corrigée immédiatement.\n"
+    "> Référence canonique : « mon skill X » = forme installée skills/X/SKILL.md, JAMAIS le PM du "
+    "corpus @mon-ecosysteme/ (directive 2026-11-07).\n"
+    "> Lecture à l'exécution (SHARED §9) : tout skill/agent/script exécuté lit le §0, ses sections "
+    "dédiées du PM SHARED (§3/§4/§7) et les règles d'or (résumé §9 — canonique gen-plan §1.5).\n"
+)
 
 
 def version_shared():
@@ -169,9 +273,11 @@ def span_ctx_shared(shared_text):
 
 
 def bloc_ctx(shared_text, sh_version):
-    """Bloc CONTEXTE SYSTÈME complet de PM-INSTALL, dérivé mécaniquement du SHARED vivant (KO-L003)."""
-    return ("%s%s)\n%s\n\n%s\n---\n"
-            % (CTX_ENTETE, sh_version, CTX_INSTRUCTION, span_ctx_shared(shared_text)))
+    """Bloc CONTEXTE SYSTÈME COMPACT de PM-INSTALL, dérivé du SHARED vivant (KO-L003).
+    D4 (2026-12-30) : forme canonique compacte — intégral §0-§1.2 = PROMPT-MAITRE-SHARED.md
+    (source unique R4), le bloc dérivé n'embarque plus la copie intégrale."""
+    return ("%s%s)\n%s\n%s\n> Intégral §0-§1.2 (source unique R4) : `PROMPT-MAITRE-SHARED.md` — bloc dérivé compact (D4, 2026-12-30).\n---\n"
+            % (CTX_ENTETE, sh_version, CTX_INSTRUCTION, CTX_COMPACT))
 
 
 def refresh_pm_install_ctx(pm_text, shared_text, sh_version):
@@ -293,6 +399,10 @@ def generate_famille(famille, delta, dry):
         abandon("ligne d'historique v%s introuvable dans le PM de base" % old)
     idx = t.index(anchor)
     t = t[:idx] + "\n| v%s | %s | %s |" % (new, date.today().isoformat(), history_txt) + t[idx:]
+    # D2 (2026-12-30) : la nouvelle ligne vit à l'archive par skill ; le PM ne porte
+    # que les 3 dernières montées (ancre de génération = ligne courante incluse).
+    archiver_ligne(famille, "| v%s | %s | %s |" % (new, date.today().isoformat(), history_txt))
+    t, _migr = tronquer_histo7(t, famille, note=NOTE_D2 % famille)
     # Task 95 (S4-2, extension de classe) : en-tête du bloc §0 Contexte Système
     # du PM de famille rafraîchi à la version SHARED vivante à chaque montée (le
     # recalibrage de ce même tour bump SHARED — d'où bump_patch ci-dessous ; le
@@ -363,10 +473,9 @@ def recalibrage(results, dry):
     pm_install = maj_etiquette_instantane(pm_install, pi_new, today)
     shared = maj_ligne_install_shared(shared, pi_new)
     shared = sub_locked(shared, "> **Version** : %s" % sh_old, "> **Version** : %s" % sh_new, 1, "version SHARED")
-    shared = sub_locked(shared, "> **Révision** : ",
-                        "> **Révision** : %s (montée %s, KO-L004 v1.1.0) — **v%s** : §6.1 — référence(s) PM portée(s) "
-                        "à la/les version(s) générée(s) mécaniquement (`scripts/generer-pm-skill.py` — substitutions "
-                        "verrouillées, recalibrage inclus). " % (today, fams, sh_new), 1, "révision SHARED")
+    shared = maj_revision(shared, "%s (montée %s, KO-L004 v1.1.0) — **v%s** : §6.1 — référence(s) PM portée(s) "
+                          "à la/les version(s) générée(s) mécaniquement (`scripts/generer-pm-skill.py` — substitutions "
+                          "verrouillées, recalibrage inclus). " % (today, fams, sh_new))
     pm_install = sub_locked(pm_install, "Version : %s" % pi_old, "Version : %s" % pi_new, 1, "version PM-INSTALL")
     anchor = "\n| v%s | " % pi_old
     if pm_install.count(anchor) < 1:
@@ -375,6 +484,9 @@ def recalibrage(results, dry):
     row = "\n| v%s | %s | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : %s ; recalibrage croisé : SHARED v%s (§6.1), §2ter, §A.3 |" % (
         pi_new, today, fams, sh_new)
     pm_install = pm_install[:idx] + row + pm_install[idx:]
+    # D5 (2026-12-30) : même discipline que les familles — ligne archivée, §7 borné.
+    archiver_ligne("install-ecosysteme", row.strip())
+    pm_install, _migr = tronquer_histo7(pm_install, "install-ecosysteme")
     if dry:
         print("[DRY-RUN] aucune écriture — SHARED v%s→v%s, PM-INSTALL v%s→v%s" % (sh_old, sh_new, pi_old, pi_new))
         return
@@ -404,9 +516,8 @@ def refresh_ctx(dry):
     # (1) SHARED : ligne PM-INSTALL §6.1 + version + révision
     shared = maj_ligne_install_shared(shared, pi_new)
     shared = sub_locked(shared, "> **Version** : %s" % sh_old, "> **Version** : %s" % sh_new, 1, "version SHARED")
-    shared = sub_locked(shared, "> **Révision** : ",
-                        "> **Révision** : %s (Task 95 — refresh-ctx S4-2, finding R3 Task 91 G2 résorbé, propositions S4 validées trace 1a1ded2a59319bb9) — **v%s** : §6.1 — ligne PM-INSTALL portée à v%s ; bloc CONTEXTE SYSTÈME de PM-INSTALL désormais DÉRIVÉ du SHARED vivant (`--refresh-ctx` + recalibrage étendu aux montées). "
-                        % (today, sh_new, pi_new), 1, "révision SHARED")
+    shared = maj_revision(shared, "%s (Task 95 — refresh-ctx S4-2, finding R3 Task 91 G2 résorbé, propositions S4 validées trace 1a1ded2a59319bb9) — **v%s** : §6.1 — ligne PM-INSTALL portée à v%s ; bloc CONTEXTE SYSTÈME de PM-INSTALL désormais DÉRIVÉ du SHARED vivant (`--refresh-ctx` + recalibrage étendu aux montées). "
+                          % (today, sh_new, pi_new))
     # (2) PM-INSTALL : bloc §0 <- extrait frais + étiquette §A.3 + version + historique
     pm_install = refresh_pm_install_ctx(pm_install, shared, sh_new)
     pm_install = maj_etiquette_instantane(pm_install, pi_new, today)
@@ -418,6 +529,9 @@ def refresh_ctx(dry):
     row = ("\n| v%s | %s | Task 95 — S4-2 (finding R3 Task 91 G2, propositions S4 validées trace 1a1ded2a59319bb9) : extension du générateur au bloc CONTEXTE SYSTÈME — l'extrait §0-§1.2 est désormais DÉRIVÉ du SHARED vivant (mode --refresh-ctx + recalibrage étendu ; extinction de la classe de drift « §0 figé v1.7.17 ») ; étiquette §A.3 rafraîchie (v1.9.4 stale) ; ligne PM-INSTALL §6.1 SHARED portée v1.8.0→v%s |"
            % (pi_new, today, pi_new))
     pm_install = pm_install[:idx] + row + pm_install[idx:]
+    # D5 (2026-12-30) : même discipline que les familles — ligne archivée, §7 borné.
+    archiver_ligne("install-ecosysteme", row.strip())
+    pm_install, _migr = tronquer_histo7(pm_install, "install-ecosysteme")
     if dry:
         print("[DRY-RUN] aucune écriture — SHARED v%s→v%s, PM-INSTALL v%s→v%s (bloc CONTEXTE SYSTÈME ← extrait SHARED v%s)"
               % (sh_old, sh_new, pi_old, pi_new, sh_new))

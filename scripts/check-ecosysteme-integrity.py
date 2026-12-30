@@ -192,7 +192,11 @@ PILIERS_ARCHIVE = {
 # constante (état certifié origin/main 8f596347 : 10 fichiers) ; repli : 10 (état
 # certifié) si le miroir est indisponible — dérive visible en sortie.
 CORPUS_MIROIR = os.path.join(BASE_DIR, "KNOWLEDGE-repo", "skills", "@mon-ecosysteme")
-CORPUS_ATTENDU = 10  # repli — état certifié origin/main 8f596347
+# Recalibrage D1 (2026-12-30, directive propriétaire « effectue les directives D1 à D6 ») :
+# 10 → 9 — PM stale PROMPT-MAITRE-GEN-PLAN-v3.49.0 purgé du corpus (git mv byte-identité R4
+# vers @historique/prompts-maitres/gen-plan/ ; 99,3 % identique à v3.53.0, diff 13 lignes —
+# le miroir demeure la dérivation dynamique de référence, KO-L003).
+CORPUS_ATTENDU = 9  # repli — état certifié post-D1 (corpus 9 fichiers)
 if os.path.isdir(CORPUS_MIROIR):
     CORPUS_ATTENDU = len([n for n in sorted(os.listdir(CORPUS_MIROIR))])
 

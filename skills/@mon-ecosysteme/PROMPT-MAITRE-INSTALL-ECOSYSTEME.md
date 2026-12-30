@@ -1,6 +1,6 @@
 # PROMPT MAÎTRE — Pipeline d'installation de l'écosystème personnel
 
-Version : 1.10.13
+Version : 1.10.14
 Date : 2026-12-12
 Fusionne : INSTALL-ECOSYSTEME.md v1.0.0 (périmètre §A — supprimé, directive utilisateur « source d'installation unique »)
 Répare : le bloc CONTEXTE SYSTÈME embarqué, corrompu depuis le sync b13-r7-c (table dupliquée cassée, résolu par git @1519bbe)
@@ -12,44 +12,16 @@ Fonction héritée (SHARED §7) : ce pipeline applique la méthode prompt-engine
 > **FAST-PATH (P1 + P8 — validation propriétaire P2-P8, 2026-12-05)** : toute exécution de ce pipeline commence OBLIGATOIREMENT par `ensure-installed.py --check` — rc=0 → NO-OP immédiat : ne pas relire ce fichier au-delà de cet avertissement, répondre « écosystème prêt » (sortie courte `--quiet` ~30 tokens ; « à jour ? » en une lecture : `--marqueur`, P7) ; **P8** : pipeline JAMAIS exécuté en direct sans verdict de garde rc≠0 (SHARED §1.2/§3.2, gen-plan §1.16) — seuls un rc≠0 authentique ou une directive explicite (/R) ouvrent la voie complète (fermeture MINIMALE sinon — règle d'or n°9, trace 1a21e38435b96641).
 
 ---
-## ⚙️ CONTEXTE SYSTÈME (Extrait SHARED v1.7.52)
+## ⚙️ CONTEXTE SYSTÈME (Extrait SHARED v1.7.53)
 > **INSTRUCTION** : Ce bloc remplace la dépendance de lecture externe.
+> Écosystème Knowledge : {{SKILLS_ROOT}}=skills/ | {{KB_PATH}}=skills/KNOWLEDGE.md | {{KB_ENABLED}}=true | {{PROFILE_DEFAULT}}=NORMAL.
+> Conventions : kebab-case (dossiers/fichiers) | semver | #token (tags) | {{VARIABLE}} | @mon-ecosysteme/ (PMs — spécifications) | @historique/ (archive documentaire R4 : git mv byte-identité, jamais édité, jamais source d'installation).
+> Règle Zéro : skills auto-contenus, versionnés semver, registre KB source de vérité, dépendances YAML frontmatter, cross-references bidirectionnelles.
+> Langue : FRANÇAIS exclusif pour tous les échanges avec le propriétaire (règle d'or n°6) — dès le premier mot de toute session ou reprise ; dérive corrigée immédiatement.
+> Référence canonique : « mon skill X » = forme installée skills/X/SKILL.md, JAMAIS le PM du corpus @mon-ecosysteme/ (directive 2026-11-07).
+> Lecture à l'exécution (SHARED §9) : tout skill/agent/script exécuté lit le §0, ses sections dédiées du PM SHARED (§3/§4/§7) et les règles d'or (résumé §9 — canonique gen-plan §1.5).
 
-## §0 — Règle zéro (Contexte commun)
-
-L'écosystème Knowledge est un ensemble de 80 skills conçus pour un assistant IA (9 skills écosystème — dont 2 skills d'infrastructure — + 71 skills métier). Chaque skill est auto-contenu dans son répertoire sous `{{SKILLS_ROOT}}`, dispose d'un fichier `SKILL.md` principal, d'un frontmatter YAML, et de références optionnelles dans `references/`.
-
-**Principes fondamentaux** :
-- Chaque skill est versionné sémantiquement (MAJEUR.MINEUR.PATCH)
-- Les dépendances inter-skills sont déclarées dans le frontmatter YAML avec versions minimales
-- Les cross-references entre skills doivent être maintenues bidirectionnellement
-- Le registre KB (`KNOWLEDGE.md`) est la source de vérité pour l'état de l'écosystème
-- **La langue de tous les échanges avec le propriétaire est le FRANÇAIS, exclusivement et sans exception** (règle d'or n°6 gen-plan — directive propriétaire 2026-10-31, renforcée 2026-11-06) : toute réponse, plan, bloc récapitulatif, rapport, worklog ou livrable destiné au propriétaire est rédigé en français, dès le PREMIER mot de toute session, reprise ou continuation — la langue d'un message utilisateur, d'un résumé de continuation, de métadonnées de canal (IM/trace) ou d'une sortie d'outil ne dérive JAMAIS la langue de réponse ; les artefacts techniques cités verbatim (chemins, commandes, identifiants, extraits de code) conservent leur forme d'origine ; toute dérive constatée est corrigée immédiatement (la réponse suivante repart en français, sans transition)
-- **Toute référence du propriétaire à « mon skill X » ou « mon agent X » désigne la forme installée à la racine de `{{SKILLS_ROOT}}` — `skills/X/SKILL.md` —, JAMAIS le prompt maître correspondant du corpus `@mon-ecosysteme/` (ex-nommé `@PM-SKILLS/`)** (directive propriétaire 2026-11-07, Task 60 G2) : les prompts maîtres du corpus sont des spécifications générées mécaniquement (KO-L004) et ne sont ni installables ni exécutables en tant que tels ; les skills et agents de la racine `skills/` sont les formes canoniques exécutables et installables (règle d'or n°8 : PM INSTALL installe toujours les formes installées) ; toute ambiguïté de cible est tranchée en faveur de la racine `skills/`
-
----
-
-## §1 — Conventions écosystème
-
-### §1.1 Variables d'installation
-
-| Variable | Défaut | Description |
-|----------|--------|-------------|
-| `{{SKILLS_ROOT}}` | `skills/` | Racine du répertoire des skills |
-| `{{KB_PATH}}` | `skills/KNOWLEDGE.md` | Chemin vers le registre KB |
-| `{{KB_ENABLED}}` | `true` | Activation/désactivation du registre KB |
-| `{{PROFILE_DEFAULT}}` | `NORMAL` | Profil ressource par défaut |
-
-### §1.2 Conventions de nommage
-
-- **Répertoires** : kebab-case (`gen-plan`, `correct-work`, `clone-chat`). Exception : le dossier des prompts maîtres `@mon-ecosysteme/` = pas un skill, pas de `SKILL.md`. Dossier d'archive `@historique/` = archive documentaire des versions des prompts maîtres et des skills, pas un skill, pas de `SKILL.md` (préfixe « @ » = dossier non-skill en tête du listing skills/, précédent `@mon-ecosysteme/`) — règles : déplacement `git mv` byte-identité SHA-256 (R4 jamais copier, R2 jamais éditer un fichier archivé), jamais source d'installation (garde R2 PM-INSTALL §3.2, dérivation dynamique KO-L003), table §7 du PM vivant = source de vérité de l'historique de sa famille, re-scellement KO-L004 à chaque montée de version. Note Task 17 : l'ancien miroir d'archive `@mon-ecosysteme/_archive/` (stale depuis la dédup Task 16) est retiré — son rôle est porté par `@historique/prompts-maitres/` (résorption codifiée). Note session A21 : préfixe « @ » appliqué (session A20, commit 1519bbe) — « @ » (ASCII 64) précède les lettres au tri alphabétique, dossier en tête du listing skills/ du dépôt ; le canonique local et le miroir GitHub portent le même nom. Note session A18 : renommé depuis `_prompts-maitres/` (session A17, dépôt GitHub) ; le préfixe `_` reste réservé aux dossiers d'infrastructure (miroir d'installation local `skills/_prompts-maitres/` — supprimé 2026-10-02, décision d'architecture v2.0 exécutée, fusion installateurs v1.1.0). Note session A12 : les matérialisations agent `_disciplines/` (session A11) sont retirées — les 4 disciplines d'exécution sont désormais des skills actifs à part entière (voir §7).
-- **Fichiers** : kebab-case avec extension (`SKILL.md`, `etapes-detaillees.md`, `evals.json`)
-- **Versions** : format semver (`3.6.1`, `2.4.0`)
-- **Référence canonique skill/agent** (règle de désambiguïsation, Task 60 G2 — directive propriétaire 2026-11-07) : toute référence du propriétaire à « mon skill X »/« mon agent X » pointe la forme installée à la racine `skills/X/`, jamais le PM du corpus `@mon-ecosysteme/` (ex-nommé `@PM-SKILLS/` — renommage tracé task52/task53, garde PM-INSTALL §3.5 v1.9.0 « 0 déploiement @PM-SKILLS/ ») ; les PMs sont des spécifications, les skills installés sont les formes exécutables
-- **Règle d'installation via la garde (P8, v1.7.49 — validation propriétaire P2-P8)** : toute demande d'installation de l'écosystème passe par la garde É1-INSTALL (`ensure-installed.py --check`, gen-plan §1.16) — le pipeline PM-INSTALL ne s'exécute JAMAIS en direct sans verdict de garde rc≠0 ; rc=0 → no-op (jamais de réinstallation) ; rc≠0 → réinstallation de fermeture MINIMALE adaptée au plan (verdict INSTALLE-POUR-PLAN) ; la voie COMPLÈTE du pipeline demeure pour un écosystème ABSENT ou ENDOMMAGÉ (règle d'or n°9, précision trace 1a21e38435b96641).
-- **Tags** : préfixe `#` pour les tokens (`#token 3500`)
-- **Variables** : double accolades (`{{SKILLS_ROOT}}`)
-
+> Intégral §0-§1.2 (source unique R4) : `PROMPT-MAITRE-SHARED.md` — bloc dérivé compact (D4, 2026-12-30).
 ---
 
 ---
@@ -216,72 +188,9 @@ Contrôle mécanique (v1.9.0, Task 49) : (a) 0 `PROMPT-MAITRE-*` sous `skills/<s
 
 | Version | Date | Changements |
 |---------|------|-------------|
+| v1.10.14 | 2026-12-30 | Directives D1-D6 (directive propriétaire « effectue les directives D1 à D6 », rapport RAPPORT-OPTIMISATION-TOKENS 2026-12-30) : D1 purge PM stale v3.49.0 (git mv @historique/prompts-maitres/gen-plan/, byte-identité) ; D2 §7 familles borné à 3 montées + archivage par skill (dédup) + §8 Provenance gen-plan migré (−155 Ko) + générateur étendu (archiver_ligne/tronquer_histo7/maj_revision/bloc_ctx compact) ; D3 ligne Révision SHARED bornée (intégral à l'archive par skill) ; D4 bloc CONTEXTE SYSTÈME compact (copie §0-§1.2 supprimée, source SHARED R4) ; D5 §7 PM-INSTALL borné ; D6 lignage README/SYNC compacté ; recalibrage CORPUS_ATTENDU 10→9 |
 | v1.10.13 | 2026-12-18 | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : gen-plan v3.51.0→v3.53.0 ; recalibrage croisé : SHARED v1.7.52 (§6.1), §2ter, §A.3 |
 | v1.10.12 | 2026-12-18 | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : gen-plan v3.50.0→v3.51.0 ; recalibrage croisé : SHARED v1.7.51 (§6.1), §2ter, §A.3 |
-| v1.10.11 | 2026-12-12 | Résorption S4 PMI9 (Task 47 / suite 210, directive trace 1a266174098631f1) : les 3 références à l'outil d'installation minimale au chemin vivant de `scripts/` (§2bis outillage, §2bis Propriétés, §2ter socle) pointent désormais `scripts/_archive/task23-install-minimale.py` (outil archivé — manifeste `scripts/install-profile.json` inchangé, 0 référence morte) ; harnais Task 46 recalé et re-passé 17/17 PASS ×2 ; §A.3 instantané courant recalé |
-| v1.10.10 | 2026-12-05 | KO-L004 v1.1.0 — génération mécanique du PM à toute montée de version (`scripts/generer-pm-skill.py`) : gen-plan v3.49.0→v3.50.0 ; recalibrage croisé : SHARED v1.7.50 (§6.1), §2ter, §A.3 |
-| v1.10.9 | 2026-11-29 | KO-L004 mécanique : clone-chat v2.0.2→v2.3.2 ; SHARED v1.7.48 (§6.1), §2ter, §A.3 |
-| v1.10.8 | 2026-11-28 | KO-L004 gen-plan v3.49.0 ; SHARED v1.7.47 ; frontière sweep-entetes ↔ sync-context-block (trace 1a21e38435b96641) ; alignement n°9 ↔ É1-INSTALL |
-| v1.10.7 | 2026-11-28 | Task 12 — C1 garde AMORÇABLE §3.2-d (shim → repli) ; C2 sweep §0 ; C3 core.fileMode false ; C4 pin descendant-tolérant ; C5 SEEDS-FIRST ; socle += sweep-entetes-shared.py |
-| v1.10.6 | 2026-11-26 | KO-L004 mécanique : gen-plan v3.47.0→v3.48.0 ; SHARED v1.7.46 (§6.1), §2ter, §A.3 |
-| v1.10.5 | 2026-11-22 | KO-L004 mécanique : gen-plan v3.46.0→v3.47.0 ; SHARED v1.7.45 (§6.1), §2ter, §A.3 |
-| v1.10.4 | 2026-11-22 | KO-L004 mécanique : gen-plan v3.45.0→v3.46.0 ; SHARED v1.7.44 (§6.1), §2ter, §A.3 |
-| v1.10.3 | 2026-11-20 | KO-L004 mécanique : gen-plan v3.44.0→v3.45.0 ; SHARED v1.7.43 (§6.1), §2ter, §A.3 |
-| v1.10.2 | 2026-11-20 | KO-L004 mécanique : correct-work v2.11.0→v2.12.0 ; SHARED v1.7.42 (§6.1), §2ter, §A.3 |
-| v1.10.1 | 2026-11-20 | KO-L004 mécanique : gen-plan v3.43.0→v3.44.0 ; SHARED v1.7.41 (§6.1), §2ter, §A.3 |
-| v1.10.0 | 2026-11-19 | GO-1 Task 107 — §3.2(c) ENTRÉE CANONIQUE bootstrap de session (orchestration R4 ; gains Task 105) ; §2ter +1 ; SHARED v1.7.40 ; ULTRA régénéré |
-| v1.9.16 | 2026-11-15 | Task 95 S4-2 — bloc CONTEXTE SYSTÈME de PM-INSTALL DÉRIVÉ du SHARED vivant (--refresh-ctx + recalibrage étendu ; extinction classe « §0 figé ») ; étiquette §A.3 rafraîchie |
-| v1.9.15 | 2026-11-15 | KO-L004 mécanique : gen-plan v3.42.0→v3.43.0 ; SHARED v1.7.38 (§6.1), §2ter, §A.3 |
-| v1.9.14 | 2026-11-09 | KO-L004 mécanique : gen-plan v3.41.0→v3.42.0 ; SHARED v1.7.37 (§6.1), §2ter, §A.3 |
-| v1.9.13 | 2026-11-08 | KO-L004 mécanique : gen-plan v3.40.0→v3.41.0 ; SHARED v1.7.36 (§6.1), §2ter, §A.3 |
-| v1.9.12 | 2026-11-08 | KO-L004 mécanique : gen-plan v3.39.0→v3.40.0 ; SHARED v1.7.35 (§6.1), §2ter, §A.3 |
-| v1.9.11 | 2026-11-08 | Task 76 (faille F5) — étiquette date §2ter rafraîchie ; cause racine : générateur rafraîchit désormais l'étiquette à chaque recalibrage |
-| v1.9.10 | 2026-11-07 | KO-L004 mécanique : gen-plan v3.38.0→v3.39.0 ; SHARED v1.7.34 (§6.1), §2ter, §A.3 |
-| v1.9.9 | 2026-11-07 | KO-L004 mécanique : gen-plan v3.37.2→v3.38.0 ; SHARED v1.7.33 (§6.1), §2ter, §A.3 |
-| v1.9.8 | 2026-11-07 | KO-L004 mécanique : gen-plan v3.37.1→v3.37.2 ; SHARED v1.7.32 (§6.1), §2ter, §A.3 |
-| v1.9.7 | 2026-11-07 | KO-L004 mécanique : gen-plan v3.37.0→v3.37.1 ; SHARED v1.7.31 (§6.1), §2ter, §A.3 |
-| v1.9.6 | 2026-11-07 | KO-L004 mécanique : gen-plan v3.36.0→v3.37.0 ; SHARED v1.7.30 (§6.1), §2ter, §A.3 |
-| v1.9.5 | 2026-11-07 | KO-L004 mécanique : gen-plan v3.35.2→v3.36.0 ; SHARED v1.7.29 (§6.1), §2ter, §A.3 |
-| v1.9.4 | 2026-11-07 | KO-L004 mécanique : correct-work v2.9.0→v2.11.0 ; SHARED v1.7.28 (§6.1), §2ter, §A.3 |
-| v1.9.3 | 2026-11-06 | KO-L004 mécanique : gen-plan v3.35.1→v3.35.2 ; SHARED v1.7.25 (§6.1), §2ter, §A.3 |
-| v1.9.2 | 2026-11-06 | KO-L004 mécanique : gen-plan v3.35.0→v3.35.1 ; SHARED v1.7.24 (§6.1), §2ter, §A.3 |
-| v1.9.1 | 2026-11-05 | KO-L004 mécanique : gen-plan v3.34.0→v3.35.0 ; SHARED v1.7.23 (§6.1), §2ter, §A.3 |
-| v1.9.0 | 2026-11-04 | Task 49 — règle d'or n°8 codifiée (note §2, contrôle §3.5, §A.1) ; renommage `PM skills/` → `@PM-SKILLS/` (git mv 107 dossiers) ; CASCADE PRÉALABLE v1.8.16 |
-| v1.8.16 | 2026-11-04 | KO-L004 mécanique : gen-plan v3.33.1→v3.34.0 ; SHARED v1.7.22 (§6.1), §2ter, §A.3 |
-| v1.8.15 | 2026-11-04 | KO-L004 mécanique : correct-work v2.8.0→v2.9.0 ; SHARED v1.7.21 (§6.1), §2ter, §A.3 |
-| v1.8.14 | 2026-11-04 | KO-L004 mécanique : gen-plan v3.33.0→v3.33.1 ; SHARED v1.7.20 (§6.1), §2ter, §A.3 |
-| v1.8.13 | 2026-11-04 | KO-L004 mécanique : gen-plan v3.32.0→v3.33.0 ; SHARED v1.7.19 (§6.1), §2ter, §A.3 |
-| v1.8.12 | 2026-11-02 | KO-L004 mécanique : gen-plan v3.31.0→v3.32.0 ; SHARED v1.7.18 (§6.1), §2ter, §A.3 |
-| v1.8.11 | 2026-11-01 | KO-L004 mécanique : gen-plan v3.30.0→v3.31.0 ; SHARED v1.7.17 (§6.1), §2ter, §A.3 |
-| v1.8.10 | 2026-10-31 | KO-L004 mécanique : gen-plan v3.29.0→v3.30.0 ; SHARED v1.7.16 (§6.1), §2ter, §A.3 |
-| v1.8.9 | 2026-10-31 | KO-L004 mécanique : gen-plan v3.28.2→v3.29.0 ; SHARED v1.7.15 (§6.1), §2ter, §A.3 |
-| v1.8.8 | 2026-10-30 | KO-L004 mécanique : gen-plan v3.28.1→v3.28.2 ; SHARED v1.7.14 (§6.1), §2ter, §A.3 |
-| v1.8.7 | 2026-10-26 | KO-L004 gen-plan v3.28.0→v3.28.1 ; §2ter/§A.3 recalibrés (drift hérité v3.26.0 résorbé) ; SHARED v1.7.13 (leçon : NO-OP générateur sur corpus cohérent — complétion agent requise) ; contingences #token |
-| v1.8.6 | 2026-10-24 | KO-L004 mécanique : gen-plan v3.25.0→v3.26.0 ; SHARED v1.7.13 (§6.1), §2ter, §A.3 |
-| v1.8.5 | 2026-10-23 | KO-L004 mécanique : gen-plan v3.24.0→v3.25.0 ; SHARED v1.7.12 (§6.1), §2ter, §A.3 |
-| v1.8.4 | 2026-10-23 | KO-L004 mécanique : gen-plan v3.23.2→v3.24.0 ; SHARED v1.7.11 (§6.1), §2ter, §A.3 |
-| v1.8.3 | 2026-10-23 | Cascade alias-eco v1.1.0→v1.2.0 (grammaire B --trigger + OPT-TRIO) ; §A.3 instantané recalibré (Task 25bis/25ter, GO propriétaire) |
-| v1.8.2 | 2026-10-23 | KO-L004 mécanique : refactor-guard v1.8.0→v1.8.1 ; SHARED v1.7.10 (§6.1), §2ter, §A.3 |
-| v1.8.1 | 2026-10-23 | KO-L004 mécanique : refactor-guard v1.7.1→v1.8.0 ; SHARED v1.7.9 (§6.1), §2ter, §A.3 |
-| v1.8.0 | 2026-10-23 | Directive Task 18 — MÉCANISME DUAL (§3.2 : installation directe défaut / assemblage bootstrap) ; alias-eco au périmètre ; 4 PMs régénérés |
-| v1.7.2 | 2026-10-23 | KO-L004 mécanique : 4 familles (gen-plan v3.23.2 · correct-work v2.8.0 · clone-chat v2.0.2 · refactor-guard v1.7.1) ; SHARED v1.7.8 (§6.1), §2ter, §A.3 |
-| v1.7.1 | 2026-10-11 | KO-L004 mécanique : clone-chat v2.0.0→v2.0.1 ; SHARED v1.7.7 (§6.1), §2ter, §A.3 |
-| v1.7.0 | 2026-10-12 | Directive Task 9 — étape 6 refactor-guard au pipeline (10→11) ; périmètre COMPLET explicite (toutes entrées KB) ; fermeture MINIMALE +6 ; §A.3 +6 ; cascade SHARED v1.7.6/ULTRA/propagate/archive |
-| v1.6.5 | 2026-10-12 | D009 (Task 9) — 4e famille refactor-guard : PM v1.7.0 au corpus (bootstrap) ; generer-pm-skill.py 3→4 familles ; §2ter/§2quater recalibrés |
-| v1.6.4 | 2026-10-11 | KO-L004 mécanique : gen-plan v3.23.0→v3.23.1 ; SHARED v1.7.4 (§6.1), §2ter, §A.3 |
-| v1.6.3 | 2026-10-11 | KO-L004 mécanique : gen-plan v3.22.1→v3.23.0 ; SHARED v1.7.3 (§6.1), §2ter, §A.3 |
-| v1.6.2 | 2026-10-11 | KO-L004 mécanique : gen-plan v3.22.0→v3.22.1 ; SHARED v1.7.2 (§6.1), §2ter, §A.3 |
-| v1.6.1 | 2026-10-11 | KO-L004 mécanique : gen-plan v3.21.0→v3.22.0 ; SHARED v1.7.1 (§6.1), §2ter, §A.3 |
-| v1.6.0 | 2026-10-09 | Directive KO-L004 v1.1.0 — §2quater génération automatique du PM (generer-pm-skill.py, B1, garde R2, recalibrage inclus, idempotent ×2) |
-| v1.5.1 | 2026-10-09 | Règle d'or n°4 (clone git local, jamais lecture distante) — §2ter rafraîchi gen-plan v3.21.0 ; SHARED v1.6.6 |
-| v1.5.0 | 2026-10-09 | Directive « dernière version des PMs » — §2ter instantané explicite des PMs sources + socle indispensable |
-| v1.4.0 | 2026-10-03 | Task 23 — profil MINIMALE §2bis (task23-install-minimale.py) ; COMPLET défaut ; corpus/archive intacts |
-| v1.3.1 | 2026-10-02 | Résorption cas correct-work (Task 16) : PMs v2.6.0/v2.7.0 matérialisés B1 ; CORPUS_ATTENDU 24→26 ; round-trip 26/26 |
-| v1.3.0 | 2026-10-02 | Décision v2.2 — canal download/ supprimé ; étape 7 recalibrée ; garde anti-doublons task14-scan-doublons.py |
-| v1.2.0 | 2026-10-02 | Dérivation dynamique « PM le plus récent » (3 familles) + garde anti-rétrogradation R2 §3.2 |
-| v1.1.1 | 2026-10-02 | Cross-ref §5 : ULTRA v1.0.0 (route à l'usage, généré idempotent) — complément de cohérence |
-| v1.1.0 | 2026-10-02 | Fusion INSTALL-ECOSYSTEME.md en §A (source unique) ; réparation CONTEXTE SYSTÈME (@1519bbe) ; étape 2 « Archive » ; invariants KO-L003 |
-| v1.0.0 | 2026-09-06 | Création — pipeline 10 étapes (cartographie des interactions) ; critères §3 ; certification CIBLE PASS 31/31 |
 
 > **Historique intégral verbatim (pré-compaction P6)** : `skills/@historique/historiques-par-skill/install-ecosysteme.md` (R4 byte-identité — référence ; le tableau ci-dessus est le résumé vivant ; détails : archive + worklog).
 Révision documentaire 2026-10-11 (Task 16) : §2ter — PMs historiques archivés en `skills/@historique/prompts-maitres/` (déduplication directive propriétaire ; byte-identité SHA-256 ; historique par skill : `historiques-par-skill/`) ; instantané §2ter inchangé — dérivation KO-L003 et garde R2 demeurent la mécanique de référence.
@@ -299,7 +208,7 @@ Note P4 (recalibrée v1.7.0) : les SKILL.md + références des 4 familles (gen-p
 ### §A.3 Registre KB cible (14 entrées d'époque + 6 extensions v1.7.0)
 Règle de version (v1.1.0, anti-drift) : la version de chaque entrée est celle du PM le plus récent du corpus au moment de l'installation (dérivation dynamique — KO-L003) ; les versions figées d'époque ci-dessous sont des instantanés historiques.
 
-Instantané courant (v1.10.13, 2026-12-18) : gen-plan v3.53.0 · correct-work v2.12.2 · clone-chat v2.3.2 · refactor-guard v1.8.2 — cf. §2ter.
+Instantané courant (v1.10.14, 2026-12-30) : gen-plan v3.53.0 · correct-work v2.12.2 · clone-chat v2.3.2 · refactor-guard v1.8.2 — cf. §2ter.
 
 | Entrée KNOWLEDGE.md | Version d'époque |
 |---------------------|------------------|
