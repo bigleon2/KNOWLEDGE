@@ -872,3 +872,11 @@ Task ID: 2 — gen-plan (step) : Task 122 / suite 202 — tests PM-INSTALL + E1-
 - Statut : CLOSE (publication = validation propriétaire au connecteur GitHub — K009 : jamais de push sans confirmation).
 
 ---
+
+## [2026-12-30 23:20 UTC] PUSH effectif D1-D6 — publication origin/main
+
+- PUSH (clé propriétaire fournie en directive, voie GIT_ASKPASS éphémère — jeton JAMAIS persisté, script askpass détruit post-push, scan-jetons pré-push rc=0 sur les 145 fichiers du diff) : 473b61e..c61d440 accepté — origin/main = c61d440f8a0b37202af04d0b5788e455f8ccef3 (vérifié ls-remote).
+- RÉVOCATION recommandée (KO-L009 — jeton exposé 1 fois en canal chat) : rotation du PAT par le propriétaire dans les paramètres GitHub.
+- Statut : CLOSE.
+
+---
