@@ -33,6 +33,22 @@ remplace reset --hard : le travail non committé du dépôt reste récupérable 
 stash au lieu d'être détruit — FL-2 suite 233, destruction réelle de la sync
 gen-link v2.1.0 constatée et journalisée).
 
+Actions A003/A004 (2027-01-01, directive propriétaire « effectue les actions
+A003/A004 » — plan d'optimisation Task 3, download/plan-optimisation-
+installation.md) : A003 fetch TTL — le fetch préflight n'est exécuté que si le
+dernier fetch dépasse ECO_FETCH_TTL secondes (défaut 300 ; 0 = toujours fetch,
+compatibilité totale) ; la fenêtre de non-rafraîchissement est EXPLICITE au
+détail preflight (âge + divergence vs dernier état CONNU) — l'esprit de la garde
+C4 (« jamais silencieuse ») est préservé : le silence serait une absence de
+mention, jamais un skip non rapporté. A004 certification conditionnelle — le
+SKIP n'a lieu que sur no-op PROUVÉ (seeds 0 copie + dry-run 0 divergence +
+installation 0 divergence + sweep 0 aligné) ET dernier verdict vert RÉEL au
+marker scripts/bootstrap-cert-dernier.json (état runtime documenté, convention
+task120) ; le statut OK-NOOP est DISTINCT : le dernier verdict réel et son
+horodatage sont rapportés, aucun verdict certifié n'est jamais simulé ;
+ECO_CERT_FORCEE=1 = preuve intégrale. Mesures motivantes (campagne Task 3) :
+fetch 44 % / certification 26 % du bootstrap sain (1,41 s médian).
+
 Orchestration R4 : exécute les EXÉCUTANTS CANONIQUES existants par
 sous-processus et agrège leurs verdicts — ne duplique aucune logique de
 verdict, n'écrit aucune correction propre, ne modifie ni le pipeline ni les
@@ -65,6 +81,7 @@ seulement côté hôte est écrasé par le sync union à l'étape installation.
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -81,9 +98,17 @@ CERTIFICATION = HOST / "scripts" / "certification-complete.py"
 ENSURE = HOST / "scripts" / "ensure-installed.py"
 SWEEP = HOST / "scripts" / "sweep-entetes-shared.py"
 RAPPORT = DOWNLOAD / "bootstrap-ecosysteme-rapport.json"
+# A003/A004 (directive 2027-01-01) : marker fetch (dans .git — jamais suivi) et
+# marker du dernier verdict de certification RÉEL (état runtime documenté).
+FETCH_MARQUEUR = REPO / ".git" / "eco-fetch-ts"
+CERT_MARQUEUR = HOST / "scripts" / "bootstrap-cert-dernier.json"
+FETCH_TTL_DEF = 300  # secondes — 0 = toujours fetch (compatibilité totale)
 
 # Statuts verts d'une étape (tout autre statut = ECHEC au verdict consolidé).
-STATS_VERTS = ("PROPRE", "RÉPARÉ", "OK", "DIVERGENCE-HÔTE", "ALL-PASS-6/6", "INSTALLE")
+# OK-NOOP (A004) : certification SKIPPÉE sur no-op prouvé — statut vert DISTINCT
+# et honnête (dernier verdict réel rapporté, jamais simulé).
+STATS_VERTS = ("PROPRE", "RÉPARÉ", "OK", "OK-NOOP", "DIVERGENCE-HÔTE",
+               "ALL-PASS-6/6", "INSTALLE")
 
 
 def _maintenant():
@@ -130,6 +155,29 @@ def _verdict(etapes):
     if tout_vert:
         return "INSTALLE-REPARÉ"
     return "ECHEC"
+
+
+# ---- A003/A004 (directive 2027-01-01) : décisions PURES, testées au selftest —
+
+def _ttl_fetch():
+    """ECO_FETCH_TTL en secondes (défaut 300 ; invalide → défaut ; 0 = toujours)."""
+    try:
+        return int(os.environ.get("ECO_FETCH_TTL", str(FETCH_TTL_DEF)))
+    except ValueError:
+        return FETCH_TTL_DEF
+
+
+def _fetch_a_faire(age, ttl):
+    """A003 : fetch requis ssi âge inconnu, TTL désactivé (0) ou âge ≥ TTL."""
+    return age is None or ttl <= 0 or age >= ttl
+
+
+def _cert_skippable(seeds_noop, dry_noop, inst_noop, sweep_noop, dernier, forcee=False):
+    """A004 : certification SKIPPABLE ssi no-op PROUVÉ (4 conditions) ET dernier
+    verdict vert RÉEL (marker) — jamais de skip sur preuve partielle ; le
+    forçage ECO_CERT_FORCEE=1 désactive toute suspension."""
+    return (not forcee) and seeds_noop and dry_noop and inst_noop and sweep_noop \
+        and bool(dernier) and dernier.get("rc") == 0
 
 
 # ÉTAPE 0 — SEEDS-FIRST (v1.10.8, FL-1 suite 233) : exécuteurs du bootstrap
@@ -213,13 +261,33 @@ def bootstrap():
     #     LOCAL uniquement, fetch ANONYME : 0 exposition de jeton ; v1.10.7 C3 :
     #     core.fileMode false — la dérive mode-only n'est pas du contenu et
     #     devient invisible pour git, fin des reset --hard de 2874 fichiers ;
-    #     v1.10.7 C4 : fetch systématique + rapport ahead/behind — une divergence
-    #     origin/main n'est plus jamais silencieuse, réalignement descendant-
-    #     tolérant git pull --rebase à exécuter et tracer quand origin est devant)
+    #     v1.10.7 C4 : fetch + rapport ahead/behind — une divergence origin/main
+    #     n'est jamais silencieuse, réalignement descendant-tolérant git pull
+    #     --rebase à exécuter et tracer quand origin est devant ; A003 2027-01-01 :
+    #     fetch TTL (ECO_FETCH_TTL, défaut 300 s) — le skip est TOUJOURS rapporté
+    #     au détail (âge + divergence vs dernier état CONNU) : la fenêtre est
+    #     EXPLICITE, jamais silencieuse — esprit C4 préservé)
     _run(["git", "config", "core.fileMode", "false"], cwd=REPO)
-    _run(["git", "fetch", "origin"], cwd=REPO)
+    ttl = _ttl_fetch()
+    age = None
+    if FETCH_MARQUEUR.is_file():
+        try:
+            age = time.time() - float(FETCH_MARQUEUR.read_text(encoding="utf-8").strip())
+        except (ValueError, OSError):
+            age = None
+    if _fetch_a_faire(age, ttl):
+        fr = _run(["git", "fetch", "origin"], cwd=REPO)
+        if fr["rc"] == 0:
+            try:
+                FETCH_MARQUEUR.write_text(str(time.time()), encoding="utf-8")
+            except OSError:
+                pass
+        note_fetch = f"fetch OK ({fr['duree_s']} s)"
+    else:
+        note_fetch = (f"fetch SKIP TTL (âge {int(age)} s < {ttl} s — divergence "
+                      "vs dernier état CONNU, fenêtre EXPLICITE)")
     st = _run(["git", "status", "--porcelain"], cwd=REPO)
-    divergence = ""
+    divergence = f" · {note_fetch}"
     ab = _run(["git", "rev-list", "--left-right", "--count",
                "HEAD...origin/main"], cwd=REPO)
     if ab["rc"] == 0:
@@ -293,12 +361,44 @@ def bootstrap():
     #     uniquement : R4, aucune logique de verdict dupliquée (leçon Task 12 :
     #     la correspondance de chaîne « ALL PASS (6/6) » refusait le verdict
     #     « PASS AVEC RÉSERVES » rc=0 de l'arbitre — faux négatif, réserves
-    #     non bloquantes PM-INSTALL §3.3 : S3/S4 = journalisées + reprise)
-    cr = _run([sys.executable, CERTIFICATION], cwd=HOST)
-    verdict_cert = next((l.strip() for l in cr["stdout"].splitlines()
-                         if l.startswith("  VERDICT")), "")
-    _etape("certification", "OK" if cr["rc"] == 0 else "ECHEC",
-           f"rc={cr['rc']} · {verdict_cert[:80]}")
+    #     non bloquantes PM-INSTALL §3.3 : S3/S4 = journalisées + reprise) ;
+    #     A004 2027-01-01 : certification SKIPPÉE uniquement sur no-op PROUVÉ
+    #     (seeds 0 copie + dry-run 0 divergence + installation 0 divergence +
+    #     sweep 0 aligné) ET dernier verdict vert RÉEL au marker — statut
+    #     OK-NOOP DISTINCT : dernier verdict + horodatage rapportés, JAMAIS de
+    #     verdict simulé ; ECO_CERT_FORCEE=1 = preuve intégrale systématique.
+    seeds_noop = st0 == "OK"
+    dry_noop = dr["rc"] == 0 and not divergences
+    inst_noop = (ir["rc"] == 0 and rp_ir
+                 and not rp_ir.get("post_install", {}).get("divergences"))
+    sweep_noop = sw["rc"] == 0 and nb_sw == 0
+    dernier = None
+    if CERT_MARQUEUR.is_file():
+        try:
+            dernier = json.loads(CERT_MARQUEUR.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            dernier = None
+    forcee = os.environ.get("ECO_CERT_FORCEE") == "1"
+    if _cert_skippable(seeds_noop, dry_noop, inst_noop, sweep_noop, dernier, forcee):
+        cr = {"rc": 0, "stdout": "", "stderr": ""}
+        _etape("certification", "OK-NOOP",
+               f"SKIP no-op prouvé · dernier verdict RÉEL : "
+               f"{str(dernier.get('verdict', '?'))[:60]} ({dernier.get('ts', '?')}) "
+               "— ECO_CERT_FORCEE=1 pour preuve intégrale")
+    else:
+        cr = _run([sys.executable, CERTIFICATION], cwd=HOST)
+        verdict_cert = next((l.strip() for l in cr["stdout"].splitlines()
+                             if l.startswith("  VERDICT")), "")
+        _etape("certification", "OK" if cr["rc"] == 0 else "ECHEC",
+               f"rc={cr['rc']} · {verdict_cert[:80]}")
+        if cr["rc"] == 0:
+            try:
+                CERT_MARQUEUR.write_text(
+                    json.dumps({"ts": _maintenant(), "rc": cr["rc"],
+                                "verdict": verdict_cert}, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+            except OSError:
+                pass  # marker best-effort : sans lui, la prochaine passe certifie
 
     # 5 — Garde É1-INSTALL
     er = _run([sys.executable, ENSURE, "--check"], cwd=HOST)
@@ -381,6 +481,25 @@ def selftest() -> int:
     # T6 : seeds-first (v1.10.8) — 10 seeds déclarés et présents côté dépôt
     checks.append((f"seeds-first : {len(SEEDS)} seeds présents dans le dépôt",
                    len(SEEDS) == 10 and all((REPO / s).is_file() for s in SEEDS)))
+
+    # T7 : A003 fetch TTL — décision pure (âges/TTL synthétiques)
+    t7 = (_fetch_a_faire(None, 300) and                     # âge inconnu → fetch
+          not _fetch_a_faire(299.7, 300) and                # sous TTL → skip
+          _fetch_a_faire(300.1, 300) and                    # ≥ TTL → fetch
+          _fetch_a_faire(9_999_999, 0))                     # TTL 0 = compat toujours
+    checks.append(("A003 fetch TTL : décision pure (inconnu/sous/≥TTL/compat)",
+                   t7))
+
+    # T8 : A004 certification conditionnelle — décision pure (skip ssi preuve
+    #     intégrale ; marker absent/rouge/forçage/preuve partielle → exécution)
+    t8 = (_cert_skippable(True, True, True, True, {"rc": 0, "verdict": "X"}) and
+          not _cert_skippable(True, True, True, True, None) and
+          not _cert_skippable(True, True, True, True, {"rc": 1}) and
+          not _cert_skippable(True, True, True, False, {"rc": 0}) and
+          not _cert_skippable(True, True, True, True, {"rc": 0}, forcee=True))
+    checks.append(("A004 certification : skip ssi no-op prouvé + verdict réel vert",
+                   t8))
+
     ok = all(o for _, o in checks)
     for nom, ok_c in checks:
         print(f"  [{'PASS' if ok_c else 'FAIL'}] {nom}")
