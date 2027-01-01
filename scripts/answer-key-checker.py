@@ -172,8 +172,17 @@ def main():
     cw = read(os.path.join(SKILLS_ROOT, "correct-work", "SKILL.md")) or ""
 
     # Check 13 : gen-plan invoque Answer Key (hook E1 + arbitre E7/E8)
-    c13 = "PATTERN:GEN-PLAN-HOOKS-PATTERNS-v1.0.0" in gp and "answer-key" in gp and "E1" in gp
-    check(13, "gen-plan invoque Answer Key (E1/E7-E8)", c13, "hooks §1.2bis")
+    # Dynamisé KO-L003 (Task 3, 2027-01-01 — campagne tests système installation) :
+    # le marqueur PATTERN vit dans le SKILL.md OU dans references/protocoles-
+    # detailles.md (progressive disclosure v3.50.0 ; la compaction v3.53.1 retire
+    # les commentaires PATTERN du SKILL.md — l'invariant figé faisait FAIL 15/16
+    # ×2 sur l'état conforme ; la réalité est juste, l'arbitre s'aligne).
+    gp_refs = read(os.path.join(SKILLS_ROOT, "gen-plan", "references",
+                                "protocoles-detailles.md")) or ""
+    c13 = ("PATTERN:GEN-PLAN-HOOKS-PATTERNS-v1.0.0" in (gp + gp_refs)
+           and "answer-key" in gp and "E1" in gp)
+    check(13, "gen-plan invoque Answer Key (E1/E7-E8)", c13,
+          "hooks §1.2bis — marqueur SKILL.md OU references (KO-L003 dynamisé)")
 
     # Check 14 : prompt-engineering a M5
     c14 = "PATTERN:PE-M5-IDEATION-v1.0.0" in pe and "M5" in pe and "Tree of Thought" in pe
