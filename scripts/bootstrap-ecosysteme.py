@@ -294,7 +294,10 @@ def bootstrap():
         try:
             avant, derriere = (int(x) for x in ab["stdout"].split())
             if avant or derriere:
-                divergence = f" · HEAD {avant} devant / origin/main {derriere} devant"
+                # FAIL-CLOSE Task 4 : += (jamais =) — la note fetch SKIP TTL
+                # (fenêtre EXPLICITE A003) ne doit JAMAIS être écrasée par le
+                # rapport ahead/behind, sinon le skip devient invisible.
+                divergence += f" · HEAD {avant} devant / origin/main {derriere} devant"
                 if derriere:
                     divergence += (" — réalignement descendant-tolérant requis "
                                    "(git pull --rebase, décision tracée)")
