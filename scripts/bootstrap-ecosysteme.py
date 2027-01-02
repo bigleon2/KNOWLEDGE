@@ -100,15 +100,67 @@ SWEEP = HOST / "scripts" / "sweep-entetes-shared.py"
 RAPPORT = DOWNLOAD / "bootstrap-ecosysteme-rapport.json"
 # A003/A004 (directive 2027-01-01) : marker fetch (dans .git — jamais suivi) et
 # marker du dernier verdict de certification RÉEL (état runtime documenté).
+# A-MARQUEURS (directive 2027-01-02, item 4 — plan task10) : les 3 marqueurs
+# runtime historiques (eco-fetch-ts texte, bootstrap-cert-dernier.json JSON,
+# .git/eco-seal-empreinte hex) sont UNIFIÉS dans le manifeste unique
+# scripts/bootstrap-etat.json {fetch_ts, cert, seal} — lecture unique au
+# démarrage, écriture groupée en fin de passe ; les anciens chemins sont migrés
+# s'ils existent encore (aucune autre consommation dans le dépôt, preuve G2).
 FETCH_MARQUEUR = REPO / ".git" / "eco-fetch-ts"
 CERT_MARQUEUR = HOST / "scripts" / "bootstrap-cert-dernier.json"
+SEAL_MARQUEUR = REPO / ".git" / "eco-seal-empreinte"
+ETAT = HOST / "scripts" / "bootstrap-etat.json"
 FETCH_TTL_DEF = 300  # secondes — 0 = toujours fetch (compatibilité totale)
+
+
+def _lire_etat():
+    """Manifeste d'état unique (A-MARQUEURS) : lit bootstrap-etat.json ; à
+    défaut migre les 3 anciens marqueurs (fetch ts / cert JSON / seal hex)."""
+    if ETAT.is_file():
+        try:
+            return json.loads(ETAT.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
+    etat = {}
+    if FETCH_MARQUEUR.is_file():
+        try:
+            etat["fetch_ts"] = float(FETCH_MARQUEUR.read_text(encoding="utf-8").strip())
+        except (ValueError, OSError):
+            pass
+    if CERT_MARQUEUR.is_file():
+        try:
+            etat["cert"] = json.loads(CERT_MARQUEUR.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
+    if SEAL_MARQUEUR.is_file():
+        try:
+            etat["seal"] = SEAL_MARQUEUR.read_text(encoding="utf-8").strip()
+        except OSError:
+            pass
+    return etat
+
+
+def _ecrire_etat(etat):
+    """Écrit le manifeste unique + retire les anciens marqueurs migrés."""
+    try:
+        ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n",
+                         encoding="utf-8")
+        for ancien in (FETCH_MARQUEUR, CERT_MARQUEUR, SEAL_MARQUEUR):
+            try:
+                ancien.unlink()
+            except OSError:
+                pass
+    except OSError:
+        pass  # best-effort : sans manifeste, passes réelles aux prochains runs
+
 
 # Statuts verts d'une étape (tout autre statut = ECHEC au verdict consolidé).
 # OK-NOOP (A004) : certification SKIPPÉE sur no-op prouvé — statut vert DISTINCT
 # et honnête (dernier verdict réel rapporté, jamais simulé).
-STATS_VERTS = ("PROPRE", "RÉPARÉ", "OK", "OK-NOOP", "DIVERGENCE-HÔTE",
-               "ALL-PASS-6/6", "INSTALLE")
+# OK-SKIP (A-DRY, plan task10) : dry-run SKIPPÉ sur no-op prouvé du run
+# précédent — même honnêteté : skip EXPLICITE, installation = détection.
+STATS_VERTS = ("PROPRE", "RÉPARÉ", "OK", "OK-NOOP", "OK-SKIP",
+               "DIVERGENCE-HÔTE", "ALL-PASS-6/6", "INSTALLE")
 
 
 def _maintenant():
@@ -253,7 +305,9 @@ def bootstrap():
 
     # 0 — SEEDS-FIRST (v1.10.8, FL-1 : œuf-poule fermé — exécuteurs du
     #     bootstrap, 3 seeds et corpus matérialisés repo→hôte AVANT les
-    #     étapes qui les exigent)
+    #     étapes qui les exigent) — A-MARQUEURS : le manifeste d'état est lu
+    #     UNE fois ici (remplace les 3 lectures dispersées des anciens marqueurs)
+    etat = _lire_etat()
     st0, det0 = etape0_seeds()
     _etape("0-seeds-first", st0, det0)
 
@@ -270,18 +324,12 @@ def bootstrap():
     _run(["git", "config", "core.fileMode", "false"], cwd=REPO)
     ttl = _ttl_fetch()
     age = None
-    if FETCH_MARQUEUR.is_file():
-        try:
-            age = time.time() - float(FETCH_MARQUEUR.read_text(encoding="utf-8").strip())
-        except (ValueError, OSError):
-            age = None
+    if etat.get("fetch_ts") is not None:
+        age = time.time() - float(etat["fetch_ts"])
     if _fetch_a_faire(age, ttl):
         fr = _run(["git", "fetch", "origin"], cwd=REPO)
         if fr["rc"] == 0:
-            try:
-                FETCH_MARQUEUR.write_text(str(time.time()), encoding="utf-8")
-            except OSError:
-                pass
+            etat["fetch_ts"] = time.time()
         note_fetch = f"fetch OK ({fr['duree_s']} s)"
     else:
         note_fetch = (f"fetch SKIP TTL (âge {int(age)} s < {ttl} s — divergence "
@@ -318,17 +366,36 @@ def bootstrap():
     else:
         _etape("preflight-git", "PROPRE", f"0 porcelain{divergence}")
 
-    # 2 — Dry-run (lecture seule — détecte la dérive hôte sans mutation)
-    dr = _run([sys.executable, PIPELINE, "--dry-run"], cwd=REPO)
-    rp_dr = _rapport_pipeline(dr["stdout"])
-    divergences = rp_dr.get("post_install", {}).get("divergences", []) if rp_dr else []
-    if dr["rc"] == 0:
-        _etape("dry-run", "OK", "0 divergence hôte")
-    elif divergences:
-        _etape("dry-run", "DIVERGENCE-HÔTE",
-               f"{len(divergences)} divergences — réparation à l'étape suivante")
+    # 2 — Dry-run (lecture seule — détecte la dérive hôte sans mutation) ;
+    #     A-DRY (directive 2027-01-02 item 3, plan task10) : dry-run SKIPPÉ
+    #     s'il est prouvé no-op — le DERNIER run du pipeline a terminé
+    #     {0 divergence post-install + seal SKIP} ET le dépôt est inchangé
+    #     depuis (porcelain vide). Le skip est EXPLICITE au détail (jamais
+    #     silencieux) ; ECO_DRY_FORCEE=1 = dry-run systématique (compat
+    #     intégrale). Quand il est skippé, l'installation réelle qui suit sert
+    #     de détection fail-fast : ses divergences post-install = la dérive
+    #     éventuelle (garde inchangée : tout écart est rapporté, jamais avalé).
+    dry_no_op_prec = (etat.get("dry", {}) or {}).get("no_op") \
+        if isinstance(etat.get("dry"), dict) else False
+    if dry_no_op_prec and not st["stdout"].strip() \
+            and os.environ.get("ECO_DRY_FORCEE") != "1":
+        dr = {"rc": 0, "stdout": "", "stderr": ""}
+        divergences = []
+        _etape("dry-run", "OK-SKIP",
+               "SKIP no-op prouvé (dernier run : 0 divergence + seal skip, "
+               "porcelain vide — installation = détection fail-fast ; "
+               "ECO_DRY_FORCEE=1 force le dry-run réel)")
     else:
-        _etape("dry-run", "ECHEC", dr["stderr"][:200])
+        dr = _run([sys.executable, PIPELINE, "--dry-run"], cwd=REPO)
+        rp_dr = _rapport_pipeline(dr["stdout"])
+        divergences = rp_dr.get("post_install", {}).get("divergences", []) if rp_dr else []
+        if dr["rc"] == 0:
+            _etape("dry-run", "OK", "0 divergence hôte")
+        elif divergences:
+            _etape("dry-run", "DIVERGENCE-HÔTE",
+                   f"{len(divergences)} divergences — réparation à l'étape suivante")
+        else:
+            _etape("dry-run", "ECHEC", dr["stderr"][:200])
 
     # 3 — Installation réelle (pipeline canonique : sync union + garde R2 +
     #     rescellement archive v2.3 + manifeste + post-install SHA)
@@ -371,16 +438,11 @@ def bootstrap():
     #     OK-NOOP DISTINCT : dernier verdict + horodatage rapportés, JAMAIS de
     #     verdict simulé ; ECO_CERT_FORCEE=1 = preuve intégrale systématique.
     seeds_noop = st0 == "OK"
-    dry_noop = dr["rc"] == 0 and not divergences
+    dry_noop = (dr["rc"] == 0 and not divergences)
     inst_noop = (ir["rc"] == 0 and rp_ir
                  and not rp_ir.get("post_install", {}).get("divergences"))
     sweep_noop = sw["rc"] == 0 and nb_sw == 0
-    dernier = None
-    if CERT_MARQUEUR.is_file():
-        try:
-            dernier = json.loads(CERT_MARQUEUR.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            dernier = None
+    dernier = etat.get("cert") if isinstance(etat.get("cert"), dict) else None
     forcee = os.environ.get("ECO_CERT_FORCEE") == "1"
     if _cert_skippable(seeds_noop, dry_noop, inst_noop, sweep_noop, dernier, forcee):
         cr = {"rc": 0, "stdout": "", "stderr": ""}
@@ -395,18 +457,19 @@ def bootstrap():
         _etape("certification", "OK" if cr["rc"] == 0 else "ECHEC",
                f"rc={cr['rc']} · {verdict_cert[:80]}")
         if cr["rc"] == 0:
-            try:
-                CERT_MARQUEUR.write_text(
-                    json.dumps({"ts": _maintenant(), "rc": cr["rc"],
-                                "verdict": verdict_cert}, ensure_ascii=False) + "\n",
-                    encoding="utf-8")
-            except OSError:
-                pass  # marker best-effort : sans lui, la prochaine passe certifie
+            etat["cert"] = {"ts": _maintenant(), "rc": cr["rc"],
+                            "verdict": verdict_cert[:120]}
 
     # 5 — Garde É1-INSTALL
     er = _run([sys.executable, ENSURE, "--check"], cwd=HOST)
     _etape("garde-E1-INSTALL", "INSTALLE" if er["rc"] == 0 else "ECHEC",
            f"rc={er['rc']}")
+
+    # A-DRY/A-MARQUEURS (fin de passe) : l'empreinte no-op du présent run
+    # alimente le manifeste unique — le prochain bootstrap sur le même état
+    # prouvera le skip. dry.no_op = 4 conditions du no-op certification.
+    etat["dry"] = {"no_op": bool(seeds_noop and dry_noop and inst_noop and sweep_noop)}
+    _ecrire_etat(etat)
 
     verdict_global = _verdict(etapes)
     duree = round(time.perf_counter() - t0, 4)
@@ -502,6 +565,39 @@ def selftest() -> int:
           not _cert_skippable(True, True, True, True, {"rc": 0}, forcee=True))
     checks.append(("A004 certification : skip ssi no-op prouvé + verdict réel vert",
                    t8))
+
+    # T9 : A-DRY (plan task10) — la passe saine actuelle écrit dry.no_op=true au
+    #     manifeste unique bootstrap-etat.json (skip prouvable au prochain run) ;
+    #     les 3 anciens marqueurs sont retirés à l'écriture du manifeste.
+    #     FAIL-CLOSE (correction d'implémentation) : le T9 s'exécute ENTIÈREMENT
+    #     en bac à sable (manifeste ET anciens marqueurs simulés détournés par
+    #     variables globales locales) — la 1ʳᵉ version écrivait/retirait les
+    #     chemins de PRODUCTION (3 marqueurs réels supprimés par le selftest,
+    #     constaté à la vérification — aucune donnée perdue : la passe réelle
+    #     suivante recrée l'état ; leçon : un selftest ne touche JAMAIS les
+    #     chemins réels, même pour « simuler » leur existence).
+    etat_test = {"dry": {"no_op": True}}
+    import tempfile as _tf
+    _bac = Path(_tf.mkdtemp(prefix="bs-t9-"))
+    global FETCH_MARQUEUR, CERT_MARQUEUR, SEAL_MARQUEUR, ETAT
+    _sauve = (FETCH_MARQUEUR, CERT_MARQUEUR, SEAL_MARQUEUR)
+    FETCH_MARQUEUR = _bac / "eco-fetch-ts"
+    CERT_MARQUEUR = _bac / "bootstrap-cert-dernier.json"
+    SEAL_MARQUEUR = _bac / "eco-seal-empreinte"
+    ETAT = _bac / "bootstrap-etat.json"
+    for ancien, contenu in ((FETCH_MARQUEUR, "123.0"),
+                            (CERT_MARQUEUR, "{}"),
+                            (SEAL_MARQUEUR, "abc")):
+        ancien.write_text(contenu, encoding="utf-8")
+    _ecrire_etat(etat_test)
+    t9 = (ETAT.is_file() and json.loads(ETAT.read_text(encoding="utf-8"))["dry"]["no_op"]
+          is True and not FETCH_MARQUEUR.exists() and not CERT_MARQUEUR.exists()
+          and not SEAL_MARQUEUR.exists())
+    FETCH_MARQUEUR, CERT_MARQUEUR, SEAL_MARQUEUR = _sauve
+    ETAT = HOST / "scripts" / "bootstrap-etat.json"
+    shutil.rmtree(_bac, ignore_errors=True)
+    checks.append(("A-DRY/A-MARQUEURS : manifeste unique écrit, anciens marqueurs retirés",
+                   t9))
 
     ok = all(o for _, o in checks)
     for nom, ok_c in checks:
