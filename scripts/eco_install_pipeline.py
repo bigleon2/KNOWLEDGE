@@ -64,6 +64,22 @@ déplacement R4 légitime ; sans contrepartie → PERTE rc=2 inchangée) — fin
 du contournement manuel « régénération du véhicule » des déduplications N27
 (Tasks 11/12) ; harnais T0-T8 au rapport Task 16, parité v2.4/v2.5 byte-stable.
 Le véhicule v2.4 est CONSERVÉ intact (R4 — lignage v2.3/v2.2).
+Task 7 (2027-01-02, session z.ai — directive « continue le plan d'actions là où
+tu t'étais arrêté », plan download/plan-task7-audit-redondances.md, reprise de
+l'audit Task 5 interrompu) : R1 — kb_eco_skills() MÉMOÏSÉ (le registre 263 Ko
+était lu 2× par run : garde R2 + sync union — 1 lecture, cache process pur) ;
+R2 — sync CONDITIONNELLE : seuls les fichiers divergents/absents sont copiés
+(sha), les fichiers byte-identiques ne sont ni réécrits ni re-statés (mtimes
+préservés — clés cache-verdicts inchangées) ; mesure d'audit : 1017/1018
+fichiers (99,9 %) recopiés inutilement sur état sain ; sémantique union et
+delete=True inchangées (§3.2-a/§6 PM-INSTALL — l'état résultant est identique
+à la copie intégrale près) ; R3 — étape 2 SKIPPÉE sur empreinte sha des
+ENTRÉES du scelleur (corpus @mon-ecosysteme/* + 6 piliers, à l'hôte) identique
+au dernier scellement RÉUSSI (déterminisme byte-stable prouvé Task 5) — skip
+EXPLICITE au rapport (jamais silencieux), ECO_SEAL_FORCEE=1 = compat intégrale
+(rescellement systématique) ; une archive corrompue demeure détectée par la
+certification (check-ecosysteme-integrity), la garde du skip porte sur les
+ENTRÉES du scelleur.
 
 Étapes couvertes par ce script :
   1  Corpus   : sync skills/@mon-ecosysteme/ (9 PMs) + garde R2 anti-rétrogradation
@@ -170,13 +186,58 @@ def vtuple(v):
     return tuple(int(x) for x in v.split(".")) if v else (0, 0, 0)
 
 
+_KB_ECO_CACHE = None
+
+
 def kb_eco_skills():
     """Entrées écosystème du registre KB dont la forme installée existe au dépôt
-    (dérivation dynamique KO-L003 — périmètre COMPLET PM-INSTALL §2bis)."""
+    (dérivation dynamique KO-L003 — périmètre COMPLET PM-INSTALL §2bis).
+    R1 (audit Task 7) : MÉMOÏSÉ — le registre (263 Ko) était lu 2× par run
+    (garde R2 ligne ~202 + sync union ligne ~253) ; le cache process sert le
+    2e appel, la liste retournée est la même (pure, additive)."""
+    global _KB_ECO_CACHE
+    if _KB_ECO_CACHE is not None:
+        return _KB_ECO_CACHE
     kb = open(os.path.join(REPO, "skills", "KNOWLEDGE.md"), encoding="utf-8").read()
     noms = re.findall(r"^## ([\w-]+) v[\d.]+$", kb, re.MULTILINE)
-    return [n for n in noms
-            if os.path.isfile(os.path.join(REPO, "skills", n, "SKILL.md"))]
+    _KB_ECO_CACHE = [n for n in noms
+                     if os.path.isfile(os.path.join(REPO, "skills", n, "SKILL.md"))]
+    return _KB_ECO_CACHE
+
+
+def _sha_rapide(p):
+    """SHA-256 d'un fichier (None si illisible) — comparaison byte des syncs."""
+    h = hashlib.sha256()
+    try:
+        with open(p, "rb") as f:
+            for b in iter(lambda: f.read(65536), b""):
+                h.update(b)
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+# R3 (audit Task 7) — entrées du scelleur v2.5, lues à l'HÔTE (comme le scelleur) :
+# corpus skills/@mon-ecosysteme/* + 6 piliers (task-f5-seal-archive-v25.py).
+PILIERS_SEAL = ("skills/gen-plan/SKILL.md", "skills/correct-work/SKILL.md",
+                "skills/KNOWLEDGE.md", "scripts/certification-complete.py",
+                "scripts/check-ecosysteme-integrity.py",
+                "scripts/install-ecosysteme-local.sh")
+MARQUEUR_SEAL = os.path.join(REPO, ".git", "eco-seal-empreinte")
+
+
+def _empreinte_seal():
+    """Empreinte sha des ENTRÉES du scelleur (R3) : corpus + piliers à l'hôte.
+    Si elle est identique au dernier scellement RÉUSSI (marqueur), le
+    re-scellement est une no-op prouvable (déterminisme byte-stable Task 5)."""
+    entrees = []
+    corpus = os.path.join(HOST, "skills", "@mon-ecosysteme")
+    for dp, _, fs in os.walk(corpus):
+        for f in fs:
+            entrees.append(os.path.join(dp, f))
+    entrees += [os.path.join(HOST, p) for p in PILIERS_SEAL]
+    jeton = "|".join(f"{e}:{_sha_rapide(e)}" for e in sorted(entrees) if os.path.isfile(e))
+    return hashlib.sha256(jeton.encode("utf-8")).hexdigest()
 
 
 def main():
@@ -214,31 +275,78 @@ def main():
     # F2 (Task 18) : exclusions de projection — artefacts de bytecode non canoniques
     EXCLUS_SYNC = ("__pycache__",)
 
+    def _identique(s, d):
+        """Vrai ssi s et d existent et sont byte-identiques (taille puis sha)."""
+        try:
+            if not (os.path.isfile(s) and os.path.isfile(d)):
+                return False
+            if os.path.getsize(s) != os.path.getsize(d):
+                return False
+            return _sha_rapide(s) == _sha_rapide(d)
+        except OSError:
+            return False
+
     def sync(rel, delete=False):
-        """Projection d'un chemin dépôt → hôte (fichier ou arbre, dry-run conscient)."""
+        """Projection d'un chemin dépôt → hôte (fichier ou arbre, dry-run conscient).
+        R2 (audit Task 7) : copie CONDITIONNELLE — seuls les fichiers divergents
+        ou absents sont copiés (sha) ; les fichiers byte-identiques ne sont ni
+        réécrits ni re-statés (mtimes préservés — clés cache-verdicts intactes) ;
+        sémantique union inchangée (jamais de suppression hors delete=True, qui
+        conserve son comportement R4 exact : rmtree + recopie intégrale)."""
         src = os.path.join(REPO, rel)
         dst = os.path.join(HOST, rel)
         if not os.path.exists(src):
             report["etapes"][rel] = "absent du dépôt (ignoré)"
             return
         if os.path.isfile(src):
+            if _identique(src, dst):
+                report["etapes"][rel] = "fichier inchangé (0 copie)"
+                return
             if not DRY:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copy2(src, dst)
-            report["etapes"][rel] = "fichier sync" + (" (dry-run)" if DRY else "")
+            report["etapes"][rel] = "fichier copié" + (" (dry-run)" if DRY else "")
             return
         if DRY:
             n = sum(len(files) for dirpath, _, files in os.walk(src)
                     if not any(part in EXCLUS_SYNC for part in dirpath.split(os.sep)))
-            report["etapes"][rel] = f"{n} fichiers (dry-run — 0 mutation)"
+            copiables = sum(
+                1 for dirpath, _, files in os.walk(src)
+                if not any(part in EXCLUS_SYNC for part in dirpath.split(os.sep))
+                for f in files
+                if not _identique(os.path.join(dirpath, f),
+                                  os.path.join(dst, os.path.relpath(
+                                      os.path.join(dirpath, f), src))))
+            report["etapes"][rel] = (f"{n} fichiers ({copiables} à copier, "
+                                     f"{n - copiables} inchangés — 0 mutation)")
             return
-        if delete and os.path.isdir(dst):
-            shutil.rmtree(dst)
-        shutil.copytree(src, dst, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns(*EXCLUS_SYNC))
-        n = sum(len(files) for dirpath, _, files in os.walk(dst)
-                if not any(part in EXCLUS_SYNC for part in dirpath.split(os.sep)))
-        report["etapes"][rel] = f"{n} fichiers"
+        if delete:
+            # delete=True : sémantique R4 EXACTE inchangée (corpus, familles
+            # 3-4 — recopie intégrale après suppression : la voie de réparation)
+            if os.path.isdir(dst):
+                shutil.rmtree(dst)
+            shutil.copytree(src, dst, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns(*EXCLUS_SYNC))
+            n = sum(len(files) for dirpath, _, files in os.walk(dst)
+                    if not any(part in EXCLUS_SYNC for part in dirpath.split(os.sep)))
+            report["etapes"][rel] = f"{n} fichiers (delete=True — recopie intégrale R4)"
+            return
+        # Union conditionnelle : copie fichier-à-fichier, jamais de suppression
+        copies, inchanges = 0, 0
+        for dirpath, _, files in os.walk(src):
+            if any(part in EXCLUS_SYNC for part in dirpath.split(os.sep)):
+                continue  # __pycache__ non projeté (F2 inchangée)
+            for f in files:
+                s = os.path.join(dirpath, f)
+                d = os.path.join(dst, os.path.relpath(s, src))
+                if _identique(s, d):
+                    inchanges += 1
+                    continue
+                os.makedirs(os.path.dirname(d), exist_ok=True)
+                shutil.copy2(s, d)
+                copies += 1
+        report["etapes"][rel] = (f"{copies + inchanges} fichiers "
+                                 f"({copies} copiés, {inchanges} inchangés)")
 
     # Étape 1 — Corpus canonique
     sync("skills/@mon-ecosysteme", delete=True)
@@ -290,42 +398,69 @@ def main():
         # sauté ; la vérification post-install F3 (lecture seule) est conservée.
         report["etapes"]["2_archive"] = "non exécuté (dry-run — lecture seule)"
     else:
-        # Étape 2 — Rescellement archive d'intégrité (véhicule CANONIQUE v2.5
-        # corpus + piliers — mission F1 Task 100 + discrimination PERTE/ÉVOLUTION
-        # Task 110 [GO futur, correctif F2 CW 107] : PERTE = rc=2 jamais contournable ;
-        # ÉVOLUTION à contenu local commité (comparaison git, --depot-git REPO) =
-        # rescellement AUTORISÉ et tracé — la voie opérationnelle est mécanique.
-        # Task 16 [directive 1a1fbe9f0ef279fd — différé constat Task 12] : DÉPLACEMENT
-        # R4 = entrée corpus sans contrepartie locale MAIS byte-identique sous
-        # @historique/prompts-maitres/<skill>/ → rescellement AUTORISÉ et tracé
-        # (fin du contournement « régénération du véhicule » des déduplications N27).
-        # Historique : le véhicule task21-f2 (v2.2) désépilait SILENCIEUSEMENT les
-        # piliers d'une archive v2.3 (RETRAITS_SANCTIONNES, entrées périmées
-        # préservées → divergence émergente après restauration-sandbox).
-        # F1 (Task 22) : anti-faux-succès — le rc est propagé (exit 2 si échec) ;
-        # un rescellement qui échoue ne doit JAMAIS produire une installation « verte ».
-        r = subprocess.run([sys.executable,
-                            os.path.join(HOST, "scripts", "task-f5-seal-archive-v25.py"),
-                            "--depot-git", str(REPO)],
-                           capture_output=True, text=True)
-        report["etapes"]["2_archive"] = (r.stdout.strip() or r.stderr.strip())[-400:]
-        if r.returncode != 0:
-            report["etapes"]["2_archive"] = f"ÉCHEC rc={r.returncode} — {report['etapes']['2_archive']}"
-            print(json.dumps(report, ensure_ascii=False, indent=2))
-            sys.exit(2)
-        # Étape 2bis (Task 100) — Régénération du manifeste d'intégrité (mode
-        # COMPLET) : le rescellement a changé les octets de l'archive — le
-        # manifeste (SHA archive + entrées piliers) est régénéré ICI par l'arbitre
-        # canonique (pense-bête imprimé par le scelleur v2.3) ; rc propagé
-        # (anti-faux-succès F1 Task 22).
-        r2 = subprocess.run([sys.executable,
-                             os.path.join(HOST, "scripts", "check-ecosysteme-integrity.py")],
-                            capture_output=True, text=True)
-        report["etapes"]["2_manifeste"] = (r2.stdout.strip() or r2.stderr.strip())[-200:]
-        if r2.returncode != 0:
-            report["etapes"]["2_manifeste"] = f"ÉCHEC rc={r2.returncode} — {report['etapes']['2_manifeste']}"
-            print(json.dumps(report, ensure_ascii=False, indent=2))
-            sys.exit(2)
+        # R3 (audit Task 7) — SKIP du rescellement + manifeste sur EMPREINTE sha
+        # des entrées du scelleur (corpus + 6 piliers, hôte) identique au dernier
+        # scellement RÉUSSI : le re-scellement serait byte-stable (déterminisme
+        # prouvé Task 5) — no-op prouvable. Skip EXPLICITE au rapport (jamais
+        # silencieux) ; ECO_SEAL_FORCEE=1 = rescellement systématique (compat
+        # intégrale) ; archive absente → rescellement réel ; une archive CORROMPUE
+        # demeure détectée par la certification (check-ecosysteme-integrity).
+        empreinte = _empreinte_seal()
+        marqueur_ok = (os.environ.get("ECO_SEAL_FORCEE") != "1"
+                       and os.path.isfile(MARQUEUR_SEAL)
+                       and open(MARQUEUR_SEAL, encoding="utf-8").read().strip() == empreinte
+                       and os.path.isfile(os.path.join(HOST, "download",
+                                                       "mon-ecosysteme_archive.zip")))
+        if marqueur_ok:
+            report["etapes"]["2_archive"] = ("SKIP corpus+piliers inchangés (empreinte sha "
+                                            "identique au dernier scellement RÉUSSI — "
+                                            "re-scellement no-op prouvable ; ECO_SEAL_FORCEE=1 "
+                                            "force le rescellement)")
+            report["etapes"]["2_manifeste"] = "SKIP (archive inchangée — empreinte identique)"
+        else:
+            # Étape 2 — Rescellement archive d'intégrité (véhicule CANONIQUE v2.5
+            # corpus + piliers — mission F1 Task 100 + discrimination PERTE/ÉVOLUTION
+            # Task 110 [GO futur, correctif F2 CW 107] : PERTE = rc=2 jamais contournable ;
+            # ÉVOLUTION à contenu local commité (comparaison git, --depot-git REPO) =
+            # rescellement AUTORISÉ et tracé — la voie opérationnelle est mécanique.
+            # Task 16 [directive 1a1fbe9f0ef279fd — différé constat Task 12] : DÉPLACEMENT
+            # R4 = entrée corpus sans contrepartie locale MAIS byte-identique sous
+            # @historique/prompts-maitres/<skill>/ → rescellement AUTORISÉ et tracé
+            # (fin du contournement « régénération du véhicule » des déduplications N27).
+            # Historique : le véhicule task21-f2 (v2.2) désépilait SILENCIEUSEMENT les
+            # piliers d'une archive v2.3 (RETRAITS_SANCTIONNES, entrées périmées
+            # préservées → divergence émergente après restauration-sandbox).
+            # F1 (Task 22) : anti-faux-succès — le rc est propagé (exit 2 si échec) ;
+            # un rescellement qui échoue ne doit JAMAIS produire une installation « verte ».
+            r = subprocess.run([sys.executable,
+                                os.path.join(HOST, "scripts", "task-f5-seal-archive-v25.py"),
+                                "--depot-git", str(REPO)],
+                               capture_output=True, text=True)
+            report["etapes"]["2_archive"] = (r.stdout.strip() or r.stderr.strip())[-400:]
+            if r.returncode != 0:
+                report["etapes"]["2_archive"] = f"ÉCHEC rc={r.returncode} — {report['etapes']['2_archive']}"
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+                sys.exit(2)
+            # Étape 2bis (Task 100) — Régénération du manifeste d'intégrité (mode
+            # COMPLET) : le rescellement a changé les octets de l'archive — le
+            # manifeste (SHA archive + entrées piliers) est régénéré ICI par l'arbitre
+            # canonique (pense-bête imprimé par le scelleur v2.3) ; rc propagé
+            # (anti-faux-succès F1 Task 22).
+            r2 = subprocess.run([sys.executable,
+                                 os.path.join(HOST, "scripts", "check-ecosysteme-integrity.py")],
+                                capture_output=True, text=True)
+            report["etapes"]["2_manifeste"] = (r2.stdout.strip() or r2.stderr.strip())[-200:]
+            if r2.returncode != 0:
+                report["etapes"]["2_manifeste"] = f"ÉCHEC rc={r2.returncode} — {report['etapes']['2_manifeste']}"
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+                sys.exit(2)
+            # R3 (Task 7) : scellement RÉUSSI → marqueur d'empreinte posé (les
+            # prochains runs sur mêmes entrées prouveront la no-op par sha).
+            try:
+                with open(MARQUEUR_SEAL, "w", encoding="utf-8") as _m:
+                    _m.write(empreinte)
+            except OSError:
+                pass  # marqueur best-effort : sans lui, rescellement réel au prochain run
 
     # F3 (Task 22) — Vérification post-install embarquée (fail-fast, lecture seule) :
     # SHA-256 des SKILL.md des entrées KB, hôte vs dépôt — toute divergence est un
