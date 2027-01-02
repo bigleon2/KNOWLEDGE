@@ -1013,6 +1013,13 @@ Directive propriétaire (gen-plan : « effectue le PUSH avec ma clé <fournie en
 
 Pendance révocation : la clé a été fournie en clair dans le fil (2ᵉ occurrence du prefixe 11AJSTJXQ0) — révocation recommandée au propriétaire après usage (précédent Task 120 « je vais révoquer mon PAT » ; KO-L009 : jamais réutilisée hors directive).
 
+---
+Task ID: 9 — Consultation : conseils d'optimisation de l'exécution de gen-plan (mesures de référence)
+
+Directive propriétaire : « que me conseilles-tu de faire maintenant pour optimiser la vitesse d'exécution et les performances de l'exécution de gen-plan ? ». Mesures de référence (médiane ×3, 2027-01-02) : chemin mécanique complet d'une invocation gen-plan ≈ 0,16 s — garde --check --quiet 0,061 s · E8 check_plan_protocol 0,0354 s (sur worklog 309 534 o — coût encore en ms) · routage 0,0425 s · answer-key-checker 0,0229 s. Constat : verdict Task 120 (NON-OPTIMISABLE SANS DÉGRADATION) re-confirmé une 3ᵉ fois — les leviers réels sont l'économie de tokens/tours de la SESSION (P1/P7/P8 déjà en place), le by-pass PROMPT-GATEWAY v3.50.0, et 2 candidats GATED (A-DRY ~−0,107 s bootstrap ; A-MARQUEURS maintenance). Point de veille mesuré : worklog croît de ~5-8 Ko/tâche (309 Ko) — E8 encore 0,035 s, mais la croissance est monotone ; rotation d'archive = candidat futur, exige directive (contrat SHARED §1.4 + parité byte-identique). Aucun livrable produit — aucune autre action.
+
+> É1-INSTALL (garde unifiée Task 114 + Task 56, correctif D007) : version-management restaurés/supprimés depuis le miroir local — réparés et intégrés au tour présent.
+
 > É1-INSTALL (garde unifiée Task 114 + Task 56, correctif D007) : version-management restaurés/supprimés depuis le miroir local — réparés et intégrés au tour présent.
 
 > É1-INSTALL (garde unifiée Task 114 + Task 56, correctif D007) : version-management restaurés/supprimés depuis le miroir local — réparés et intégrés au tour présent.
